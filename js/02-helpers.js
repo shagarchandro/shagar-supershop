@@ -23,6 +23,14 @@ function localDateTime(v=new Date()){
   return localDate(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 }
 const today = ()=>localDate();
+// wa.me-এর জন্য নম্বর: 01XXXXXXXXX → 8801XXXXXXXXX
+function waNumber(phone){
+  const d=String(phone||'').replace(/\D/g,'').replace(/^00/,'');
+  if(d.startsWith('880')) return d;
+  if(d.startsWith('0')) return '88'+d;
+  if(/^1\d{9}$/.test(d)) return '880'+d;
+  return d;
+}
 
 function togglePass(id,btn){
   const inp=document.getElementById(id);

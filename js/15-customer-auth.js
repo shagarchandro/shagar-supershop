@@ -25,7 +25,7 @@ function switchAuthTab(tab){
 function showForgotPassword(){
   const s=DB.settings;
   const phone=s.phone||'';
-  const waLink=phone?`https://wa.me/${phone.replace(/^0/,'88')}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি আমার অ্যাকাউন্টের পাসওয়ার্ড ভুলে গেছি। সাহায্য করবেন প্লিজ।')}`:'';
+  const waLink=phone?`https://wa.me/${waNumber(phone)}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি আমার অ্যাকাউন্টের পাসওয়ার্ড ভুলে গেছি। সাহায্য করবেন প্লিজ।')}`:'';
   openModal('🔑 পাসওয়ার্ড ভুলে গেছেন?',`
     <p style="font-size:13px;color:var(--text2);line-height:1.8">
       নিরাপত্তার জন্য আমরা স্বয়ংক্রিয়ভাবে পাসওয়ার্ড পরিবর্তন করতে দিই না। অনুগ্রহ করে সরাসরি
@@ -85,13 +85,17 @@ function updateCustUI(){
 function refreshFooterAuthLinks(){
   const fq=$('footerQuickLinks');if(!fq)return;
   const s=DB.settings;
-  const extras=[];
-  if(s.quicklink1){const[label,url]=s.quicklink1.split('|').map(x=>x.trim());if(label)extras.push(`<li onclick="${url?`window.open('${url}','_blank')`:''}">🔗 ${label}</li>`);}
-  if(s.quicklink2){const[label,url]=s.quicklink2.split('|').map(x=>x.trim());if(label)extras.push(`<li onclick="${url?`window.open('${url}','_blank')`:''}">🔗 ${label}</li>`);}
+  const item=(action,label)=>`<li><button type="button" onclick="${action}">${label}</button></li>`;
+  const extras=[s.quicklink1,s.quicklink2].filter(Boolean).map(q=>{
+    const[label,url]=q.split('|').map(x=>x.trim());
+    if(!label) return '';
+    // শুধু http(s) লিংক ক্লিকযোগ্য
+    return /^https?:\/\//i.test(url||'')?`<li><a href="${_esc(url)}" target="_blank" rel="noopener">🔗 ${_esc(label)}</a></li>`:`<li>🔗 ${_esc(label)}</li>`;
+  }).join('');
   const authLinks=currentCust
-    ?`<li onclick="showMyOrders()">📋 আমার অর্ডার</li><li onclick="openWishlist()">❤️ উইশলিস্ট</li><li onclick="doCustLogout()">🚪 লগআউট</li>`
-    :`<li onclick="showCustAuth('login')">👤 লগইন</li><li onclick="showCustAuth('reg')">📝 রেজিস্টার</li><li onclick="openWishlist()">❤️ উইশলিস্ট</li>`;
-  fq.innerHTML=`<li onclick="switchPanel('shop')">🏪 Shop</li><li onclick="toggleCart()">🛒 Cart</li>${authLinks}${extras.join('')}`;
+    ?item('showMyOrders()','📋 আমার অর্ডার')+item('openWishlist()','❤️ উইশলিস্ট')+item('doCustLogout()','🚪 লগআউট')
+    :item("showCustAuth('login')",'👤 লগইন')+item("showCustAuth('reg')",'📝 রেজিস্টার')+item('openWishlist()','❤️ উইশলিস্ট');
+  fq.innerHTML=item("window.scrollTo({top:0,behavior:'smooth'})",'🏪 Shop')+item('event.stopPropagation();toggleCart()','🛒 Cart')+authLinks+extras;
 }
 function showCustMenu(){
   const dd=$('custDropdown');

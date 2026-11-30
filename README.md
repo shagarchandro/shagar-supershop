@@ -40,6 +40,8 @@ css/
   11-navbar.css
   12-home.css
   13-product-card.css
+  14-home-sections.css
+  15-footer.css
   splash.css
 js/
   01-data-store.js

@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="css/11-navbar.css">
 <link rel="stylesheet" href="css/12-home.css">
 <link rel="stylesheet" href="css/13-product-card.css">
+<link rel="stylesheet" href="css/14-home-sections.css">
+<link rel="stylesheet" href="css/15-footer.css">
 </head>
 <body>
 
@@ -284,7 +286,7 @@
       <div id="shopHeroDesc" style="display:none"></div>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="document.getElementById('productGrid').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
-        <button class="btn btn-ghost" onclick="toggleCart()">🛒 কার্ট দেখুন</button>
+        <button class="btn btn-ghost" onclick="event.stopPropagation();toggleCart()">🛒 কার্ট দেখুন</button>
         <button id="shopWhatsappBtn" style="display:none" class="btn btn-whatsapp">📱 WhatsApp</button>
       </div>
     </div>
@@ -305,6 +307,12 @@
       <span class="trust-badge"><span class="tb-icon" style="background:#00d4a822;color:#00d4a8">✅</span><span class="tb-label">১০০% অরিজিনাল পণ্য</span></span>
     </div>
   </div>
+
+  <!-- ক্যাটাগরি টাইল -->
+  <section id="homeCats" class="home-section" aria-labelledby="homeCatsTitle">
+    <h2 id="homeCatsTitle">ক্যাটাগরি অনুযায়ী কিনুন</h2>
+    <div id="homeCatGrid" class="home-cat-grid"></div>
+  </section>
 
   <!-- Best Sellers strip -->
   <div id="bestSellersWrap" style="display:none;padding:16px 16px 4px">
@@ -335,6 +343,15 @@
   </div>
   <div id="shopCatDescBanner" style="display:none"></div>
   <div class="product-grid" id="productGrid"></div>
+
+  <section class="home-section" aria-labelledby="orderStepsTitle">
+    <h2 id="orderStepsTitle">অর্ডার করবেন যেভাবে</h2>
+    <ol class="order-steps">
+      <li><b>পণ্য বাছুন</b><span>পছন্দের পণ্যে “কার্টে যোগ” চাপুন।</span></li>
+      <li><b>তথ্য দিন</b><span>কার্ট খুলে আপনার নাম ও মোবাইল নম্বর লিখুন।</span></li>
+      <li><b>অর্ডার দিন</b><span>“অর্ডার দিন” চাপলেই অর্ডার জমা হবে।</span></li>
+    </ol>
+  </section>
 </div>
 
 <!-- CART SIDEBAR -->
@@ -1545,33 +1562,32 @@
 
 <!-- ═══════════ SITE FOOTER ═══════════ -->
 <footer class="site-footer" id="siteFooter">
-  <div class="footer-grid">
+  <div class="footer-help">
     <div>
+      <h2>কিছু জানতে চান?</h2>
+      <p>পণ্য বা অর্ডার নিয়ে সরাসরি আমাদের সাথে কথা বলুন।</p>
+    </div>
+    <div class="footer-help-actions">
+      <a id="footerCall" class="btn btn-primary" href="tel:01700000000">📞 কল করুন</a>
+      <a id="footerWa" class="btn btn-whatsapp" target="_blank" rel="noopener" hidden>📱 WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-about">
       <div class="footer-brand" id="footerBrand">🛒 Super<span>Shop</span></div>
       <p class="footer-desc" id="footerDesc">সেরা পণ্য, সেরা দামে। আমাদের অনলাইন ও অফলাইন শপ থেকে কেনাকাটা করুন।</p>
       <div id="footerRating" style="display:none;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--text2)"></div>
-      <div class="footer-pay-icons" style="margin-top:12px">
-        <span class="pay-chip cash">💵 Cash</span>
-        <span class="pay-chip card">💳 Card</span>
-        <span class="pay-chip mobile">📱 Mobile Banking</span>
-      </div>
       <div id="footerSocial" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"></div>
     </div>
-    <div>
+    <nav aria-label="দ্রুত লিংক">
       <div class="footer-heading">দ্রুত লিংক</div>
-      <ul class="footer-links" id="footerQuickLinks">
-        <li onclick="switchPanel('shop')">🏪 Shop</li>
-        <li onclick="toggleCart()">🛒 Cart</li>
-        <li onclick="currentCust?showMyOrders():showCustAuth('login')">📦 আমার অর্ডার ট্র্যাক করুন</li>
-        <li onclick="showCustAuth('login')">👤 Login</li>
-        <li onclick="showCustAuth('reg')">📝 Register</li>
-      </ul>
-    </div>
-    <div>
+      <ul class="footer-links" id="footerQuickLinks"></ul>
+    </nav>
+    <nav aria-label="ক্যাটাগরি">
       <div class="footer-heading">ক্যাটাগরি</div>
       <ul class="footer-links" id="footerCatLinks"></ul>
-    </div>
-    <div>
+    </nav>
+    <div class="footer-contact">
       <div class="footer-heading">যোগাযোগ</div>
       <ul class="footer-links" id="footerContactList">
         <li id="footerPhone">📞 01700000000</li>
@@ -1584,9 +1600,10 @@
   </div>
   <div class="footer-bottom">
     <span>© <span id="footerYear"></span> <span id="footerName">SuperShop</span> — সর্বস্বত্ব সংরক্ষিত</span>
-    <div style="display:flex;align-items:center;gap:10px">
-      <span class="rt-dot"></span>
-      <span style="font-size:11px">Realtime System Active</span>
+    <div class="footer-pay-icons" aria-label="পেমেন্ট মাধ্যম">
+      <span class="pay-chip cash">💵 Cash</span>
+      <span class="pay-chip card">💳 Card</span>
+      <span class="pay-chip mobile">📱 Mobile Banking</span>
     </div>
   </div>
 </footer>

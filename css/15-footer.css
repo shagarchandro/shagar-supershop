@@ -1,0 +1,31 @@
+/* ══ FOOTER ══ */
+#siteFooter{position:relative;padding:0 max(16px,calc((100% - 1280px)/2)) 20px;margin-top:40px}
+#siteFooter::before{content:'';position:absolute;inset:-1px 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 40px,var(--awning,#fff4f1) 40px 80px)}
+#siteFooter .footer-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:32px 0 24px;border-bottom:1px solid var(--border)}
+#siteFooter .footer-help h2{font-size:20px;font-weight:700}
+#siteFooter .footer-help p{font-size:13px;color:var(--text2);margin-top:2px}
+#siteFooter .footer-help-actions{display:flex;flex-wrap:wrap;gap:10px}
+#siteFooter .footer-help-actions a{min-height:44px;display:inline-flex;align-items:center;padding-inline:20px;text-decoration:none}
+#siteFooter .footer-help-actions [hidden]{display:none}
+#siteFooter .footer-grid{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px;padding:28px 0;margin:0}
+#siteFooter .footer-heading{font-size:14px;color:var(--text);text-transform:none;letter-spacing:0}
+#siteFooter .footer-links{gap:2px}
+#siteFooter .footer-links li{cursor:default;overflow-wrap:anywhere}
+#siteFooter .footer-links :is(button,a){display:inline-block;padding:5px 0;border:0;background:none;font:inherit;color:var(--text2);text-align:left;text-decoration:none;cursor:pointer}
+#siteFooter .footer-links :is(button,a):hover{color:var(--accent)}
+#siteFooter .footer-contact li{padding:5px 0}
+#siteFooter .footer-contact li a{padding:0}
+#siteFooter .footer-bottom{flex-wrap:wrap;gap:12px}
+#siteFooter .footer-pay-icons{flex-wrap:wrap}
+/* ভাসমান "উপরে যান" বাটন যেন শেষ লাইন ঢেকে না দেয় */
+#siteFooter{padding-bottom:84px}
+@media(max-width:860px){
+  #siteFooter .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  #siteFooter :is(.footer-about,.footer-contact){grid-column:1/-1}
+}
+@media(max-width:480px){
+  #siteFooter .footer-help-actions{width:100%}
+  #siteFooter .footer-help-actions a{flex:1;justify-content:center}
+}
+#siteFooter #footerWa{background:#25d366;border-color:#25d366;color:#062b16}
+body.light-theme #siteFooter .pay-chip.mobile{color:#a16207}

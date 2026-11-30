@@ -138,7 +138,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
     // Basic footer info
     const fn=$('footerName');if(fn) fn.textContent=s.name||'SuperShop';
     const fd=$('footerDesc');if(fd) fd.textContent=s.footerdesc||`${s.name||'SuperShop'} — সেরা পণ্য, সেরা দামে। আমাদের দোকান থেকে কেনাকাটা করুন।`;
-    const fp=$('footerPhone');if(fp) fp.textContent=`📞 ${s.phone||'01700000000'}`;
+    const phone=s.phone||'01700000000';
+    const fp=$('footerPhone');if(fp) fp.innerHTML=`<a href="tel:${_esc(phone)}">📞 ${_esc(phone)}</a>`;
+    const call=$('footerCall');if(call) call.href=`tel:${phone}`;
+    const wa=$('footerWa');
+    if(wa){wa.hidden=!s.whatsapp;if(s.whatsapp) wa.href=`https://wa.me/${waNumber(s.whatsapp)}`;}
     const fa=$('footerAddr');if(fa) fa.textContent=`📍 ${s.addr||'ঢাকা, বাংলাদেশ'}`;
     // Hours
     const fh=$('footerHours');if(fh) fh.textContent=s.hours?`🕐 ${s.hours}`:'🕐 সকাল ৯টা — রাত ১০টা';
@@ -154,7 +158,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       const socials=[];
       if(s.facebook) socials.push(`<a href="${s.facebook}" target="_blank" style="background:#1877f2;color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📘 Facebook</a>`);
       if(s.instagram) socials.push(`<a href="${s.instagram}" target="_blank" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📸 Instagram</a>`);
-      if(s.whatsapp) socials.push(`<a href="https://wa.me/88${s.whatsapp.replace(/^0/,'')}" target="_blank" style="background:#25d366;color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📱 WhatsApp</a>`);
+      if(s.whatsapp) socials.push(`<a href="https://wa.me/${waNumber(s.whatsapp)}" target="_blank" style="background:#25d366;color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📱 WhatsApp</a>`);
       fs.innerHTML=socials.join('');
     }
     // Footer rating summary
@@ -171,8 +175,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const fcl=$('footerCatLinks');
     if(fcl){
       const cats=(DB.cats||[]).slice(0,6);
-      fcl.innerHTML=cats.length?cats.map(c=>`<li onclick="switchPanel('shop');filterShopByCat('${c.id}')">${c.icon||'🏷️'} ${c.name}</li>`).join('')
-        :'<li style="opacity:.5;cursor:default">কোনো ক্যাটাগরি নেই</li>';
+      fcl.innerHTML=cats.length?cats.map(c=>`<li><button type="button" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">${_esc(c.icon||'🏷️')} ${_esc(c.name)}</button></li>`).join('')
+        :'<li>কোনো ক্যাটাগরি নেই</li>';
     }
     // Footer brand name
     const fb=$('footerBrand');
@@ -205,7 +209,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       const soc=[];
       if(s.facebook) soc.push(`<a href="${s.facebook}" target="_blank" style="background:#1877f2;color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;text-decoration:none">📘 FB</a>`);
       if(s.instagram) soc.push(`<a href="${s.instagram}" target="_blank" style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;text-decoration:none">📸 IG</a>`);
-      if(s.whatsapp) soc.push(`<a href="https://wa.me/88${s.whatsapp.replace(/^0/,'')}" target="_blank" style="background:#25d366;color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;text-decoration:none">📱 WA</a>`);
+      if(s.whatsapp) soc.push(`<a href="https://wa.me/${waNumber(s.whatsapp)}" target="_blank" style="background:#25d366;color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;text-decoration:none">📱 WA</a>`);
       if(s.website) soc.push(`<a href="${s.website}" target="_blank" style="background:var(--card2);color:var(--text2);padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;text-decoration:none;border:1px solid var(--border)">🌐 Web</a>`);
       sbSocial.innerHTML=soc.join('');
     }
@@ -227,7 +231,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       if(s.whatsapp){
         waBtn.style.display='inline-flex';
         waBtn.style.cssText='background:#25d366;color:#fff;border:none;padding:8px 16px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;display:inline-flex;align-items:center;gap:6px';
-        waBtn.onclick=()=>window.open(`https://wa.me/88${s.whatsapp.replace(/^0/,'')}?text=${encodeURIComponent(`হ্যালো ${s.name||'SuperShop'}! আমি কিছু জানতে চাই।`)}`,'_blank');
+        waBtn.onclick=()=>window.open(`https://wa.me/${waNumber(s.whatsapp)}?text=${encodeURIComponent(`হ্যালো ${s.name||'SuperShop'}! আমি কিছু জানতে চাই।`)}`,'_blank');
       }else waBtn.style.display='none';
     }
     // Hide contact bar if nothing to show

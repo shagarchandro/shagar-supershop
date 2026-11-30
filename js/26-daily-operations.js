@@ -24,7 +24,7 @@ function shareOrderWhatsApp(order){
     +`✅ স্ট্যাটাস: ${order.status}\n\n`
     +`ধন্যবাদ আমাদের থেকে কেনাকাটা করার জন্য! 🙏`;
   const phone=(order.custPhone||'').replace(/\D/g,'');
-  const url=`https://wa.me/${phone?'88'+phone:''}?text=${encodeURIComponent(msg)}`;
+  const url=`https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(msg)}`;
   window.open(url,'_blank');
 }
 

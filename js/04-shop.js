@@ -115,6 +115,24 @@ function _productCardHtml(p){
     </div>
   </article>`;
 }
+function renderHomeCats(){
+  const box=$('homeCatGrid');if(!box)return;
+  const list=DB.cats.map(c=>({c,n:DB.products.filter(p=>p.cat===c.id&&p.active!==false).length})).filter(x=>x.n);
+  $('homeCats').hidden=!list.length;
+  box.innerHTML=list.map(({c,n})=>`<button type="button" class="home-cat" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">
+    <span class="home-cat-icon" aria-hidden="true">${_esc(c.icon||'🏷️')}</span>
+    <span class="home-cat-text"><b>${_esc(c.name)}</b><small>${n}টি পণ্য</small></span>
+  </button>`).join('');
+}
+function openHomeCat(id){
+  $('shopSearch').value='';
+  setShopCat(id);
+  $('productGrid').scrollIntoView({behavior:'smooth'});
+}
+function resetShopFilters(){
+  $('shopSearch').value='';$('shopSort').value='';
+  setShopCat('');
+}
 function renderShop(){
   const q=$('shopSearch').value.toLowerCase();
   const cat=$('shopCatFilter').value;
@@ -122,6 +140,7 @@ function renderShop(){
   renderBestSellersStrip();
   renderFeaturedStrip();
   renderHeroStats();
+  renderHomeCats();
   // Populate cat filter
   $('shopCatFilter').innerHTML='<option value="">সব ক্যাটাগরি</option>'+DB.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
   $('shopCatFilter').value=cat;
@@ -145,7 +164,7 @@ function renderShop(){
   if(sort==='low') products.sort((a,b)=>a.price-b.price);
   else if(sort==='high') products.sort((a,b)=>b.price-a.price);
   else if(sort==='name') products.sort((a,b)=>a.name.localeCompare(b.name,'bn'));
-  if(!products.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p></div>';return;}
+  if(!products.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p><button type="button" class="btn btn-primary" onclick="resetShopFilters()">সব পণ্য দেখুন</button></div>';return;}
   grid.innerHTML=products.map(p=>_productCardHtml(p)).join('');
   // Update realtime bar
   const rtP=$('rtProductCount');

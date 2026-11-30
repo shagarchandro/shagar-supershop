@@ -250,7 +250,7 @@ function apptWhatsApp(id){
   const a=getAppointments().find(x=>x.id===id);if(!a||!a.phone)return;
   const shop=DB.settings.name||'SuperShop';
   const msg=`📆 *${shop} — অ্যাপয়েন্টমেন্ট রিমাইন্ডার*\n\nপ্রিয় ${a.custName},\n\nআপনার অ্যাপয়েন্টমেন্ট:\n📅 তারিখ: ${new Date(a.date).toLocaleDateString('bn-BD')}\n⏰ সময়: ${a.time}\n${a.service?'💼 সেবা: '+a.service+'\n':''}\nঅনুগ্রহ করে সময়মতো আসুন।\n\n${DB.settings.phone?'📞 '+DB.settings.phone:''}`;
-  window.open(`https://wa.me/88${a.phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${waNumber(a.phone)}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 // Check upcoming appointments and show reminder
 function checkApptReminders(){

@@ -60,7 +60,7 @@ function sendSupplierWhatsApp(idx){
   const s=(DB.settings.suppliers||[])[idx];if(!s||!s.phone)return;
   const shop=DB.settings.name||'SuperShop';
   const msg=`🏪 *${shop}* থেকে বার্তা\n\nপ্রিয় ${s.name},\n\nআমাদের সাথে যোগাযোগের জন্য ধন্যবাদ।\n\nযোগাযোগ করুন: ${DB.settings.phone||''}\n\n*${shop}*`;
-  window.open(`https://wa.me/88${s.phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${waNumber(s.phone)}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
 // ══════════════════════════════════════

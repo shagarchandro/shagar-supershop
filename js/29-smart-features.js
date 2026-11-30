@@ -557,7 +557,7 @@ function generateBillWhatsApp(){
     `━━━━━━━━━━━━━━━━\n`+
     `🙏 ধন্যবাদ! আবার আসবেন\n`+
     (s.phone?`📞 ${s.phone}`:'');
-  const cleanPhone=phone?phone.replace(/\D/g,'').replace(/^0/,'88'):'';
+  const cleanPhone=waNumber(phone);
   const url=`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
   window.open(url,'_blank');
   toast('📱 WhatsApp খুলছে — বিল পাঠানো হচ্ছে');

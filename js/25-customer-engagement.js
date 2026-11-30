@@ -12,7 +12,7 @@ function sendWhatsAppToCustomer(phone,name,template='general'){
   };
   const msg=templates[template]||templates.general;
   const cleanPhone=phone.replace(/\D/g,'');
-  window.open(`https://wa.me/88${cleanPhone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${waNumber(cleanPhone)}?text=${encodeURIComponent(msg)}`,'_blank');
   logActivity('📱','WhatsApp বার্তা',`${name||phone} — ${template}`);
 }
 
@@ -44,7 +44,7 @@ function sendBirthdayCoupon(phone,name){
   const shop=DB.settings.name||'SuperShop';
   const msg=`🎂 *${shop}* থেকে শুভেচ্ছা!\n\nপ্রিয় ${name||'কাস্টমার'},\nজন্মদিনের শুভেচ্ছা! 🎉\n\nআপনার জন্য বিশেষ ১০% ছাড়ের কুপন:\n🎟️ কোড: *${code}*\n📅 মেয়াদ: ${new Date(expiryStr).toLocaleDateString('bn-BD')} পর্যন্ত (১ বার ব্যবহারযোগ্য)\n\nআজই ভিজিট করুন!\n📞 ${DB.settings.phone||''}\n📍 ${DB.settings.addr||''}`;
   const cleanPhone=phone.replace(/\D/g,'');
-  window.open(`https://wa.me/88${cleanPhone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/${waNumber(cleanPhone)}?text=${encodeURIComponent(msg)}`,'_blank');
   logActivity('🎂','জন্মদিন কুপন পাঠানো',`${name||phone} — কোড: ${code}`);
   toast(`✅ কুপন "${code}" তৈরি ও পাঠানো হয়েছে`,'success');
 }
