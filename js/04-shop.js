@@ -11,68 +11,26 @@ function filterShopByCat(catId){
   if(grid) setTimeout(()=>grid.scrollIntoView({behavior:'smooth',block:'start'}),100);
 }
 // ══════════════════════════════════════
-//  🔥 BEST SELLERS STRIP (shop page)
+//  হোম পেজের পণ্যের সারি
 // ══════════════════════════════════════
-function renderBestSellersStrip(){
-  const wrap=$('bestSellersWrap'),strip=$('bestSellersStrip');
-  if(!wrap||!strip) return;
-  const salesCount={};
-  (DB.sales||[]).forEach(s=>{
-    (s.items||[]).forEach(i=>{salesCount[i.productId]=(salesCount[i.productId]||0)+i.qty;});
-  });
-  const top=Object.entries(salesCount)
-    .map(([pid,qty])=>({p:DB.products.find(x=>x.id===pid),qty}))
-    .filter(x=>x.p&&x.p.stock>0)
-    .sort((a,b)=>b.qty-a.qty)
-    .slice(0,10);
-  if(!top.length){wrap.style.display='none';return;}
-  wrap.style.display='block';
-  strip.innerHTML=top.map(({p,qty})=>_stripCard(p,`${qty}টি বিক্রি`)).join('');
+const OFFERS='__offers';
+// আগের দাম (MRP) বিক্রয় দামের চেয়ে বেশি হলে ছাড়ের পরিমাণ
+function _off(p){return p.mrp>p.price?Math.round((p.mrp-p.price)*100)/100:0;}
+function _money(v){return fmt(v).replace(/\.00$/,'');}
+function _renderRail(wrapId,stripId,list){
+  const wrap=$(wrapId),strip=$(stripId);if(!wrap||!strip)return;
+  wrap.style.display=list.length?'':'none';
+  const pos=strip.scrollLeft;
+  strip.innerHTML=list.map(p=>_productCardHtml(p)).join('');
+  strip.scrollLeft=pos;
 }
-function scrollToProduct(pid){
-  $('shopSearch').value='';$('shopCatFilter').value='';
-  renderShop();
-  setTimeout(()=>{
-    const card=document.querySelector(`[data-pid="${pid}"]`);
-    if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='2px solid var(--accent)';setTimeout(()=>card.style.outline='',1500);}
-  },100);
-}
-// ══════════════════════════════════════
-//  ✨ FEATURED PRODUCTS STRIP (shop page)
-// ══════════════════════════════════════
-function renderFeaturedStrip(){
-  const wrap=$('featuredWrap'),strip=$('featuredStrip');
-  if(!wrap||!strip) return;
-  const list=DB.products.filter(p=>p.featured&&p.stock>0);
-  if(!list.length){wrap.style.display='none';return;}
-  wrap.style.display='block';
-  strip.innerHTML=list.map(p=>_stripCard(p,'')).join('');
-}
-function _stripCard(p,note){
-  return `<button type="button" class="strip-card" data-id="${_esc(p.id)}" onclick="scrollToProduct(this.dataset.id)">
-    <span class="strip-img">${p.img?`<img src="${_esc(p.img)}" alt="">`:_esc(p.icon||'📦')}</span>
-    <span class="strip-text"><span class="strip-name">${_esc(p.name)}</span><b>${fmt(p.price)}</b>${note?`<small>${note}</small>`:''}</span>
-  </button>`;
-}
-// ══════════════════════════════════════
-//  🏆 HERO LIVE STATS (social proof)
-// ══════════════════════════════════════
-function renderHeroStats(){
-  const el=$('heroStats');if(!el)return;
-  const totalProducts=DB.products.filter(p=>p.stock>0).length;
-  const totalCats=DB.cats.length;
-  const custPhones=new Set();
-  (DB.sales||[]).forEach(s=>{if(s.custPhone)custPhones.add(s.custPhone);});
-  (DB.orders||[]).forEach(o=>{if(o.custPhone)custPhones.add(o.custPhone);});
-  const allRatings=(DB.reviews||[]).map(r=>r.rating);
-  const avgRating=allRatings.length?(allRatings.reduce((a,b)=>a+b,0)/allRatings.length):0;
-  const stats=[
-    {num:totalProducts+'+',lbl:'পণ্য'},
-    {num:totalCats,lbl:'ক্যাটাগরি'},
-    {num:custPhones.size+'+',lbl:'সন্তুষ্ট কাস্টমার'},
-  ];
-  if(avgRating>0) stats.push({num:avgRating.toFixed(1)+' ★',lbl:`${allRatings.length}টি রিভিউ`});
-  el.innerHTML=stats.map(s=>`<div class="hero-stat"><div class="hs-num">${s.num}</div><div class="hs-lbl">${s.lbl}</div></div>`).join('');
+function renderHomeRails(){
+  const live=DB.products.filter(p=>p.stock>0&&p.active!==false);
+  const sold={};
+  (DB.sales||[]).forEach(s=>(s.items||[]).forEach(i=>{sold[i.productId]=(sold[i.productId]||0)+i.qty;}));
+  _renderRail('offersWrap','offersStrip',live.filter(_off).sort((a,b)=>_off(b)/b.mrp-_off(a)/a.mrp).slice(0,12));
+  _renderRail('bestSellersWrap','bestSellersStrip',live.filter(p=>sold[p.id]).sort((a,b)=>sold[b.id]-sold[a.id]).slice(0,10));
+  _renderRail('featuredWrap','featuredStrip',live.filter(p=>p.featured));
 }
 // HTML-এ বসানোর আগে লেখা নিরাপদ করা
 function _esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -80,54 +38,98 @@ function setShopCat(id){$('shopCatFilter').value=id;renderShop();}
 function renderShopCatChips(active){
   const box=$('shopCatChips');if(!box)return;
   const pos=box.scrollLeft;
-  box.innerHTML=[{id:'',name:'সব পণ্য',icon:''},...DB.cats].map(c=>
+  const offer=DB.products.some(_off)?[{id:OFFERS,name:'অফার',icon:'🏷️'}]:[];
+  box.innerHTML=[{id:'',name:'সব পণ্য',icon:''},...offer,...DB.cats].map(c=>
     `<button type="button" class="cat-chip" aria-pressed="${c.id===active}" data-cat="${_esc(c.id)}" onclick="setShopCat(this.dataset.cat)">${_esc(c.icon||'')} ${_esc(c.name)}</button>`).join('');
   box.scrollLeft=pos;
+  const on=box.querySelector('[aria-pressed="true"]');
+  if(on&&box.clientWidth) box.scrollLeft+=Math.max(0,on.getBoundingClientRect().right-box.getBoundingClientRect().right)
+    +Math.min(0,on.getBoundingClientRect().left-box.getBoundingClientRect().left);
+}
+function _cardActions(p){
+  if(p.stock<1) return '<button type="button" class="pc-add" disabled>স্টক শেষ</button>';
+  const id=_esc(p.id),qty=cart.find(x=>x.productId===p.id)?.qty;
+  const main=qty?`<div class="pc-qty">
+      <button type="button" data-id="${id}" onclick="changeQty(this.dataset.id,-1)" aria-label="একটি কমান">−</button>
+      <span>কার্টে ${qty}টি</span>
+      <button type="button" data-id="${id}" onclick="changeQty(this.dataset.id,1)" aria-label="একটি বাড়ান">+</button>
+    </div>`:`<button type="button" class="pc-add" data-id="${id}" onclick="addToCart(this.dataset.id)">🛒 কার্টে যোগ</button>`;
+  return `${main}<button type="button" class="pc-buy" data-id="${id}" onclick="buyNow(this.dataset.id)">এখনই কিনুন</button>`;
+}
+// কার্টের পরিমাণ বদলালে কার্ডের বাটনগুলো হালনাগাদ
+function syncCardActions(){
+  document.querySelectorAll('#shopPanel .pc-actions[data-pid]').forEach(box=>{
+    const p=DB.products.find(x=>x.id===box.dataset.pid);if(!p)return;
+    const html=_cardActions(p);
+    if(box._html===html) return;
+    // কীবোর্ড ব্যবহারকারীর ফোকাস একই বাটনে রাখা
+    const had=box.contains(document.activeElement)&&(document.activeElement.getAttribute('aria-label')||'');
+    box.innerHTML=html;box._html=html;
+    if(had!==false) (box.querySelector(`[aria-label="${had||'একটি বাড়ান'}"]`)||box.querySelector('button'))?.focus({preventScroll:true});
+  });
 }
 function _productCardHtml(p){
-  const c=DB.cats.find(x=>x.id===p.cat)||{};
   const inStock=p.stock>0;
   const low=inStock&&isLowOrOutStock(p);
   const wished=wishlist.includes(p.id);
   const rt=_getProductRating(p.id);
+  const off=inStock?_off(p):0;
   const id=_esc(p.id),name=_esc(p.name);
   const badge=!inStock?'<span class="pc-badge out">স্টক শেষ</span>'
     :low?`<span class="pc-badge low">মাত্র ${p.stock}টি বাকি</span>`
     :p.featured?'<span class="pc-badge featured">ফিচার্ড</span>':'';
-  return `<article class="product-card${inStock?'':' is-out'}" data-pid="${id}">
+  return `<article class="product-card${inStock?'':' is-out'}" style="--tint:${_tint(p.cat)}" data-pid="${id}">
     <div class="product-img">
       <button type="button" class="pc-media" data-id="${id}" onclick="openProductQuickView(this.dataset.id)" aria-label="${name} — বিস্তারিত দেখুন">
         ${p.img?`<img src="${_esc(p.img)}" alt="" loading="lazy">`:`<span>${_esc(p.icon||'📦')}</span>`}
       </button>
+      ${off?`<span class="pc-off">${_money(off)} ছাড়</span>`:''}
       ${badge}
       <button type="button" class="pc-wish" data-id="${id}" onclick="toggleWishlist(this.dataset.id)" aria-pressed="${wished}" aria-label="উইশলিস্টে যোগ বা বাদ দিন">${wished?'❤️':'🤍'}</button>
     </div>
     <div class="product-info">
-      <div class="cat">${_esc(c.icon||'')} ${_esc(c.name||'অন্যান্য')}</div>
       <h3 title="${name}" data-id="${id}" onclick="openProductQuickView(this.dataset.id)">${name}</h3>
+      <div class="pc-desc">${_esc(p.desc||'')}</div>
       <button type="button" class="pc-rating" data-id="${id}" onclick="openProductReviews(this.dataset.id)">${rt.count?`${_starHtml(rt.avg)} (${rt.count})`:'রিভিউ দিন'}</button>
-      <div class="price">${fmt(p.price)} <small>/ ${_esc(p.unit||'পিস')}</small></div>
-      <div class="pc-actions">${inStock?`
-        <button type="button" class="btn btn-primary" data-id="${id}" onclick="addToCart(this.dataset.id)">🛒 কার্টে যোগ</button>
-        <button type="button" class="btn btn-ghost" data-id="${id}" onclick="buyNow(this.dataset.id)">কিনুন</button>`
-        :'<button type="button" class="btn btn-ghost" disabled>স্টক শেষ</button>'}
-      </div>
+      <div class="price"><b>${_money(p.price)}</b> ${off?`<s>${_money(p.mrp)}</s>`:''} <small>/ ${_esc(p.unit||'পিস')}</small></div>
+      <div class="pc-actions" data-pid="${id}">${_cardActions(p)}</div>
     </div>
   </article>`;
+}
+// ক্যাটাগরির রং: Settings-এ দেওয়া রং, না থাকলে তালিকা থেকে
+const CAT_TINTS=['#4f8cff','#e8589b','#f59f00','#20b486','#8b6cf0','#ef6c4a','#14a9c9'];
+function _tint(catId){
+  const i=DB.cats.findIndex(c=>c.id===catId),c=DB.cats[i];
+  if(c&&/^#[0-9a-f]{6}$/i.test(c.color||'')) return c.color;
+  return CAT_TINTS[(i<0?0:i)%CAT_TINTS.length];
+}
+// হিরোর তাক: বেশি বিক্রিত ৩টি পণ্য (বিক্রি না থাকলে প্রথম ৩টি)
+function renderHeroShelf(){
+  const box=$('heroShelf');if(!box)return;
+  const sold={};
+  (DB.sales||[]).forEach(s=>(s.items||[]).forEach(i=>{sold[i.productId]=(sold[i.productId]||0)+i.qty;}));
+  const list=DB.products.filter(p=>p.stock>0&&p.active!==false).sort((a,b)=>(sold[b.id]||0)-(sold[a.id]||0)).slice(0,3);
+  box.innerHTML=list.map(p=>`<button type="button" class="shelf-item" style="--tint:${_tint(p.cat)}" data-id="${_esc(p.id)}" onclick="openProductQuickView(this.dataset.id)">
+    <span class="shelf-art">${p.img?`<img src="${_esc(p.img)}" alt="">`:`<span aria-hidden="true">${_esc(p.icon||'📦')}</span>`}</span>
+    <span class="shelf-tag"><small>${_esc(p.name)}</small><b>${fmt(p.price)}</b></span>
+  </button>`).join('');
 }
 function renderHomeCats(){
   const box=$('homeCatGrid');if(!box)return;
   const list=DB.cats.map(c=>({c,n:DB.products.filter(p=>p.cat===c.id&&p.active!==false).length})).filter(x=>x.n);
   $('homeCats').hidden=!list.length;
-  box.innerHTML=list.map(({c,n})=>`<button type="button" class="home-cat" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">
-    <span class="home-cat-icon" aria-hidden="true">${_esc(c.icon||'🏷️')}</span>
-    <span class="home-cat-text"><b>${_esc(c.name)}</b><small>${n}টি পণ্য</small></span>
-  </button>`).join('');
+  box.innerHTML=list.map(({c,n})=>{
+    const img=DB.products.find(p=>p.cat===c.id&&p.img&&p.active!==false)?.img;
+    return `<button type="button" class="home-cat" style="--tint:${_tint(c.id)}" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">
+    <span class="home-cat-icon" aria-hidden="true">${img?`<img src="${_esc(img)}" alt="" loading="lazy">`:_esc(c.icon||'🏷️')}</span>
+    <b>${_esc(c.name)}</b><small>${n}টি পণ্য</small>
+  </button>`;}).join('');
 }
 function openHomeCat(id){
   $('shopSearch').value='';
   setShopCat(id);
-  $('productGrid').scrollIntoView({behavior:'smooth'});
+  toggleStoreSide(false);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 function resetShopFilters(){
   $('shopSearch').value='';$('shopSort').value='';
@@ -137,14 +139,16 @@ function renderShop(){
   const q=$('shopSearch').value.toLowerCase();
   const cat=$('shopCatFilter').value;
   const grid=$('productGrid');
-  renderBestSellersStrip();
-  renderFeaturedStrip();
-  renderHeroStats();
+  renderHomeRails();
   renderHomeCats();
+  renderHeroShelf();
+  renderBanner();
+  syncRails();
   // Populate cat filter
-  $('shopCatFilter').innerHTML='<option value="">সব ক্যাটাগরি</option>'+DB.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  $('shopCatFilter').innerHTML=`<option value="">সব ক্যাটাগরি</option><option value="${OFFERS}">অফার</option>`+DB.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
   $('shopCatFilter').value=cat;
   renderShopCatChips(cat);
+  renderStoreChrome(q,cat);
   // Category description banner
   const catDescBanner=$('shopCatDescBanner');
   if(catDescBanner){
@@ -158,12 +162,13 @@ function renderShop(){
     if(p.active===false) return false;
     const c=DB.cats.find(x=>x.id===p.cat)||{};
     const tagMatch=(p.tags||[]).some(t=>t.toLowerCase().includes(q));
-    return(!q||p.name.toLowerCase().includes(q)||c.name?.toLowerCase().includes(q)||tagMatch)&&(!cat||p.cat===cat);
+    return(!q||p.name.toLowerCase().includes(q)||c.name?.toLowerCase().includes(q)||tagMatch)&&(!cat||(cat===OFFERS?_off(p)>0:p.cat===cat));
   });
   const sort=($('shopSort')||{value:''}).value;
   if(sort==='low') products.sort((a,b)=>a.price-b.price);
   else if(sort==='high') products.sort((a,b)=>b.price-a.price);
   else if(sort==='name') products.sort((a,b)=>a.name.localeCompare(b.name,'bn'));
+  $('listCount').textContent=`${products.length}টি পণ্য`;
   if(!products.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p><button type="button" class="btn btn-primary" onclick="resetShopFilters()">সব পণ্য দেখুন</button></div>';return;}
   grid.innerHTML=products.map(p=>_productCardHtml(p)).join('');
   // Update realtime bar
@@ -186,7 +191,7 @@ function openProductQuickView(pid){
       </div>
       <div>
         <div style="font-size:12px;color:${c.color||'var(--text2)'}">${c.icon||''} ${c.name||'অন্যান্য'}</div>
-        <div style="font-size:22px;font-weight:900;color:var(--accent);margin-top:4px">${fmt(p.price)} <small style="font-size:13px;font-weight:500;color:var(--text2)">/ ${p.unit||'পিস'}</small></div>
+        <div style="font-size:22px;font-weight:900;color:var(--accent);margin-top:4px">${fmt(p.price)} ${_off(p)?`<s style="font-size:14px;font-weight:500;color:var(--text2)">${fmt(p.mrp)}</s>`:''} <small style="font-size:13px;font-weight:500;color:var(--text2)">/ ${p.unit||'পিস'}</small></div>
         <div style="margin-top:4px;cursor:pointer" onclick="closeModal();openProductReviews('${p.id}')">${_starHtml(rt.avg,15)} <small style="color:var(--text2);font-size:12px">${rt.count?`(${rt.count}টি রিভিউ)`:'এখনো রিভিউ নেই'}</small></div>
         ${p.desc?`<p style="font-size:13px;color:var(--text2);margin-top:10px;line-height:1.6">${p.desc}</p>`:''}
         <div style="font-size:12px;margin-top:10px;color:var(--text2)">${inStock?`✅ স্টকে আছে — ${p.stock} ${p.unit||'পিস'}`:'⛔ স্টক শেষ'}</div>
@@ -339,6 +344,7 @@ function addToCart(pid,silent){
 }
 
 function updateCartUI(){
+  syncCardActions();
   const total=cart.reduce((s,i)=>s+i.qty,0);
   $('cartCount').textContent=total;
   $('cartCount').style.display=total>0?'inline-flex':'none';
@@ -348,8 +354,10 @@ function updateCartUI(){
   $('cartTaxLabel').textContent=`ট্যাক্স (${taxRate()}%)`;
   $('cartTax').textContent=fmt(tax);
   $('cartTotal').textContent=fmt(sub+tax);
+  $('floatCount').textContent=`${total}টি পণ্য`;
+  $('floatTotal').textContent=_money(sub+tax);
   const list=$('cartItemsList');
-  if(!cart.length){list.innerHTML='<div class="empty-state"><div class="ei">🛒</div><p>কার্ট খালি</p></div>';return;}
+  if(!cart.length){list.innerHTML='<div class="empty-state"><div class="ei">🛒</div><p>কার্ট খালি</p><button type="button" class="btn btn-primary" onclick="toggleCart()">কেনাকাটা করুন</button></div>';return;}
   list.innerHTML=cart.map(item=>{
     const p=DB.products.find(x=>x.productId===item.productId)||DB.products.find(x=>x.id===item.productId);
     const thumb=p?.img?`<img src="${p.img}" style="width:46px;height:46px;object-fit:cover;border-radius:8px">`:`<span style="font-size:28px">${item.icon}</span>`;

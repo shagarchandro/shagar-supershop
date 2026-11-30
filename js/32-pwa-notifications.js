@@ -4,13 +4,13 @@
 // ══════════════════════════════════════
 //  🌐 ONLINE / OFFLINE STATUS INDICATOR
 // ══════════════════════════════════════
-function updateNetStatus(){
+function updateNetStatus(e){
   const chip=$('netStatusChip');if(!chip)return;
   const online=navigator.onLine;
   chip.className='net-status '+(online?'online':'offline');
   chip.textContent=online?'অনলাইন':'অফলাইন';
   if(!online) toast('⚠️ ইন্টারনেট সংযোগ নেই — অফলাইন মোডে চলছে','warn');
-  else toast('✅ ইন্টারনেট সংযোগ পুনরুদ্ধার হয়েছে');
+  else if(e) toast('✅ ইন্টারনেট সংযোগ পুনরুদ্ধার হয়েছে');
 }
 window.addEventListener('online', updateNetStatus);
 window.addEventListener('offline', updateNetStatus);

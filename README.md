@@ -2,6 +2,12 @@
 
 রিটেইল POS ও ব্যবসা পরিচালনার অ্যাপ। শুধু HTML, CSS ও JavaScript; ডেটা ব্রাউজারের localStorage-এ থাকে।
 
+## হোম পেজ সাজানো
+
+- **ছাড় দেখাতে:** অ্যাডমিন → পণ্য → "আগের দাম / MRP" ঘরে বিক্রয় দামের চেয়ে বেশি দাম দিন।
+- **ব্যানার ছবি দিতে:** অ্যাডমিন → Settings → "হোম পেজের ব্যানার" ঘরে প্রতি লাইনে একটি ছবির লিংক দিন।
+- **ক্যাটাগরির ছবি:** ক্যাটাগরির কোনো পণ্যে ছবি থাকলে সেটিই দেখায়, না থাকলে আইকন।
+
 ## চালানো
 `index.html` ব্রাউজারে খুলুন, অথবা প্রজেক্ট ফোল্ডারে `python3 -m http.server 8000` চালিয়ে http://localhost:8000 খুলুন।
 কোনো বিল্ড ধাপ নেই। ফন্ট ও কিছু লাইব্রেরি CDN থেকে আসে।
@@ -42,6 +48,8 @@ css/
   13-product-card.css
   14-home-sections.css
   15-footer.css
+  16-polish.css
+  17-store.css
   splash.css
 js/
   01-data-store.js
@@ -78,4 +86,5 @@ js/
   32-pwa-notifications.js
   33-extras.js
   34-app-start.js
+  35-storefront.js          # ক্রেতার হোম পেজ (index.html-এ app-start এর আগে লোড হয়)
 ```

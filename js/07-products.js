@@ -199,6 +199,8 @@ function openProductModal(id){
       <div class="form-group"><label>বিক্রয় দাম (৳) *</label><input id="mp_price" type="number" value="${p?.price||''}"></div>
       <div class="form-group"><label>ক্রয় দাম / খরচ (৳)</label><input id="mp_cost" type="number" value="${p?.cost||''}" placeholder="0"></div>
     </div>
+    <div class="form-group"><label>আগের দাম / MRP (৳) <span style="color:var(--text2);font-size:11px">(বিক্রয় দামের চেয়ে বেশি দিলে শপে ছাড় দেখাবে)</span></label>
+      <input id="mp_mrp" type="number" min="0" value="${p?.mrp||''}" placeholder="ঐচ্ছিক"></div>
     ${id&&p?.priceHistory?.length?`<div style="text-align:right;margin-top:-8px;margin-bottom:8px"><span onclick="closeModal();showPriceHistory('${id}')" style="font-size:11px;color:var(--accent2);cursor:pointer;text-decoration:underline">📈 মূল্য পরিবর্তনের ইতিহাস দেখুন (${p.priceHistory.length})</span></div>`:''}
     <div class="two-col">
       <div class="form-group"><label>স্টক পরিমাণ *</label><input id="mp_stock" type="number" value="${p?.stock||''}"></div>
@@ -283,6 +285,7 @@ function saveProduct(id){
   const expiryDate=($('mp_expiry')||{value:''}).value;
   const reorderLevel=parseInt(($('mp_reorder')||{value:0}).value)||0;
   const tags=($('mp_tags')||{value:''}).value.split(',').map(t=>t.trim()).filter(Boolean);
+  const mrp=parseFloat(($('mp_mrp')||{value:0}).value)||0;
   const featured=($('mp_featured')||{checked:false}).checked;
   const supplierId=($('mp_supplier')||{value:''}).value;
   if(id){
@@ -292,9 +295,9 @@ function saveProduct(id){
       p.priceHistory.unshift({oldPrice:p.price,newPrice:price,date:new Date().toISOString()});
       if(p.priceHistory.length>30) p.priceHistory=p.priceHistory.slice(0,30);
     }
-    Object.assign(p,{name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId});
+    Object.assign(p,{name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp});
   }else{
-    DB.products.push({id:`p${uid()}`,name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId});
+    DB.products.push({id:`p${uid()}`,name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp});
   }
   save(KEYS.products,DB.products);closeModal();renderProducts();renderShop();
   toast(id?'পণ্য আপডেট হয়েছে':'নতুন পণ্য যোগ হয়েছে');

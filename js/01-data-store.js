@@ -50,18 +50,18 @@ if(!DB.products){
   DB.products=[
     {id:'p1',name:'স্মার্টফোন X10',cat:'c1',price:18500,stock:15,desc:'লেটেস্ট স্মার্টফোন',icon:'📱'},
     {id:'p2',name:'ল্যাপটপ Pro',cat:'c1',price:55000,stock:8,desc:'হাই-পারফরম্যান্স ল্যাপটপ',icon:'💻'},
-    {id:'p3',name:'ব্লুটুথ হেডফোন',cat:'c1',price:2800,stock:25,desc:'নয়েজ ক্যান্সেলিং',icon:'🎧'},
+    {id:'p3',mrp:3200,name:'ব্লুটুথ হেডফোন',cat:'c1',price:2800,stock:25,desc:'নয়েজ ক্যান্সেলিং',icon:'🎧'},
     {id:'p4',name:'পুরুষের শার্ট',cat:'c2',price:850,stock:40,desc:'কটন শার্ট',icon:'👔'},
     {id:'p5',name:'মহিলার থ্রিপিস',cat:'c2',price:1200,stock:30,desc:'ক্যাজুয়াল থ্রিপিস',icon:'👗'},
     {id:'p6',name:'স্নিকার্স',cat:'c2',price:2500,stock:3,desc:'আরামদায়ক জুতা',icon:'👟'},
-    {id:'p7',name:'আম (কেজি)',cat:'c3',price:120,stock:100,desc:'তাজা আম',icon:'🥭'},
-    {id:'p8',name:'বাসমতি চাল (৫কেজি)',cat:'c3',price:650,stock:50,desc:'প্রিমিয়াম চাল',icon:'🍚'},
-    {id:'p9',name:'রান্নার তেল (১লি)',cat:'c3',price:175,stock:60,desc:'সয়াবিন তেল',icon:'🫙'},
+    {id:'p7',mrp:140,name:'আম (কেজি)',cat:'c3',price:120,stock:100,desc:'তাজা আম',icon:'🥭'},
+    {id:'p8',mrp:720,name:'বাসমতি চাল (৫কেজি)',cat:'c3',price:650,stock:50,desc:'প্রিমিয়াম চাল',icon:'🍚'},
+    {id:'p9',mrp:190,name:'রান্নার তেল (১লি)',cat:'c3',price:175,stock:60,desc:'সয়াবিন তেল',icon:'🫙'},
     {id:'p10',name:'নোটবুক প্যাক',cat:'c4',price:180,stock:80,desc:'৫টি নোটবুক',icon:'📓'},
     {id:'p11',name:'কলমের সেট',cat:'c4',price:95,stock:120,desc:'১০টি কলম',icon:'🖊️'},
     {id:'p12',name:'ব্যাকপ্যাক',cat:'c4',price:1500,stock:2,desc:'স্কুল ব্যাগ',icon:'🎒'},
-    {id:'p13',name:'প্রেশার কুকার',cat:'c5',price:2200,stock:12,desc:'৩লি স্টেইনলেস স্টিল',icon:'🍲'},
-    {id:'p14',name:'ব্লেন্ডার',cat:'c5',price:3500,stock:7,desc:'মাল্টি-ফাংশন',icon:'🥤'},
+    {id:'p13',mrp:2500,name:'প্রেশার কুকার',cat:'c5',price:2200,stock:12,desc:'৩লি স্টেইনলেস স্টিল',icon:'🍲'},
+    {id:'p14',mrp:3900,name:'ব্লেন্ডার',cat:'c5',price:3500,stock:7,desc:'মাল্টি-ফাংশন',icon:'🥤'},
     {id:'p15',name:'ওভেন টস্টার',cat:'c5',price:4800,stock:5,desc:'মিনি ওভেন',icon:'🔲'}
   ];
   save(KEYS.products,DB.products);

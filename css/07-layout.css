@@ -64,12 +64,6 @@
 .welcome-banner h3{font-size:20px;font-weight:800}
 
 /* ── SHOP HERO / CONTROLS ── */
-.shop-hero{
-  position:relative;text-align:center;padding:48px 24px 40px;
-  background:linear-gradient(135deg,var(--accent),#c0223d 60%,var(--accent-hover));
-  color:#fff;overflow:hidden;
-}
-.shop-hero h1{font-size:32px;font-weight:900;letter-spacing:-.5px}
 .shop-controls{
   display:flex;gap:10px;padding:14px 24px;background:var(--card2);
   border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:50;flex-wrap:wrap;

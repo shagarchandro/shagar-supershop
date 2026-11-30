@@ -26,6 +26,7 @@ function loadSettings(){
   // Contact & social
   const fields=['Email','Website','Facebook','Instagram','Whatsapp','Hours','FooterDesc','QuickLink1','QuickLink2'];
   fields.forEach(f=>{const el=$('set'+f);if(el) el.value=s[f.toLowerCase()]||'';});
+  const bn=$('setBanners');if(bn) bn.value=(s.banners||[]).join('\n');
   // Apply saved brand color to picker UI
   if(s.brandColor){
     const cl=$('currentColorLabel');if(cl){cl.textContent=s.brandColor;cl.style.color=s.brandColor;}
@@ -130,6 +131,7 @@ function saveSettings(){
     footerdesc:($('setFooterDesc')||{value:''}).value,
     quicklink1:($('setQuickLink1')||{value:''}).value,
     quicklink2:($('setQuickLink2')||{value:''}).value,
+    banners:($('setBanners')||{value:''}).value.split('\n').map(v=>v.trim()).filter(Boolean),
     receiptFooter:($('setReceiptFooter')||{value:''}).value,
     autoLogoutMinutes:parseInt(($('setAutoLogout')||{value:0}).value)||0,
     lowStockThreshold:parseInt(($('setLowStockThreshold')||{value:5}).value)||5

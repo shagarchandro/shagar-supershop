@@ -1,0 +1,38 @@
+/* ══ SHOP POLISH ══ */
+/* ক্যাটাগরি অনুযায়ী রঙিন পটভূমি */
+#shopPanel .pc-media{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--tint) 42%,var(--card)),color-mix(in srgb,var(--tint) 14%,var(--card)))}
+#shopPanel .pc-media>span{filter:drop-shadow(0 12px 10px rgba(0,0,0,.28));transition:transform .25s}
+#shopPanel .pc-media:hover>span{transform:scale(1.1) translateY(-3px)}
+#shopPanel .pc-media img{transition:transform .35s}
+#shopPanel .pc-media:hover img{transform:scale(1.05)}
+#shopPanel .product-card{border-radius:20px;transition:border-color .2s,box-shadow .2s}
+#shopPanel .product-card:hover{border-color:color-mix(in srgb,var(--tint) 70%,var(--border));box-shadow:0 14px 34px -14px color-mix(in srgb,var(--tint) 55%,transparent)}
+#shopPanel .product-info .price{color:var(--text)}
+#shopPanel .pc-actions .btn{border-radius:12px;box-shadow:none}
+
+/* কার্ট ড্রয়ার */
+#cartSidebar{width:420px;max-width:92vw;height:100dvh;border-radius:22px 0 0 22px;font-family:'Poppins','Hind Siliguri',system-ui,sans-serif}
+#cartSidebar.open{box-shadow:0 0 0 100vmax rgba(3,10,18,.6)}
+#cartSidebar .cart-header{padding:18px 20px}
+#cartSidebar .cart-header h3{font-size:18px}
+#cartSidebar .close-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+#cartSidebar .cart-item{flex-shrink:0;border-radius:14px;padding:12px}
+#cartSidebar .cart-item-info h4{font-size:14px}
+#cartSidebar .cart-item-info p{font-size:12px}
+#cartSidebar .qty-ctrl button{width:30px;height:30px}
+#cartSidebar .cart-items .empty-state{margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+#cartSidebar .cart-footer{padding:14px 20px 18px;background:var(--sidebar);border-radius:0 0 0 22px}
+#cartSidebar .cart-total-row.grand{font-size:19px}
+#cartSidebar .cart-form input{height:44px;border-radius:12px}
+#cartSidebar .cart-footer .btn-full{height:48px;border-radius:12px;font-size:15px}
+@media(max-height:560px){#cartSidebar{overflow-y:auto}#cartSidebar .cart-items{flex:none}}
+
+/* শপের পপ-আপ */
+body:not(.admin-mode) .modal{border-radius:22px;background:var(--card);font-family:'Poppins','Hind Siliguri',system-ui,sans-serif}
+body:not(.admin-mode) .modal-footer{flex-wrap:wrap}
+body:not(.admin-mode) .modal-footer .btn{min-height:42px;border-radius:12px}
+@media(max-width:560px){
+  body:not(.admin-mode) .modal-overlay{align-items:flex-end;padding:0}
+  body:not(.admin-mode) .modal{max-width:none;max-height:88dvh;border-radius:22px 22px 0 0}
+  body:not(.admin-mode) .modal-footer .btn{flex:1 1 auto;justify-content:center}
+}

@@ -140,6 +140,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
     const fd=$('footerDesc');if(fd) fd.textContent=s.footerdesc||`${s.name||'SuperShop'} — সেরা পণ্য, সেরা দামে। আমাদের দোকান থেকে কেনাকাটা করুন।`;
     const phone=s.phone||'01700000000';
     const fp=$('footerPhone');if(fp) fp.innerHTML=`<a href="tel:${_esc(phone)}">📞 ${_esc(phone)}</a>`;
+    const head=$('headCall');
+    if(head){head.hidden=!s.phone;head.href=`tel:${s.phone||''}`;head.textContent=`📞 ${s.phone||''}`;}
     const call=$('footerCall');if(call) call.href=`tel:${phone}`;
     const wa=$('footerWa');
     if(wa){wa.hidden=!s.whatsapp;if(s.whatsapp) wa.href=`https://wa.me/${waNumber(s.whatsapp)}`;}
@@ -236,7 +238,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }
     // Hide contact bar if nothing to show
     const bar=$('shopContactBar');
-    if(bar) bar.style.display=(s.phone||s.email||s.hours||s.facebook||s.instagram||s.whatsapp||s.website)?'flex':'none';
+    if(bar) bar.style.display=(s.email||s.hours||s.facebook||s.instagram||s.whatsapp||s.website)?'flex':'none';
   }
   updateFooter();
   window._updateFooter=updateFooter;
@@ -250,6 +252,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   $('shopNameDisplay').textContent=DB.settings.name;
   $('shopSubDisplay').textContent=DB.settings.addr;
   updateCustUI();
+  updateCartUI();
   renderWishlistBadge();
   setTimeout(_checkTopnavScrollEnd,300);
   window.addEventListener('resize',_checkTopnavScrollEnd);

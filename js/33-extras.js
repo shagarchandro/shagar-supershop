@@ -4,6 +4,7 @@
 function applyBrandColor(hex,swatchEl){
   // Update CSS variable
   document.documentElement.style.setProperty('--accent',hex);
+  document.documentElement.style.setProperty('--brand',hex);
   // Derive a darker shade for gradients
   const darker=hex.replace(/^#/,'').match(/../g).map(h=>Math.max(0,parseInt(h,16)-40).toString(16).padStart(2,'0')).join('');
   document.documentElement.style.setProperty('--accent-dark','#'+darker);
@@ -22,6 +23,7 @@ function loadBrandColor(){
   const color=DB.settings.brandColor;
   if(color){
     document.documentElement.style.setProperty('--accent',color);
+    document.documentElement.style.setProperty('--brand',color);
     const cl=$('currentColorLabel');if(cl){cl.textContent=color;cl.style.color=color;}
     // Mark active swatch
     setTimeout(()=>{

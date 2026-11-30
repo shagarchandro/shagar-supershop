@@ -23,7 +23,7 @@ function toggleTheme(){
   toast(`${icon} ${nextTheme==='light'?'লাইট':nextTheme==='amoled'?'AMOLED':'ডার্ক'} থিম`);
 }
 function loadTheme(){
-  const t=localStorage.getItem('ss_theme')||'dark';
+  const t=localStorage.getItem('ss_theme')||'light';
   document.body.classList.remove('light-theme','amoled-theme');
   const tb=$('themeBtn');
   if(t==='light'){document.body.classList.add('light-theme');if(tb)tb.textContent='☀️';}

@@ -50,8 +50,6 @@
   #cartSidebar.open{transform:translateY(0)}
 
   /* Shop */
-  .shop-hero{padding:32px 16px 24px}
-  .shop-hero h1{font-size:20px}
   .shop-controls{padding:12px 14px;gap:8px}
   .product-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:14px;gap:12px}
   .product-img{height:110px}
@@ -104,8 +102,6 @@
   .product-info .price{font-size:15px}
   .btn.btn-primary.btn-full{padding:7px 10px;font-size:12px}
 
-  .shop-hero{padding:24px 12px 18px}
-  .shop-hero h1{font-size:17px}
   .shop-controls{padding:10px 12px}
 
   /* POS — small phones */

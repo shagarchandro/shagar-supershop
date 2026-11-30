@@ -540,7 +540,7 @@ function expandPosRight(){
 // Close cart on outside click (mobile)
 document.addEventListener('click',e=>{
   const cart=$('cartSidebar');
-  if(cart.classList.contains('open')&&!cart.contains(e.target)&&e.target.id!=='cartBtn'&&!e.target.closest('#cartBtn')){
+  if(cart.classList.contains('open')&&!e.composedPath().includes(cart)&&e.target.id!=='cartBtn'&&!e.target.closest('#cartBtn')){
     cart.classList.remove('open');
   }
 });

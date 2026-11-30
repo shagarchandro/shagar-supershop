@@ -15,7 +15,7 @@ body:not(.admin-mode) :is(#menuToggle,#soundBtn,#shortcutBtn,#dayCloseBtn,.notif
 
 @media(max-width:768px){
   body:not(.admin-mode) #topbar .logo span{display:inline}
-  body:not(.admin-mode) #topbar #custLoginBtn{display:inline-flex!important}
+  body:not(.admin-mode) #topbar #custLoginBtn:not([style*="display: none"]):not([style*="display:none"]){display:inline-flex!important}
   body:not(.admin-mode) #topbar #custUserBtn:not([style*="display: none"]):not([style*="display:none"]){display:inline-flex!important;font-size:0}
   body:not(.admin-mode) #topbar #custUserBtn::before{content:'👤';font-size:16px}
   body:not(.admin-mode) #topbar .topnav .nl,
