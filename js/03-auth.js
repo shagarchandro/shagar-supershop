@@ -6,21 +6,18 @@ let _loginTab='owner'; // 'owner' or 'staff'
 
 function switchLoginTab(tab){
   _loginTab=tab;
-  const ownerBtn=$('loginTabOwner');
-  const staffBtn=$('loginTabStaff');
-  if(ownerBtn){
-    ownerBtn.style.background=tab==='owner'?'var(--accent)':'transparent';
-    ownerBtn.style.color=tab==='owner'?'#fff':'var(--text2)';
-  }
-  if(staffBtn){
-    staffBtn.style.background=tab==='staff'?'var(--accent)':'transparent';
-    staffBtn.style.color=tab==='staff'?'#fff':'var(--text2)';
-  }
-  const lu=$('loginUser');
-  if(lu){
-    lu.placeholder=tab==='owner'?'admin বা আপনার email':'স্টাফ username বা ফোন';
-    lu.focus();
-  }
+  const owner=tab==='owner';
+  $('loginTabOwner').setAttribute('aria-pressed',owner);
+  $('loginTabStaff').setAttribute('aria-pressed',!owner);
+  $('loginUserLabel').textContent=owner?'ইউজারনেম বা ইমেইল':'স্টাফ ইউজারনেম বা ফোন';
+  $('loginUser').placeholder=owner?'যেমন: admin':'যেমন: 01XXXXXXXXX';
+  $('loginErr').style.display='none';
+  if(!_isTouch()) $('loginUser').focus();
+}
+// ফোনে নিজে থেকে কীবোর্ড না খোলার জন্য
+function _isTouch(){return matchMedia('(pointer:coarse)').matches;}
+function _checkCaps(e){
+  if(e.getModifierState) $('capsWarn').hidden=!e.getModifierState('CapsLock');
 }
 
 function _setAdminUI(on){
@@ -45,23 +42,24 @@ function showAdminLogin(){
   const lo=$('loginOverlay');if(!lo)return;
   // Update login box with shop info
   const logoEl=$('loginLogo'),nameEl=$('loginShopName');
-  if(logoEl&&DB.settings.logo) logoEl.innerHTML=`<img src="${DB.settings.logo}" style="height:64px;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.4)">`;
+  if(logoEl) logoEl.innerHTML=DB.settings.logo?`<img src="${_esc(DB.settings.logo)}" alt="">`:'🛒';
   if(nameEl) nameEl.textContent=DB.settings.name||'SuperShop';
   // Restore remembered username
   const remembered=localStorage.getItem('ss_remember_user');
-  if(remembered){const lu=$('loginUser');if(lu)lu.value=remembered;}
-  const lrem=$('loginRemember');if(lrem&&remembered) lrem.checked=true;
+  $('loginUser').value=remembered||'';
+  $('loginRemember').checked=!!remembered;
   // Clear error and password
   const le=$('loginErr');if(le){le.style.display='none';le.textContent='';}
-  const lp=$('loginPass');if(lp)lp.value='';
+  const lp=$('loginPass');lp.value='';lp.type='password';
+  const eye=lp.nextElementSibling;eye.textContent='👁️';eye.title='দেখান';
+  $('capsWarn').hidden=true;
+  // ডিফল্ট পাসওয়ার্ড চালু থাকলেই কেবল সেটি দেখানো হয়
+  $('loginHint').hidden=DB.adminPass!=='admin123';
   // Reset tab
   switchLoginTab('owner');
   lo.classList.add('show');
   // Focus username or password
-  setTimeout(()=>{
-    const lu=$('loginUser');
-    if(lu){if(lu.value)$('loginPass').focus();else lu.focus();}
-  },150);
+  if(!_isTouch()) setTimeout(()=>($('loginUser').value?$('loginPass'):$('loginUser')).focus(),150);
 }
 
 function closeLogin(){
@@ -75,17 +73,17 @@ function _showLoginLoading(loading){
   if(!btn) return;
   if(loading){
     btn.disabled=true;
-    btn.innerHTML='<span style="animation:spin .8s linear infinite;display:inline-block">⏳</span> প্রবেশ করছে...';
+    btn.textContent='প্রবেশ করছে…';
   }else{
     btn.disabled=false;
-    btn.innerHTML='🔐 প্রবেশ করুন';
+    btn.textContent='প্রবেশ করুন';
   }
 }
 
 function _showLoginError(msg){
   const le=$('loginErr');
   if(!le) return;
-  le.textContent=msg||'❌ ভুল Username বা পাসওয়ার্ড!';
+  le.textContent=msg||'ইউজারনেম বা পাসওয়ার্ড ভুল হয়েছে';
   le.style.display='block';
   // Shake animation
   le.style.animation='none';
@@ -110,11 +108,12 @@ function _postLoginSuccess(name, role){
 }
 
 function doLogin(){
+  if($('loginBtn').disabled) return;
   const u=($('loginUser')||{value:''}).value.trim();
   const p=($('loginPass')||{value:''}).value;
   const remember=($('loginRemember')||{checked:false}).checked;
 
-  if(!u||!p){_showLoginError('❌ Username ও পাসওয়ার্ড দিন');return;}
+  if(!u||!p){_showLoginError('ইউজারনেম ও পাসওয়ার্ড দুটোই দিন');return;}
 
   _showLoginLoading(true);
 
@@ -157,7 +156,7 @@ function doLogin(){
 
     // Failed
     logActivity('⚠️','লগইন ব্যর্থ',`ব্যবহারকারী: ${u}`);
-    _showLoginError('❌ ভুল Username বা পাসওয়ার্ড! আবার চেষ্টা করুন।');
+    _showLoginError('ইউজারনেম বা পাসওয়ার্ড ভুল হয়েছে। আবার চেষ্টা করুন।');
   }, 400);
 }
 

@@ -43,7 +43,6 @@ body.light-theme .form-group textarea{background:#f7f9fc;border-color:#dde6ef;co
 body.light-theme .chart-box{background:#fff;border-color:#dde6ef}
 body.light-theme #notifPanel{background:#fff;border-color:#dde6ef}
 body.light-theme .notif-item:hover{background:rgba(255,255,255,.035)}
-body.light-theme .login-box{background:#fff;border-color:#dde6ef}
 body.light-theme .admin-quick-bar{background:#f7f9fc;border-bottom-color:#dde6ef}
 body.light-theme .product-card{background:#fff;border-color:#dde6ef}
 body.light-theme .site-footer{background:#fff;border-top-color:#dde6ef}
@@ -90,7 +89,6 @@ body.amoled-theme .pos-card{background:#0f0f0f;border-color:#1a1a1a}
 body.amoled-theme .pos-card:hover{border-color:var(--accent)}
 body.amoled-theme .pos-footer{background:#000;border-top-color:#1a1a1a}
 body.amoled-theme .pos-totals{background:#0a0a0a;border-color:#1a1a1a}
-body.amoled-theme .login-box{background:#0a0a0a;border-color:#222}
 body.amoled-theme .admin-quick-bar{background:#000;border-bottom-color:#1a1a1a}
 body.amoled-theme table th{background:#0a0a0a}
 body.amoled-theme .form-group input,

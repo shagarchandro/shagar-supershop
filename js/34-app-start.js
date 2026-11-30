@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if(mod&&e.key==='/'&&!e.shiftKey){e.preventDefault();$('shortcutPanel').classList.toggle('show');}
     if(mod&&e.key==='l'&&isAdmin){e.preventDefault();if(confirm('লগআউট করবেন?'))logoutAdmin();}
     if(e.key==='Escape'){
-      closeModal();closeCustAuth();closeCustDropdown();closeSidebar();
+      closeLogin();closeModal();closeCustAuth();closeCustDropdown();closeSidebar();
       closeScanner();closeQuickSearch();
       $('shortcutPanel').classList.remove('show');
       $('notifPanel')&&$('notifPanel').classList.remove('show');
@@ -103,7 +103,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
 
   // Enter key on password fields
-  const lp=$('loginPass');if(lp)lp.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
   const cp=$('cLoginPass');if(cp)cp.addEventListener('keydown',e=>{if(e.key==='Enter')doCustLogin();});
 
   // Close dropdown on outside click

@@ -3,14 +3,6 @@
 .panel.active{display:block}
 #adminPanel.active{display:block}
 
-/* Login */
-#loginOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:400;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#loginOverlay.show{display:flex;animation:fadeIn .25s ease}
-#loginOverlay.show .login-box{animation:modalIn .3s cubic-bezier(.34,1.56,.64,1)}
-#loginOverlay.show{display:flex}
-.login-box{background:linear-gradient(145deg,rgba(22,36,54,.97),rgba(15,26,42,.98));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:36px;width:340px;box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04)}
-.login-box h2{font-size:20px;font-weight:700;margin-bottom:20px;text-align:center}
-.login-box h2 span{color:var(--accent)}
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:11px;color:var(--text2);margin-bottom:6px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
 .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(13,27,42,.8);border:1.5px solid rgba(31,51,72,.9);color:var(--text);padding:10px 14px;border-radius:10px;font-family:inherit;font-size:13px;outline:none;transition:var(--transition)}
@@ -19,7 +11,6 @@
 .form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3)}
 .form-group textarea{resize:vertical;min-height:70px}
 .form-group select option{background:var(--card)}
-.login-err{background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.3);color:var(--danger);font-size:12px;font-weight:600;text-align:center;margin-bottom:12px;display:none;padding:8px 12px;border-radius:8px}
 
 /* Cards */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}

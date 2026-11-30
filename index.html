@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/15-footer.css">
 <link rel="stylesheet" href="css/16-polish.css">
 <link rel="stylesheet" href="css/17-store.css">
+<link rel="stylesheet" href="css/18-login.css">
 </head>
 <body>
 
@@ -164,55 +165,49 @@
 </div>
 
 <!-- LOGIN OVERLAY -->
-<div id="loginOverlay">
-  <div class="login-box" style="width:400px;max-width:95vw">
-    <!-- Logo/Brand -->
-    <div style="text-align:center;margin-bottom:24px">
-      <div id="loginLogo" style="font-size:52px;margin-bottom:10px;filter:drop-shadow(0 4px 16px rgba(255,77,109,.4))">🛒</div>
-      <h2 id="loginShopName" style="font-size:22px;font-weight:900;letter-spacing:-.5px">SuperShop</h2>
-      <p style="font-size:12px;color:var(--text2);margin-top:5px">Management System — Admin Portal</p>
-    </div>
-    <!-- Error -->
-    <div class="login-err" id="loginErr"></div>
-    <!-- Role tabs -->
-    <div style="display:flex;gap:6px;background:var(--primary);border-radius:10px;padding:4px;margin-bottom:16px">
-      <button id="loginTabOwner" onclick="switchLoginTab('owner')" style="flex:1;padding:7px;border:none;border-radius:7px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;background:var(--accent);color:#fff;transition:.18s">👑 Owner</button>
-      <button id="loginTabStaff" onclick="switchLoginTab('staff')" style="flex:1;padding:7px;border:none;border-radius:7px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;background:transparent;color:var(--text2);transition:.18s">👤 Staff</button>
-    </div>
-    <!-- Username -->
-    <div class="form-group">
-      <label>Username / Email</label>
-      <div style="position:relative">
-        <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none">👤</span>
-        <input id="loginUser" placeholder="admin বা আপনার username" autocomplete="username" style="padding-left:38px" onkeydown="if(event.key==='Enter')$('loginPass').focus()">
+<div id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-box">
+    <button type="button" class="login-close" onclick="closeLogin()" aria-label="বন্ধ করে দোকানে ফিরুন">✕</button>
+
+    <div class="login-brand">
+      <div id="loginLogo" aria-hidden="true">🛒</div>
+      <div class="login-brand-text">
+        <h2 id="loginShopName">SuperShop</h2>
+        <p>অ্যাডমিন প্যানেল</p>
       </div>
+      <ul class="login-points">
+        <li><span aria-hidden="true">🖥️</span> বিলিং ও বিক্রয়</li>
+        <li><span aria-hidden="true">📦</span> পণ্য ও স্টকের হিসাব</li>
+        <li><span aria-hidden="true">📊</span> রিপোর্ট ও খরচ</li>
+      </ul>
     </div>
-    <!-- Password -->
-    <div class="form-group">
-      <label>পাসওয়ার্ড</label>
-      <div class="pass-wrap">
-        <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
-        <button class="pass-eye" type="button" onclick="togglePass('loginPass',this)">👁️</button>
+
+    <form class="login-form" novalidate onsubmit="event.preventDefault();doLogin()">
+      <h3 id="loginTitle">লগইন করুন</h3>
+      <div class="login-tabs" role="group" aria-label="কে লগইন করছেন">
+        <button type="button" id="loginTabOwner" aria-pressed="true" onclick="switchLoginTab('owner')">👑 মালিক</button>
+        <button type="button" id="loginTabStaff" aria-pressed="false" onclick="switchLoginTab('staff')">👤 স্টাফ</button>
       </div>
-    </div>
-    <!-- Remember me -->
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
-      <input type="checkbox" id="loginRemember" style="width:16px;height:16px;accent-color:var(--accent);cursor:pointer">
-      <label for="loginRemember" style="font-size:12px;color:var(--text2);cursor:pointer">এই ডিভাইসে মনে রাখুন</label>
-    </div>
-    <!-- Login button -->
-    <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()" style="padding:13px;font-size:14px;font-weight:700;letter-spacing:-.2px">
-      🔐 প্রবেশ করুন
-    </button>
-    <button class="btn btn-ghost btn-full" style="margin-top:8px" onclick="closeLogin()">বাতিল</button>
-    <!-- Default credentials hint (collapsible) -->
-    <div style="margin-top:14px;text-align:center">
-      <button onclick="$('loginHint').style.display=$('loginHint').style.display==='none'?'block':'none'" style="background:none;border:none;color:var(--text3);font-size:11px;cursor:pointer;font-family:inherit">ℹ️ Default credentials</button>
-      <div id="loginHint" style="display:none;margin-top:8px;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:11px;color:var(--text2);text-align:left;line-height:1.8">
-        <b>Owner:</b> <code style="background:var(--primary);padding:1px 6px;border-radius:4px">admin</code> / <code style="background:var(--primary);padding:1px 6px;border-radius:4px">admin123</code><br>
-        <b>Staff:</b> Staff username ও তাদের পাসওয়ার্ড
+      <div class="login-err" id="loginErr" role="alert"></div>
+      <div class="form-group">
+        <label for="loginUser" id="loginUserLabel">ইউজারনেম বা ইমেইল</label>
+        <input id="loginUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"
+          onkeydown="if(event.key==='Enter'&&!$('loginPass').value){event.preventDefault();$('loginPass').focus()}">
       </div>
-    </div>
+      <div class="form-group">
+        <label for="loginPass">পাসওয়ার্ড</label>
+        <div class="pass-wrap">
+          <input id="loginPass" type="password" placeholder="আপনার পাসওয়ার্ড" autocomplete="current-password" enterkeyhint="go"
+            onkeydown="_checkCaps(event)" onkeyup="_checkCaps(event)">
+          <button class="pass-eye" type="button" onclick="togglePass('loginPass',this)" title="দেখান" aria-label="পাসওয়ার্ড দেখান বা লুকান">👁️</button>
+        </div>
+        <p id="capsWarn" hidden>⚠️ Caps Lock চালু আছে</p>
+      </div>
+      <label class="login-remember"><input type="checkbox" id="loginRemember"> এই ডিভাইসে ইউজারনেম মনে রাখুন</label>
+      <button type="submit" class="btn btn-primary btn-full" id="loginBtn">প্রবেশ করুন</button>
+      <button type="button" class="login-back" onclick="closeLogin()">দোকানে ফিরে যান</button>
+      <p id="loginHint" hidden>প্রথমবার? ইউজারনেম <code>admin</code>, পাসওয়ার্ড <code>admin123</code>। লগইনের পর Settings থেকে পাসওয়ার্ড বদলে নিন।</p>
+    </form>
   </div>
 </div>
 

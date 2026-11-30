@@ -1,5 +1,5 @@
 // ফাইল যোগ/বাদ দিলে ASSETS তালিকা ও CACHE-এর ভার্সন আপডেট করুন
-const CACHE='supershop-v18';
+const CACHE='supershop-v19';
 const ASSETS=[
   "./",
   "index.html",
@@ -22,6 +22,7 @@ const ASSETS=[
   "css/15-footer.css",
   "css/16-polish.css",
   "css/17-store.css",
+  "css/18-login.css",
   "css/splash.css",
   "js/01-data-store.js",
   "js/02-helpers.js",

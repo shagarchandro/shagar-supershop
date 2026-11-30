@@ -1,0 +1,77 @@
+/* ══ ADMIN LOGIN ══ */
+#loginOverlay{--lg:var(--brand,#0a7d43);--lg-dark:color-mix(in srgb,var(--lg) 70%,#000);
+  display:none;position:fixed;inset:0;z-index:600;overflow-y:auto;padding:24px;background:rgba(4,20,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:'Poppins','Hind Siliguri',system-ui,sans-serif}
+#loginOverlay.show{display:flex;animation:fadeIn .2s ease}
+body:has(#loginOverlay.show){overflow:hidden}
+#loginOverlay :is(button,input){font-family:inherit}
+#loginOverlay .login-box{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);width:100%;max-width:860px;margin:auto;overflow:hidden;border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#loginOverlay.show .login-box{animation:modalIn .3s ease}
+#loginOverlay .login-close{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:var(--card3);color:var(--text);font-size:15px;cursor:pointer}
+
+/* দোকানের পরিচিতি */
+#loginOverlay .login-brand{position:relative;display:flex;flex-direction:column;justify-content:center;gap:16px;min-width:0;padding:64px 36px 40px;color:#fff;background:radial-gradient(circle at 20% 90%,color-mix(in srgb,var(--lg) 65%,#fff) 0,var(--lg) 30%,var(--lg-dark) 80%)}
+#loginOverlay .login-brand::before{content:'';position:absolute;inset:0 0 auto;height:30px;background:repeating-linear-gradient(90deg,#ffc21f 0 36px,#fff7df 36px 72px);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 20px no-repeat,radial-gradient(18px 10px at 50% 0,#000 98%,#0000) 0 20px/36px 10px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% 20px no-repeat,radial-gradient(18px 10px at 50% 0,#000 98%,#0000) 0 20px/36px 10px repeat-x}
+#loginOverlay #loginLogo{flex-shrink:0;width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:#fff;font-size:40px}
+#loginOverlay #loginLogo img{width:100%;height:100%;object-fit:contain}
+#loginOverlay .login-brand-text{min-width:0}
+#loginOverlay h2{font-size:28px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#loginOverlay .login-brand p{font-size:14px;opacity:.9}
+#loginOverlay .login-points{list-style:none;display:grid;gap:10px;margin-top:6px;font-size:14px}
+#loginOverlay .login-points li{display:flex;align-items:center;gap:12px}
+#loginOverlay .login-points span{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.16)}
+
+/* ফর্ম */
+#loginOverlay .login-form{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:44px 40px 32px}
+#loginOverlay h3{font-size:22px;font-weight:700;margin-bottom:18px}
+#loginOverlay .login-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:18px;padding:4px;border-radius:14px;background:var(--card3)}
+#loginOverlay .login-tabs button{min-height:40px;border:0;border-radius:11px;background:none;color:var(--text2);font-size:13px;font-weight:600;cursor:pointer}
+#loginOverlay .login-tabs button[aria-pressed="true"]{background:var(--lg);color:#fff}
+#loginOverlay .login-err{display:none;margin-bottom:14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--danger) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--text);font-size:13px;text-align:center}
+#loginOverlay .form-group label{font-size:13px;text-transform:none;letter-spacing:0}
+#loginOverlay .form-group input{height:48px;padding:0 14px;border:1.5px solid var(--border2);border-radius:12px;background:var(--card2);color:var(--text);font-size:15px}
+#loginOverlay .form-group input:focus{border-color:var(--lg);box-shadow:0 0 0 3px color-mix(in srgb,var(--lg) 25%,transparent)}
+#loginOverlay .pass-wrap input{padding-right:52px!important}
+#loginOverlay .pass-eye{right:6px;width:40px;height:40px;display:grid;place-items:center;border-radius:10px}
+#loginOverlay #capsWarn{margin-top:6px;font-size:12px;color:var(--text2)}
+#loginOverlay .login-remember{display:flex;align-items:center;gap:10px;min-height:32px;margin-bottom:14px;font-size:13px;color:var(--text2);cursor:pointer}
+#loginOverlay .login-remember input{flex-shrink:0;width:18px;height:18px;accent-color:var(--lg);cursor:pointer}
+#loginOverlay #loginBtn{min-height:50px;border:0;border-radius:12px;background:var(--lg);box-shadow:none;color:#fff;font-size:15px;font-weight:600}
+#loginOverlay #loginBtn:hover{background:var(--lg-dark)}
+#loginOverlay .login-back{align-self:center;margin-top:8px;min-height:40px;padding:0 12px;border:0;background:none;color:var(--text2);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#loginOverlay [hidden]{display:none}
+#loginOverlay #loginHint{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card3);color:var(--text2);font-size:12px;line-height:1.7;text-align:center}
+#loginOverlay code{padding:1px 6px;border-radius:5px;background:var(--card);color:var(--text)}
+#loginOverlay :focus-visible{outline:2px solid var(--lg);outline-offset:2px}
+#loginOverlay .login-brand :focus-visible{outline-color:#fff}
+
+/* ট্যাব ও ফোন: পরিচিতি উপরে, ফর্ম নিচে */
+@media(max-width:760px){
+  #loginOverlay .login-box{grid-template-columns:minmax(0,1fr);max-width:460px}
+  #loginOverlay .login-brand{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:46px 22px 20px}
+  #loginOverlay .login-points{display:none}
+  #loginOverlay #loginLogo{width:58px;height:58px;border-radius:16px;font-size:30px}
+  #loginOverlay h2{font-size:21px}
+  #loginOverlay .login-close{top:38px}
+  #loginOverlay .login-brand-text{padding-right:40px}
+  #loginOverlay .login-form{padding:22px 22px 24px}
+}
+/* ছোট ফোনে পুরো স্ক্রিন */
+@media(max-width:520px){
+  #loginOverlay{padding:0;background:var(--card)}
+  #loginOverlay .login-box{max-width:none;min-height:100%;grid-template-rows:auto 1fr;border-radius:0;box-shadow:none}
+  #loginOverlay .login-form{justify-content:flex-start;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
+  #loginOverlay .form-group input{font-size:16px}
+}
+/* কম উচ্চতার স্ক্রিন (আড়াআড়ি ফোন) */
+@media(max-height:620px) and (min-width:521px){
+  #loginOverlay{padding:12px}
+  #loginOverlay .login-points{display:none}
+  #loginOverlay .login-form{padding-block:20px}
+  #loginOverlay .login-brand{justify-content:flex-start;padding-block:44px 20px}
+  #loginOverlay h3{margin-bottom:10px;font-size:18px}
+  #loginOverlay .login-tabs{margin-bottom:10px}
+  #loginOverlay .form-group{margin-bottom:10px}
+  #loginOverlay .form-group input{height:42px}
+}

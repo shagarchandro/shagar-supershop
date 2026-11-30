@@ -50,6 +50,7 @@ css/
   15-footer.css
   16-polish.css
   17-store.css
+  18-login.css
   splash.css
 js/
   01-data-store.js
