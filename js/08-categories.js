@@ -9,7 +9,7 @@ function renderCats(){
   const thisMonth=today().slice(0,7);
   const catRevenue={};
   (DB.sales||[]).forEach(s=>{
-    if(s.time.slice(0,7)!==thisMonth) return;
+    if(localMonth(s.time)!==thisMonth) return;
     (s.items||[]).forEach(i=>{
       const p=DB.products.find(x=>x.id===i.productId);
       if(p&&p.cat){catRevenue[p.cat]=(catRevenue[p.cat]||0)+(i.price*i.qty);}

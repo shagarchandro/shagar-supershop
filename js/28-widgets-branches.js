@@ -230,7 +230,7 @@ function renderBranchComparison(){
   el.style.display='block';
   const thisMonth=today().slice(0,7);
   const stats=branches.map(b=>{
-    const sales=(DB.sales||[]).filter(s=>s.branchId===b.id&&s.time.slice(0,7)===thisMonth);
+    const sales=(DB.sales||[]).filter(s=>s.branchId===b.id&&localMonth(s.time)===thisMonth);
     const total=sales.reduce((a,s)=>a+s.total,0);
     return{name:b.name,total,count:sales.length};
   }).sort((a,b)=>b.total-a.total);

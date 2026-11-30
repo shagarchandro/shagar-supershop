@@ -190,7 +190,7 @@ function openStaffTargetModal(){
   openModal('🎯 স্টাফ মাসিক বিক্রয় লক্ষ্য',`
     <div style="margin-bottom:12px;font-size:12px;color:var(--text2)">প্রতিটি স্টাফের মাসিক বিক্রয় লক্ষ্য নির্ধারণ করুন</div>
     ${list.map(s=>{
-      const staffSales=DB.sales.filter(x=>x.staffId===s.id&&x.time.slice(0,7)===thisMonth).reduce((a,x)=>a+x.total,0);
+      const staffSales=DB.sales.filter(x=>x.staffId===s.id&&localMonth(x.time)===thisMonth).reduce((a,x)=>a+x.total,0);
       const target=targets[s.id]||0;
       const pct=target>0?Math.min(100,(staffSales/target)*100).toFixed(0):0;
       return`<div style="background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:8px">
@@ -410,13 +410,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 // ══════════════════════════════════════
 function getMonthComparison(){
   const now=new Date();
-  const thisMonth=now.toISOString().slice(0,7);
+  const thisMonth=localMonth(now);
   const lastMonthDate=new Date(now.getFullYear(),now.getMonth()-1,1);
-  const lastMonth=lastMonthDate.toISOString().slice(0,7);
-  const thisRev=DB.sales.filter(s=>s.time.slice(0,7)===thisMonth).reduce((a,s)=>a+s.total,0);
-  const lastRev=DB.sales.filter(s=>s.time.slice(0,7)===lastMonth).reduce((a,s)=>a+s.total,0);
-  const thisOrders=DB.orders.filter(o=>o.time.slice(0,7)===thisMonth).length+DB.sales.filter(s=>s.time.slice(0,7)===thisMonth).length;
-  const lastOrders=DB.orders.filter(o=>o.time.slice(0,7)===lastMonth).length+DB.sales.filter(s=>s.time.slice(0,7)===lastMonth).length;
+  const lastMonth=localMonth(lastMonthDate);
+  const thisRev=DB.sales.filter(s=>localMonth(s.time)===thisMonth).reduce((a,s)=>a+s.total,0);
+  const lastRev=DB.sales.filter(s=>localMonth(s.time)===lastMonth).reduce((a,s)=>a+s.total,0);
+  const thisOrders=DB.orders.filter(o=>localMonth(o.time)===thisMonth).length+DB.sales.filter(s=>localMonth(s.time)===thisMonth).length;
+  const lastOrders=DB.orders.filter(o=>localMonth(o.time)===lastMonth).length+DB.sales.filter(s=>localMonth(s.time)===lastMonth).length;
   const thisExp=DB.expenses.filter(e=>e.date.slice(0,7)===thisMonth).reduce((a,e)=>a+e.amount,0);
   const lastExp=DB.expenses.filter(e=>e.date.slice(0,7)===lastMonth).reduce((a,e)=>a+e.amount,0);
   const revChange=lastRev>0?(((thisRev-lastRev)/lastRev)*100):thisRev>0?100:0;

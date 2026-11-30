@@ -72,6 +72,10 @@ function exportAllData(){
     cashFloat:JSON.parse(localStorage.getItem('ss_cash_float')||'{}'),
     custNotes:JSON.parse(localStorage.getItem('ss_cust_notes')||'{}'),
     staffTargets:JSON.parse(localStorage.getItem('ss_staff_targets')||'{}'),
+    custBirthdays:JSON.parse(localStorage.getItem('ss_cust_birthdays')||'{}'),
+    favProducts:JSON.parse(localStorage.getItem('ss_fav_products')||'[]'),
+    heldBills:JSON.parse(localStorage.getItem('ss_held_bills')||'[]'),
+    labelPrefs:JSON.parse(localStorage.getItem('ss_label_prefs')||'{}'),
     attendance:DB.attendance,
     reviews:DB.reviews,
     payroll:DB.payroll,
@@ -136,6 +140,10 @@ function importAllData(input){
       if(data.cashFloat) localStorage.setItem('ss_cash_float',JSON.stringify(data.cashFloat));
       if(data.custNotes) localStorage.setItem('ss_cust_notes',JSON.stringify(data.custNotes));
       if(data.staffTargets) localStorage.setItem('ss_staff_targets',JSON.stringify(data.staffTargets));
+      if(data.custBirthdays) localStorage.setItem('ss_cust_birthdays',JSON.stringify(data.custBirthdays));
+      if(data.favProducts) localStorage.setItem('ss_fav_products',JSON.stringify(data.favProducts));
+      if(data.heldBills) localStorage.setItem('ss_held_bills',JSON.stringify(data.heldBills));
+      if(data.labelPrefs) localStorage.setItem('ss_label_prefs',JSON.stringify(data.labelPrefs));
       toast('✅ ডেটা রিস্টোর সম্পন্ন হয়েছে! পেজ রিফ্রেশ হচ্ছে...');
       logActivity('💾','ডেটা রিস্টোর','ব্যাকআপ ফাইল থেকে ডেটা পুনরুদ্ধার করা হয়েছে');
       setTimeout(()=>location.reload(),1500);
@@ -155,15 +163,15 @@ function getSalesTrend(period='week'){
   if(period==='week'){
     for(let i=6;i>=0;i--){
       const d=new Date(now);d.setDate(d.getDate()-i);
-      const key=d.toISOString().slice(0,10);
-      const rev=DB.sales.filter(s=>s.time.slice(0,10)===key).reduce((a,s)=>a+s.total,0);
+      const key=localDate(d);
+      const rev=DB.sales.filter(s=>localDate(s.time)===key).reduce((a,s)=>a+s.total,0);
       buckets.push({label:d.toLocaleDateString('en',{weekday:'short'}),value:rev,key});
     }
   }else{
     for(let i=5;i>=0;i--){
       const d=new Date(now.getFullYear(),now.getMonth()-i,1);
-      const key=d.toISOString().slice(0,7);
-      const rev=DB.sales.filter(s=>s.time.slice(0,7)===key).reduce((a,s)=>a+s.total,0);
+      const key=localMonth(d);
+      const rev=DB.sales.filter(s=>localMonth(s.time)===key).reduce((a,s)=>a+s.total,0);
       buckets.push({label:d.toLocaleDateString('bn-BD',{month:'short'}),value:rev,key});
     }
   }

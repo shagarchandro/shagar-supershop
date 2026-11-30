@@ -36,7 +36,7 @@ function sendBirthdayCoupon(phone,name){
   if(!phone){toast('কাস্টমারের ফোন নম্বর নেই','warn');return;}
   const code=`BDAY${(name||'CUST').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,4)||'CUST'}${Math.floor(Math.random()*900+100)}`;
   const expiry=new Date();expiry.setDate(expiry.getDate()+7);
-  const expiryStr=expiry.toISOString().slice(0,10);
+  const expiryStr=localDate(expiry);
   if(!DB.settings.coupons) DB.settings.coupons=[];
   DB.settings.coupons.push({code,value:10,type:'pct',limit:1,expiry:expiryStr,used:0,note:`জন্মদিন কুপন — ${name||phone}`});
   save(KEYS.settings,DB.settings);
@@ -213,8 +213,8 @@ function showCustLeaderboard(){
 function renderRevenueBreakdown(){
   const el=$('revenueBreakdownWidget');if(!el)return;
   const thisMonth=today().slice(0,7);
-  const monthSales=DB.sales.filter(s=>s.time.slice(0,7)===thisMonth);
-  const monthOrders=DB.orders.filter(o=>o.time.slice(0,7)===thisMonth);
+  const monthSales=DB.sales.filter(s=>localMonth(s.time)===thisMonth);
+  const monthOrders=DB.orders.filter(o=>localMonth(o.time)===thisMonth);
   const onlineRev=monthOrders.filter(o=>o.type==='online').reduce((s,o)=>s+o.total,0);
   const offlineRev=monthSales.reduce((s,s2)=>s+s2.total,0);
   const total=onlineRev+offlineRev||1;
@@ -434,7 +434,7 @@ function getStaffPerformanceDetailed(){
   const targets=JSON.parse(localStorage.getItem('ss_staff_targets')||'{}');
   const staffList=[{id:'owner',name:DB.adminUser||'Owner'},...(DB.staff||[]).filter(s=>s.active!==false).map(s=>({id:s.id,name:s.name}))];
   return staffList.map(s=>{
-    const monthSales=DB.sales.filter(x=>(x.staffId||'owner')===s.id&&x.time.slice(0,7)===thisMonth);
+    const monthSales=DB.sales.filter(x=>(x.staffId||'owner')===s.id&&localMonth(x.time)===thisMonth);
     const total=monthSales.reduce((a,x)=>a+x.total,0);
     const count=monthSales.length;
     const target=targets[s.id]||0;

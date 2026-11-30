@@ -33,8 +33,8 @@ function shareOrderWhatsApp(order){
 // ══════════════════════════════════════
 function showDayClose(){
   const todayStr=today();
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayStr);
-  const todayOrders=DB.orders.filter(o=>o.time.slice(0,10)===todayStr);
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr);
+  const todayOrders=DB.orders.filter(o=>localDate(o.time)===todayStr);
   const totalRev=todaySales.reduce((s,x)=>s+x.total,0);
   const cashRev=todaySales.filter(s=>s.payment==='Cash').reduce((s,x)=>s+x.total,0);
   const cardRev=todaySales.filter(s=>s.payment==='Card').reduce((s,x)=>s+x.total,0);
@@ -67,7 +67,7 @@ function showDayClose(){
 
 function printDayClose(){
   const todayStr=today();
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayStr);
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr);
   const totalRev=todaySales.reduce((s,x)=>s+x.total,0);
   const pa=$('printArea');
   const s=DB.settings;
@@ -88,7 +88,7 @@ function printDayClose(){
 
 function exportDayCloseCSV(){
   const todayStr=today();
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayStr);
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr);
   if(!todaySales.length){toast('আজ কোনো বিক্রয় নেই','warn');return;}
   const rows=[['ID','কাস্টমার','পেমেন্ট','মোট','সময়']];
   todaySales.forEach(s=>rows.push([s.id,s.custName||'সাধারণ',s.payment||'',s.total.toFixed(2),s.time]));
@@ -122,7 +122,7 @@ function openCashFloatModal(){
   const todayKey=today();
   const existing=JSON.parse(localStorage.getItem('ss_cash_float')||'{}');
   const todayFloat=existing[todayKey]||{amount:0,note:'',time:null};
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayKey&&(s.payment==='Cash'||s.splitCash>0));
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayKey&&(s.payment==='Cash'||s.splitCash>0));
   const cashIn=todaySales.reduce((s,x)=>s+(x.splitCash>0?x.splitCash:x.payment==='Cash'?x.total:0),0);
   const cashRefunds=DB.expenses.filter(e=>e.date===todayKey&&e.title.includes('রিফান্ড')).reduce((s,e)=>s+e.amount,0);
   const expectedCash=(todayFloat.amount||0)+cashIn-cashRefunds;

@@ -9,8 +9,8 @@ function applyDashDateRange(){
   const to=($('dashDateTo')||{value:''}).value;
   if(!from||!to){toast('শুরু ও শেষ তারিখ দিন','warn');return;}
   if(from>to){toast('শুরুর তারিখ শেষ তারিখের আগে হতে হবে','warn');return;}
-  const rangeSales=DB.sales.filter(s=>{const d=s.time.slice(0,10);return d>=from&&d<=to;});
-  const rangeOrders=DB.orders.filter(o=>{const d=o.time.slice(0,10);return d>=from&&d<=to;});
+  const rangeSales=DB.sales.filter(s=>{const d=localDate(s.time);return d>=from&&d<=to;});
+  const rangeOrders=DB.orders.filter(o=>{const d=localDate(o.time);return d>=from&&d<=to;});
   const rangeExp=DB.expenses.filter(e=>e.date>=from&&e.date<=to);
   const rangeRev=rangeSales.reduce((s,x)=>s+x.total,0);
   const rangeExpTotal=rangeExp.reduce((s,e)=>s+e.amount,0);

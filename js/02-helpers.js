@@ -3,7 +3,7 @@
 // ══════════════════════════════════════
 const $ = id => document.getElementById(id);
 const cur = ()=>DB.settings.currency||'৳';
-const taxRate = ()=>parseFloat(DB.settings.tax)||5;
+const taxRate = ()=>{const t=parseFloat(DB.settings.tax);return Number.isFinite(t)?t:5;};
 const fmt = n=>`${cur()}${(+n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 const uid = ()=>`${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 // ── Unified low-stock threshold logic ──
@@ -11,7 +11,18 @@ const uid = ()=>`${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 function _lowStockThreshold(p){ return (p.reorderLevel>0)?p.reorderLevel:(DB.settings.lowStockThreshold||5); }
 function isLowStock(p){ return p.stock>0 && p.stock<=_lowStockThreshold(p); } // কম আছে কিন্তু শেষ হয়নি
 function isLowOrOutStock(p){ return p.stock<=_lowStockThreshold(p); } // কম অথবা একদম শেষ
-const today = ()=>new Date().toISOString().slice(0,10);
+// ── স্থানীয় (ডিভাইসের টাইমজোন) তারিখ — toISOString() UTC দেয়, তাই বাংলাদেশে ভোর ৬টার আগে আগের দিন দেখাত ──
+function localDate(v=new Date()){
+  const d=new Date(v);
+  if(isNaN(d)) return '';
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function localMonth(v){ return localDate(v).slice(0,7); }
+function localDateTime(v=new Date()){
+  const d=new Date(v);
+  return localDate(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+const today = ()=>localDate();
 
 function togglePass(id,btn){
   const inp=document.getElementById(id);

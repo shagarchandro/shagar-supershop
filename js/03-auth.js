@@ -132,6 +132,7 @@ function doLogin(){
       sessionStorage.setItem('ss_admin_page',sessionStorage.getItem('ss_admin_page')||'dashboard');
       logActivity('🔐','Owner লগইন',`ব্যবহারকারী: ${u}`);
       _postLoginSuccess(DB.adminUser||'Admin','owner');
+      if(DB.adminPass==='admin123') setTimeout(()=>toast('⚠️ ডিফল্ট পাসওয়ার্ড চালু আছে — Settings থেকে বদলে নিন','warn'),1500);
       return;
     }
 

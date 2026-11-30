@@ -30,7 +30,7 @@ const STAFF_AVATARS=['👤','👨','👩','🧑','👨‍💼','👩‍💼','�
 function showStaffProfile(id){
   const s=(DB.staff||[]).find(x=>x.id===id);if(!s)return;
   const thisMonth=today().slice(0,7);
-  const monthSales=(DB.sales||[]).filter(x=>(x.staffId||'owner')===id&&x.time.slice(0,7)===thisMonth);
+  const monthSales=(DB.sales||[]).filter(x=>(x.staffId||'owner')===id&&localMonth(x.time)===thisMonth);
   const salesTotal=monthSales.reduce((a,x)=>a+x.total,0);
   const monthAtt=(DB.attendance||[]).filter(a=>a.staffId===id&&a.date.slice(0,7)===thisMonth);
   const lateCount=monthAtt.filter(a=>a.checkIn&&_attIsLate(a.checkIn)).length;

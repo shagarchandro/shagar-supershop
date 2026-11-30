@@ -43,7 +43,7 @@ function exportCustomersCSV(){
   const list=window._custList||[];
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
   const rows=[['নাম','ফোন','ইমেইল','মোট অর্ডার','মোট খরচ','টায়ার','শেষ অর্ডার']];
-  list.forEach(c=>rows.push([c.name,c.phone||'',c.email||'',c.orders,c.spent.toFixed(2),getCustomerTier(c.spent).name,c.last?c.last.slice(0,10):'']));
+  list.forEach(c=>rows.push([c.name,c.phone||'',c.email||'',c.orders,c.spent.toFixed(2),getCustomerTier(c.spent).name,c.last?localDate(c.last):'']));
   const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob);
@@ -225,7 +225,7 @@ function runQuickSearch(q){
   });
   // Sales
   DB.sales.filter(s=>s.id.toLowerCase().includes(lower)||(s.custName||'').toLowerCase().includes(lower)||(s.custPhone||'').includes(lower)).slice(0,3).forEach(s=>{
-    results.push({icon:'💰',label:s.id,sub:`${s.custName||'সাধারণ'} — ${fmt(s.total)} — ${s.time.slice(0,10)}`,action:()=>{closeModal();showPage('sales',null);}});
+    results.push({icon:'💰',label:s.id,sub:`${s.custName||'সাধারণ'} — ${fmt(s.total)} — ${localDate(s.time)}`,action:()=>{closeModal();showPage('sales',null);}});
   });
   // Customers
   const custMap={};
@@ -331,8 +331,8 @@ function updatePOSHeader(){
   if(nameEl) nameEl.textContent=`🖥️ ${DB.settings.name||'SuperShop'} — POS`;
   // Live today sales counter
   const todayStr=today();
-  const todayRev=DB.sales.filter(s=>s.time.slice(0,10)===todayStr).reduce((a,s)=>a+s.total,0);
-  const todayCount=DB.sales.filter(s=>s.time.slice(0,10)===todayStr).length;
+  const todayRev=DB.sales.filter(s=>localDate(s.time)===todayStr).reduce((a,s)=>a+s.total,0);
+  const todayCount=DB.sales.filter(s=>localDate(s.time)===todayStr).length;
   const el=$('posTodayTotal');
   if(el) el.textContent=todayCount>0?`আজ ${todayCount}টি বিল — ${fmt(todayRev)}`:'আজ কোনো বিক্রয় নেই';
 }

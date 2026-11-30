@@ -114,9 +114,9 @@ async function askAI(q){
   const inp=$('aiInput');if(inp)inp.value='';
   // Build shop context
   const todayStr=today();
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayStr);
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr);
   const thisMonth=todayStr.slice(0,7);
-  const monthSales=DB.sales.filter(s=>s.time.slice(0,7)===thisMonth);
+  const monthSales=DB.sales.filter(s=>localMonth(s.time)===thisMonth);
   const lowStock=DB.products.filter(p=>isLowStock(p));
   const outOfStock=DB.products.filter(p=>p.stock<1);
   const topProds=Object.entries(DB.sales.reduce((m,s)=>{

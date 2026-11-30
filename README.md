@@ -8,6 +8,10 @@
 
 আগের একক HTML ফাইলের ডেটা নতুন ঠিকানায় না দেখালে: পুরনো অ্যাপ থেকে Backup ডাউনলোড করে নতুনটিতে Restore করুন।
 
+## অফলাইন ও ইনস্টল
+`http://localhost` বা HTTPS হোস্টে চালালে অ্যাপ অফলাইনে চলে ও ইনস্টল করা যায় (`sw.js`, `manifest.webmanifest`)। সরাসরি ফাইল খুললে (`file://`) এই দুটি কাজ করে না।
+নতুন CSS/JS ফাইল যোগ করলে `sw.js`-এর `ASSETS` তালিকায় দিন।
+
 ## গুরুত্বপূর্ণ নিয়ম
 - `index.html`-এ CSS ও JS ফাইলের **ক্রম বদলাবেন না**। সব ফাইল একই global scope ভাগ করে।
 - ফাইল লোডের সময়ই যে কোড চলে, তা শুধু আগের (বা একই) ফাইলের জিনিস ব্যবহার করতে পারবে।
@@ -19,6 +23,9 @@
 index.html
 .gitignore
 README.md
+manifest.webmanifest
+sw.js
+icons/
 css/
   01-base.css
   02-components.css

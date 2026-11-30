@@ -154,8 +154,8 @@ function updateAdminQuickBar(){
   if(!isAdmin){bar.classList.remove('show');return;}
   bar.classList.add('show');
   const todayStr=today();
-  const todayOrders=DB.orders.filter(o=>o.time.slice(0,10)===todayStr).length;
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayStr).reduce((s,x)=>s+x.total,0);
+  const todayOrders=DB.orders.filter(o=>localDate(o.time)===todayStr).length;
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr).reduce((s,x)=>s+x.total,0);
   const lowStock=DB.products.filter(p=>isLowOrOutStock(p)).length;
   const qbP=$('qbProducts');if(qbP) qbP.textContent=DB.products.length;
   const qbO=$('qbOrders');if(qbO) qbO.textContent=todayOrders;

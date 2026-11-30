@@ -14,7 +14,7 @@ function loadSettings(){
   $('setName').value=s.name||'';
   $('setAddr').value=s.addr||'';
   $('setPhone').value=s.phone||'';
-  $('setTax').value=s.tax||5;
+  $('setTax').value=s.tax??5;
   const tm=$('setTaxMode');if(tm) tm.value=s.taxMode||'exclusive';
   $('setCurrency').value=s.currency||'৳';
   const mt=$('setMonthlyTarget');if(mt) mt.value=s.monthlyTarget||'';
@@ -117,7 +117,7 @@ function saveSettings(){
     name:$('setName').value,
     addr:$('setAddr').value,
     phone:$('setPhone').value,
-    tax:parseFloat($('setTax').value)||5,
+    tax:Number.isFinite(parseFloat($('setTax').value))?parseFloat($('setTax').value):5,
     currency:$('setCurrency').value||'৳',
     monthlyTarget:parseFloat(($('setMonthlyTarget')||{value:0}).value)||0,
     taxMode:($('setTaxMode')||{value:'exclusive'}).value,

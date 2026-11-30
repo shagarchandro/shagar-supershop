@@ -21,15 +21,15 @@ function loadDash(){
     ds.innerHTML=`<div class="stat-card skeleton skel-card"></div><div class="stat-card skeleton skel-card"></div><div class="stat-card skeleton skel-card"></div><div class="stat-card skeleton skel-card"></div>`;
   }
   const todayStr=today();
-  const yesterStr=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  const yesterStr=localDate(new Date(Date.now()-86400000));
   const thisMonth=todayStr.slice(0,7);
-  const todaySales=DB.sales.filter(s=>s.time.slice(0,10)===todayStr);
-  const yesterSales=DB.sales.filter(s=>s.time.slice(0,10)===yesterStr);
-  const monthSales=DB.sales.filter(s=>s.time.slice(0,7)===thisMonth);
+  const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr);
+  const yesterSales=DB.sales.filter(s=>localDate(s.time)===yesterStr);
+  const monthSales=DB.sales.filter(s=>localMonth(s.time)===thisMonth);
   const todayRev=todaySales.reduce((s,x)=>s+x.total,0);
   const yesterRev=yesterSales.reduce((s,x)=>s+x.total,0);
   const monthRev=monthSales.reduce((s,x)=>s+x.total,0);
-  const todayOrders=DB.orders.filter(o=>o.time.slice(0,10)===todayStr).length;
+  const todayOrders=DB.orders.filter(o=>localDate(o.time)===todayStr).length;
   const pendingOrders=DB.orders.filter(o=>o.status==='Pending').length;
   const lowStock=DB.products.filter(p=>isLowOrOutStock(p)).length;
   const totalCusts=DB.custUsers.length+new Set([...DB.orders,...DB.sales].map(o=>o.custPhone).filter(Boolean)).size;
@@ -320,10 +320,10 @@ function drawBarChart(){
   const days=[],labels=[];
   for(let i=6;i>=0;i--){
     const d=new Date();d.setDate(d.getDate()-i);
-    days.push(d.toISOString().slice(0,10));
+    days.push(localDate(d));
     labels.push(d.toLocaleDateString('en',{weekday:'short'}));
   }
-  const vals=days.map(d=>DB.sales.filter(s=>s.time.slice(0,10)===d).reduce((s,x)=>s+x.total,0));
+  const vals=days.map(d=>DB.sales.filter(s=>localDate(s.time)===d).reduce((s,x)=>s+x.total,0));
   const weekTotal=vals.reduce((s,v)=>s+v,0);
   const bct=$('barChartTotal');
   if(bct) bct.textContent=`৭ দিন: ${fmt(weekTotal)}`;

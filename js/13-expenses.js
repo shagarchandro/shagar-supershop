@@ -11,8 +11,8 @@ function renderExp(){
     (!cat||e.cat===cat)&&(!from||e.date>=from)&&(!to||e.date<=to)
   );
   const thisMonth=today().slice(0,7);
-  const lastMonthDate=new Date();lastMonthDate.setMonth(lastMonthDate.getMonth()-1);
-  const lastMonth=lastMonthDate.toISOString().slice(0,7);
+  const _now=new Date();const lastMonthDate=new Date(_now.getFullYear(),_now.getMonth()-1,1);
+  const lastMonth=localMonth(lastMonthDate);
   const monthly=DB.expenses.filter(e=>e.date.slice(0,7)===thisMonth).reduce((s,e)=>s+e.amount,0);
   const lastMonthly=DB.expenses.filter(e=>e.date.slice(0,7)===lastMonth).reduce((s,e)=>s+e.amount,0);
   const total=DB.expenses.reduce((s,e)=>s+e.amount,0);

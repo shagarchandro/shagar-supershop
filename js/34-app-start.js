@@ -28,25 +28,10 @@ const splashScreen={
 })();
 
 (function initPWA(){
-  // Inline manifest (no separate file needed)
-  const manifest={
-    name:'SuperShop Management System',
-    short_name:'SuperShop',
-    description:'প্রফেশনাল শপ ম্যানেজমেন্ট সিস্টেম',
-    start_url:'.',
-    display:'standalone',
-    background_color:'#0d1b2a',
-    theme_color:'#ff4d6d',
-    orientation:'any',
-    icons:[
-      {src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%23ff4d6d'/><text y='150' font-size='140' x='16'>🛒</text></svg>",sizes:'192x192',type:'image/svg+xml'},
-      {src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='80' fill='%23ff4d6d'/><text y='400' font-size='380' x='40'>🛒</text></svg>",sizes:'512x512',type:'image/svg+xml'}
-    ]
-  };
-  const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
+  // manifest ও service worker শুধু http(s)-এ কাজ করে (file:// থেকে নয়)
+  const isWeb=location.protocol.startsWith('http');
   const el=document.getElementById('pwaManifest');
-  if(el) el.href=url;
+  if(el&&isWeb) el.href='manifest.webmanifest';
 
   // Install prompt
   let _deferredInstallPrompt=null;
@@ -87,33 +72,8 @@ const splashScreen={
   };
 
   // Service Worker — offline support
-  if('serviceWorker' in navigator){
-    const swCode=`const CACHE='supershop-v1';
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil(
-  caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
-  .then(()=>self.clients.claim())
-));
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||!e.request.url.startsWith('http')) return;
-  e.respondWith(
-    caches.match(e.request).then(cached=>{
-      const fetchPromise=fetch(e.request).then(res=>{
-        if(res&&res.status===200&&res.type!=='opaque'){
-          const clone=res.clone();
-          caches.open(CACHE).then(c=>c.put(e.request,clone));
-        }
-        return res;
-      }).catch(()=>cached);
-      return cached||fetchPromise;
-    })
-  );
-});`;
-    try{
-      const swBlob=new Blob([swCode],{type:'application/javascript'});
-      const swUrl=URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).then(()=>{}).catch(()=>{});
-    }catch(e){}
+  if(isWeb&&'serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW registration failed',e));
   }
 })();
 

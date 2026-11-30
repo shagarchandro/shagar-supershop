@@ -1,0 +1,17 @@
+{
+  "name": "SuperShop Management System",
+  "short_name": "SuperShop",
+  "description": "প্রফেশনাল শপ ম্যানেজমেন্ট সিস্টেম",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0d1b2a",
+  "theme_color": "#ff4d6d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

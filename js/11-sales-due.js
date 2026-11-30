@@ -19,8 +19,8 @@ function renderSales(){
   }
   const list=DB.sales.filter(s=>
     (!q||s.id.toLowerCase().includes(q)||(s.custName||'').toLowerCase().includes(q)||(s.custPhone||'').includes(q))&&
-    (!from||s.time.slice(0,10)>=from)&&
-    (!to||s.time.slice(0,10)<=to)&&
+    (!from||localDate(s.time)>=from)&&
+    (!to||localDate(s.time)<=to)&&
     (!type||s.type===type)&&
     (!pay||s.payment===pay)&&
     (!branch||s.branchId===branch)
@@ -35,8 +35,8 @@ function renderSales(){
     const days=Math.max(1,Math.round((d2-d1)/86400000)+1);
     const prevTo=new Date(d1.getTime()-86400000);
     const prevFrom=new Date(prevTo.getTime()-(days-1)*86400000);
-    const prevFromStr=prevFrom.toISOString().slice(0,10), prevToStr=prevTo.toISOString().slice(0,10);
-    const prevRev=DB.sales.filter(s=>s.time.slice(0,10)>=prevFromStr&&s.time.slice(0,10)<=prevToStr).reduce((s,x)=>s+x.total,0);
+    const prevFromStr=localDate(prevFrom), prevToStr=localDate(prevTo);
+    const prevRev=DB.sales.filter(s=>localDate(s.time)>=prevFromStr&&localDate(s.time)<=prevToStr).reduce((s,x)=>s+x.total,0);
     if(prevRev>0){
       const growth=((totalRev-prevRev)/prevRev*100);
       const up=growth>=0;
@@ -387,7 +387,7 @@ function buildSalesReportHTML(list){
   list.forEach(x=>{const p=x.payment||'অজানা';byPayment[p]=(byPayment[p]||0)+(x.total||0);});
   const paymentRows=Object.entries(byPayment).sort((a,b)=>b[1]-a[1])
     .map(([p,amt])=>`<div class="pm-row"><span>${p}</span><span>${cur}${amt.toLocaleString('en-IN',{minimumFractionDigits:2})}</span></div>`).join('');
-  const dates=list.map(x=>x.time.slice(0,10)).sort();
+  const dates=list.map(x=>localDate(x.time)).sort();
   const rangeText=dates[0]===dates[dates.length-1]?dates[0]:`${dates[0]} — ${dates[dates.length-1]}`;
   const rows=list.map(x=>`
     <tr>
@@ -467,8 +467,8 @@ function _getFilteredSalesList(){
   const branch=($('salesBranch')||{value:''}).value;
   return DB.sales.filter(s=>
     (!q||s.id.toLowerCase().includes(q)||(s.custName||'').toLowerCase().includes(q)||(s.custPhone||'').includes(q))&&
-    (!from||s.time.slice(0,10)>=from)&&
-    (!to||s.time.slice(0,10)<=to)&&
+    (!from||localDate(s.time)>=from)&&
+    (!to||localDate(s.time)<=to)&&
     (!type||s.type===type)&&
     (!pay||s.payment===pay)&&
     (!branch||s.branchId===branch)
@@ -478,7 +478,7 @@ function exportCSV(){
   const list=_getFilteredSalesList();
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
   const rows=[['ID','কাস্টমার','পেমেন্ট','ধরন','মোট','তারিখ']];
-  list.forEach(s=>rows.push([s.id,s.custName||'সাধারণ',s.payment||'',s.type,s.total.toFixed(2),s.time.slice(0,10)]));
+  list.forEach(s=>rows.push([s.id,s.custName||'সাধারণ',s.payment||'',s.type,s.total.toFixed(2),localDate(s.time)]));
   _downloadCSV(rows,`sales_${today()}.csv`);
   toast('CSV ডাউনলোড হচ্ছে 📥');
 }
@@ -494,7 +494,7 @@ function exportSalesExcel(){
     'ধরন':s.type,
     'মোট':s.total,
     'বাকি':s.dueAmount||0,
-    'তারিখ':s.time.slice(0,10),
+    'তারিখ':localDate(s.time),
     'সময়':new Date(s.time).toLocaleTimeString('bn-BD')
   }));
   const ws=XLSX.utils.json_to_sheet(rows);

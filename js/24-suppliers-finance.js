@@ -188,12 +188,12 @@ function showProfitLoss(){
   const months=[];
   for(let i=5;i>=0;i--){
     const d=new Date(now.getFullYear(),now.getMonth()-i,1);
-    const key=d.toISOString().slice(0,7);
+    const key=localMonth(d);
     const label=d.toLocaleDateString('bn-BD',{year:'numeric',month:'short'});
-    const rev=DB.sales.filter(s=>s.time.slice(0,7)===key).reduce((a,s)=>a+s.total,0);
+    const rev=DB.sales.filter(s=>localMonth(s.time)===key).reduce((a,s)=>a+s.total,0);
     const exp=DB.expenses.filter(e=>e.date.slice(0,7)===key).reduce((a,e)=>a+e.amount,0);
     let cogs=0;
-    DB.sales.filter(s=>s.time.slice(0,7)===key).forEach(s=>s.items?.forEach(it=>{
+    DB.sales.filter(s=>localMonth(s.time)===key).forEach(s=>s.items?.forEach(it=>{
       const p=DB.products.find(x=>x.id===it.productId);
       if(p?.cost) cogs+=p.cost*it.qty;
     }));
@@ -246,12 +246,12 @@ function exportPLCSV(){
   const rows=[['মাস','বিক্রয়','ক্রয়খরচ','গ্রস মুনাফা','পরিচালন খরচ','নিট মুনাফা']];
   for(let i=5;i>=0;i--){
     const d=new Date(now.getFullYear(),now.getMonth()-i,1);
-    const key=d.toISOString().slice(0,7);
+    const key=localMonth(d);
     const label=d.toLocaleDateString('en',{year:'numeric',month:'short'});
-    const rev=DB.sales.filter(s=>s.time.slice(0,7)===key).reduce((a,s)=>a+s.total,0);
+    const rev=DB.sales.filter(s=>localMonth(s.time)===key).reduce((a,s)=>a+s.total,0);
     const exp=DB.expenses.filter(e=>e.date.slice(0,7)===key).reduce((a,e)=>a+e.amount,0);
     let cogs=0;
-    DB.sales.filter(s=>s.time.slice(0,7)===key).forEach(s=>s.items?.forEach(it=>{
+    DB.sales.filter(s=>localMonth(s.time)===key).forEach(s=>s.items?.forEach(it=>{
       const p=DB.products.find(x=>x.id===it.productId);
       if(p?.cost) cogs+=p.cost*it.qty;
     }));

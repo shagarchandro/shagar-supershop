@@ -3,7 +3,7 @@
 // ══════════════════════════════════════
 const CB_KEY='ss_cashbook';
 function getCashbookEntries(){
-  try{return JSON.parse(localStorage.getItem(CB_KEY)||'[]');}catch(e){return[];}
+  try{return JSON.parse(localStorage.getItem(CB_KEY)||'[]').map(e=>e.time?{...e,date:localDate(e.time)}:e);}catch(e){return[];}
 }
 function saveCashbookEntries(entries){
   localStorage.setItem(CB_KEY,JSON.stringify(entries));
@@ -12,7 +12,7 @@ function cbShiftDate(days){
   const el=$('cbDate');
   const cur=el.value||today();
   const d=new Date(cur);d.setDate(d.getDate()+days);
-  el.value=d.toISOString().slice(0,10);
+  el.value=localDate(d);
   renderCashbook();
 }
 function openCashbookMonthlySummary(){
@@ -23,7 +23,7 @@ function openCashbookMonthlySummary(){
   for(let d=1;d<=daysInMonth;d++){
     const dateStr=`${monthKey}-${String(d).padStart(2,'0')}`;
     const dayEntries=all.filter(e=>e.date===dateStr);
-    const posIncome=DB.sales.filter(s=>s.time.slice(0,10)===dateStr).reduce((s,x)=>s+(x.paidAmount||x.total),0);
+    const posIncome=DB.sales.filter(s=>localDate(s.time)===dateStr).reduce((s,x)=>s+(x.paidAmount||x.total),0);
     const inAmt=dayEntries.filter(e=>e.type==='in').reduce((s,e)=>s+e.amount,0)+posIncome;
     const outAmt=dayEntries.filter(e=>e.type==='out').reduce((s,e)=>s+e.amount,0);
     if(inAmt===0&&outAmt===0) continue;
@@ -65,7 +65,7 @@ function renderCashbook(){
   const totalIn=dayEntries.filter(e=>e.type==='in').reduce((s,e)=>s+e.amount,0);
   const totalOut=dayEntries.filter(e=>e.type==='out').reduce((s,e)=>s+e.amount,0);
   // Add today's POS sales as income
-  const posIncome=DB.sales.filter(s=>s.time.slice(0,10)===dateFilter).reduce((s,x)=>s+(x.paidAmount||x.total),0);
+  const posIncome=DB.sales.filter(s=>localDate(s.time)===dateFilter).reduce((s,x)=>s+(x.paidAmount||x.total),0);
   const netBalance=totalIn+posIncome-totalOut;
 
   $('cashbookStats').innerHTML=`
@@ -78,7 +78,7 @@ function renderCashbook(){
   let balance=0;
   const rows=[
     // POS auto entries
-    ...DB.sales.filter(s=>s.time.slice(0,10)===dateFilter).map(s=>({
+    ...DB.sales.filter(s=>localDate(s.time)===dateFilter).map(s=>({
       id:'pos_'+s.id,type:'in',amount:s.paidAmount||s.total,
       desc:`POS বিক্রয় — ${s.id} (${s.custName})`,
       time:s.time,auto:true
@@ -112,7 +112,7 @@ function openCashbookEntryModal(){
       <div class="form-group"><label>পরিমাণ (৳)</label><input id="cb_amount" type="number" min="0" placeholder="0.00"></div>
     </div>
     <div class="form-group"><label>বিবরণ</label><input id="cb_desc" placeholder="যেমন: ভাড়া, বেতন, বিবিধ আয়..."></div>
-    <div class="form-group"><label>তারিখ ও সময়</label><input id="cb_time" type="datetime-local" value="${new Date().toISOString().slice(0,16)}"></div>
+    <div class="form-group"><label>তারিখ ও সময়</label><input id="cb_time" type="datetime-local" value="${localDateTime(new Date())}"></div>
   `,`<button class="btn btn-ghost" onclick="closeModal()">বাতিল</button>
      <button class="btn btn-primary" onclick="saveCashbookEntry()">💾 সেভ করুন</button>`);
 }
@@ -124,7 +124,7 @@ function saveCashbookEntry(){
   if(!amount||!desc){toast('পরিমাণ ও বিবরণ দিন','warn');return;}
   const entries=getCashbookEntries();
   const t=time?new Date(time).toISOString():new Date().toISOString();
-  entries.push({id:`cb${uid()}`,type,amount,desc,time:t,date:t.slice(0,10)});
+  entries.push({id:`cb${uid()}`,type,amount,desc,time:t,date:localDate(t)});
   saveCashbookEntries(entries);
   closeModal();renderCashbook();
   toast(`✅ ${type==='in'?'আয়':'ব্যয়'} এন্ট্রি যোগ হয়েছে`);
@@ -140,7 +140,7 @@ function deleteCashbookEntry(id){
 function exportCashbookCSV(){
   const dateFilter=($('cbDate')||{value:''}).value||today();
   const entries=getCashbookEntries().filter(e=>e.date===dateFilter);
-  const posEntries=DB.sales.filter(s=>s.time.slice(0,10)===dateFilter).map(s=>({
+  const posEntries=DB.sales.filter(s=>localDate(s.time)===dateFilter).map(s=>({
     type:'in',amount:s.paidAmount||s.total,desc:`POS — ${s.id}`,time:s.time
   }));
   const all=[...posEntries,...entries].sort((a,b)=>new Date(a.time)-new Date(b.time));
@@ -169,7 +169,7 @@ function renderAppointments(){
   if(strip){
     strip.innerHTML=Array.from({length:7},(_,i)=>{
       const d=new Date();d.setDate(d.getDate()+i-1);
-      const ds=d.toISOString().slice(0,10);
+      const ds=localDate(d);
       const cnt=all.filter(a=>a.date===ds).length;
       const isSelected=ds===dateFilter;
       return`<div onclick="$('apptDate').value='${ds}';renderAppointments()" style="flex-shrink:0;width:54px;background:${isSelected?'var(--accent)':'var(--card2)'};border:1.5px solid ${isSelected?'var(--accent)':'var(--border)'};border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;transition:var(--transition)">

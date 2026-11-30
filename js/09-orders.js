@@ -7,7 +7,7 @@ function _ordQuickFilter(kind){
   const from=$('ordFrom'),to=$('ordTo'),st=$('ordStatus'),q=$('ordSearch');
   if(kind==='clear'){from.value='';to.value='';st.value='';q.value='';}
   else if(kind==='today'){const t=today();from.value=t;to.value=t;st.value='';}
-  else if(kind==='week'){const d=new Date();const day=d.getDay();const monday=new Date(d);monday.setDate(d.getDate()-((day+6)%7));from.value=monday.toISOString().slice(0,10);to.value=today();st.value='';}
+  else if(kind==='week'){const d=new Date();const day=d.getDay();const monday=new Date(d);monday.setDate(d.getDate()-((day+6)%7));from.value=localDate(monday);to.value=today();st.value='';}
   else if(kind==='pending'){from.value='';to.value='';st.value='Pending';}
   renderOrders();
 }
@@ -19,8 +19,8 @@ function renderOrders(){
   const list=DB.orders.filter(o=>
     (!q||o.id.toLowerCase().includes(q)||o.custName.toLowerCase().includes(q)||(o.custPhone||'').includes(q))&&
     (!st||o.status===st)&&
-    (!from||o.time.slice(0,10)>=from)&&
-    (!to||o.time.slice(0,10)<=to)
+    (!from||localDate(o.time)>=from)&&
+    (!to||localDate(o.time)<=to)
   );
   // Live stats
   const pending=DB.orders.filter(o=>o.status==='Pending').length;
@@ -127,11 +127,11 @@ function exportOrdersCSV(){
   const to=($('ordTo')||{value:''}).value;
   const list=DB.orders.filter(o=>
     (!q||o.id.toLowerCase().includes(q)||o.custName.toLowerCase().includes(q)||(o.custPhone||'').includes(q))&&
-    (!st||o.status===st)&&(!from||o.time.slice(0,10)>=from)&&(!to||o.time.slice(0,10)<=to)
+    (!st||o.status===st)&&(!from||localDate(o.time)>=from)&&(!to||localDate(o.time)<=to)
   );
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
   const rows=[['অর্ডার ID','কাস্টমার','ফোন','মোট','স্ট্যাটাস','তারিখ']];
-  list.forEach(o=>rows.push([o.id,o.custName,o.custPhone||'',o.total.toFixed(2),o.status,o.time.slice(0,10)]));
+  list.forEach(o=>rows.push([o.id,o.custName,o.custPhone||'',o.total.toFixed(2),o.status,localDate(o.time)]));
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob);

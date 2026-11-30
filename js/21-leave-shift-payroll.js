@@ -283,7 +283,7 @@ function generatePayrollForMonth(){
     if(!s.salary) return; // বেতন সেট করা না থাকলে স্কিপ
     const exists=DB.payroll.find(p=>p.staffId===s.id&&p.month===month);
     if(!exists){
-      const commission=s.commissionPct>0?Math.round((DB.sales||[]).filter(x=>(x.staffId||'owner')===s.id&&x.time.slice(0,7)===month).reduce((sum,x)=>sum+x.total,0)*s.commissionPct/100):0;
+      const commission=s.commissionPct>0?Math.round((DB.sales||[]).filter(x=>(x.staffId||'owner')===s.id&&localMonth(x.time)===month).reduce((sum,x)=>sum+x.total,0)*s.commissionPct/100):0;
       // Pending (undeducted) advances for this staff get auto-applied as deduction
       const pendingAdv=DB.settings.advances.filter(a=>a.staffId===s.id&&!a.deducted);
       const advTotal=pendingAdv.reduce((sum,a)=>sum+a.amount,0);
@@ -304,7 +304,7 @@ function bulkMarkPayrollPaid(){
     dueList.forEach(p=>{
       p.status='paid';p.paidDate=new Date().toISOString();
       if(!DB.expenses) DB.expenses=[];
-      DB.expenses.push({id:`e${uid()}`,title:`বেতন — ${p.staffName} (${p.month})`,cat:'Salary',amount:p.amount,date:new Date().toISOString().slice(0,10)});
+      DB.expenses.push({id:`e${uid()}`,title:`বেতন — ${p.staffName} (${p.month})`,cat:'Salary',amount:p.amount,date:localDate(new Date())});
     });
     save(KEYS.payroll,DB.payroll);save(KEYS.expenses,DB.expenses);
     logActivity('💵','বাল্ক বেতন পরিশোধ',`${dueList.length}টি এন্ট্রি পরিশোধিত`);
@@ -481,7 +481,7 @@ function markPayrollPaid(id){
   save(KEYS.payroll,DB.payroll);
   // Expenses-এও যোগ হবে হিসাবের সামঞ্জস্যের জন্য
   if(!DB.expenses) DB.expenses=[];
-  DB.expenses.push({id:`e${uid()}`,title:`বেতন — ${p.staffName} (${p.month})`,cat:'Salary',amount:p.amount,date:new Date().toISOString().slice(0,10)});
+  DB.expenses.push({id:`e${uid()}`,title:`বেতন — ${p.staffName} (${p.month})`,cat:'Salary',amount:p.amount,date:localDate(new Date())});
   save(KEYS.expenses,DB.expenses);
   toast(`✅ ${p.staffName}-এর বেতন পরিশোধ হয়েছে`,'success');
   logActivity('💵','বেতন পরিশোধ',`${p.staffName} — ${fmt(p.amount)} (${p.month})`);

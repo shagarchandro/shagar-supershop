@@ -1,0 +1,91 @@
+// ফাইল যোগ/বাদ দিলে ASSETS তালিকা ও CACHE-এর ভার্সন আপডেট করুন
+const CACHE='supershop-v2';
+const ASSETS=[
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "icons/icon.svg",
+  "css/01-base.css",
+  "css/02-components.css",
+  "css/03-pos.css",
+  "css/04-toolbar-footer.css",
+  "css/05-themes.css",
+  "css/06-features.css",
+  "css/07-layout.css",
+  "css/08-responsive.css",
+  "css/09-animations-cards.css",
+  "css/10-responsive-overrides-print.css",
+  "css/splash.css",
+  "js/01-data-store.js",
+  "js/02-helpers.js",
+  "js/03-auth.js",
+  "js/04-shop.js",
+  "js/05-print-pdf.js",
+  "js/06-dashboard.js",
+  "js/07-products.js",
+  "js/08-categories.js",
+  "js/09-orders.js",
+  "js/10-pos.js",
+  "js/11-sales-due.js",
+  "js/12-customers.js",
+  "js/13-expenses.js",
+  "js/14-settings.js",
+  "js/15-customer-auth.js",
+  "js/16-realtime.js",
+  "js/17-pos-tools.js",
+  "js/18-init-ui.js",
+  "js/19-discounts-returns.js",
+  "js/20-staff.js",
+  "js/21-leave-shift-payroll.js",
+  "js/22-backup-labels.js",
+  "js/23-reports-loyalty.js",
+  "js/24-suppliers-finance.js",
+  "js/25-customer-engagement.js",
+  "js/26-daily-operations.js",
+  "js/27-inventory-tools.js",
+  "js/28-widgets-branches.js",
+  "js/29-smart-features.js",
+  "js/30-cashbook-appointments.js",
+  "js/31-ai-assistant.js",
+  "js/32-pwa-notifications.js",
+  "js/33-extras.js",
+  "js/34-app-start.js"
+];
+const CDN=[
+  "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap",
+  "https://cdn.jsdelivr.net/npm/@zxing/library@0.19.1/umd/index.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+  "https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"
+];
+const CDN_HOSTS=['cdn.jsdelivr.net','cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];
+
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(CACHE);
+  await c.addAll(ASSETS);
+  // CDN না পেলেও ইনস্টল ব্যর্থ হবে না
+  await Promise.allSettled(CDN.map(async u=>c.put(u,await fetch(u,{mode:'no-cors'}))));
+  await self.skipWaiting();
+})()));
+
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(k=>k.startsWith('supershop-')&&k!==CACHE).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+
+async function store(req,res){
+  if(res.ok||res.type==='opaque') (await caches.open(CACHE)).put(req,res.clone());
+  return res;
+}
+
+self.addEventListener('fetch',e=>{
+  const req=e.request;
+  if(req.method!=='GET') return;
+  const url=new URL(req.url);
+  if(url.origin===location.origin){
+    // নিজের ফাইল: আগে নেটওয়ার্ক (নতুন আপডেট সাথে সাথে), অফলাইনে cache
+    e.respondWith(fetch(req).then(r=>store(req,r)).catch(async()=>(await caches.match(req,{ignoreSearch:true}))||Response.error()));
+  }else if(CDN_HOSTS.includes(url.hostname)){
+    e.respondWith(caches.match(req).then(c=>c||fetch(req).then(r=>store(req,r))));
+  }
+});
