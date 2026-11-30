@@ -1,0 +1,63 @@
+/* ══ SHOP HOME ══ */
+#shopPanel{font-family:'Poppins','Hind Siliguri',system-ui,sans-serif}
+#shopPanel :is(button,input,select){font-family:inherit}
+#shopPanel #shopContactBar{background:var(--sidebar)!important;border-color:var(--border)!important}
+
+#shopPanel .realtime-bar[hidden]{display:none}
+
+body.light-theme{--awning:#ffc9d3}
+
+/* হিরো: দোকানের শামিয়ানা (awning) ও সাইনবোর্ড */
+#shopPanel .shop-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;text-align:left;color:var(--text);background:var(--card);border-bottom:1px solid var(--border);padding:62px max(24px,calc((100% - 1280px)/2)) 30px}
+#shopPanel .shop-hero::before{content:'';position:absolute;inset:0 0 auto;height:34px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 40px,var(--awning,#fff4f1) 40px 80px);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 22px no-repeat,radial-gradient(20px 12px at 50% 0,#000 98%,#0000) 0 22px/40px 12px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% 22px no-repeat,radial-gradient(20px 12px at 50% 0,#000 98%,#0000) 0 22px/40px 12px repeat-x}
+#shopPanel .hero-main{min-width:0;max-width:640px}
+#shopPanel .shop-hero h1{font-size:clamp(26px,4.4vw,44px);font-weight:700;line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
+#shopPanel #shopSubDisplay{margin-top:4px;font-size:15px;color:var(--text2)}
+#shopPanel #shopHeroDesc{margin-top:6px;font-size:13px;color:var(--text2);max-width:60ch}
+#shopPanel .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#shopPanel .hero-actions .btn{min-height:42px;padding-inline:20px}
+#shopPanel #heroStats{display:flex;flex-wrap:wrap;gap:28px}
+#shopPanel .hero-stat{color:var(--text);text-align:left}
+#shopPanel .hero-stat .hs-num{font-size:28px;font-weight:700}
+#shopPanel .hero-stat .hs-lbl{font-size:12px;color:var(--text2);opacity:1}
+#shopPanel .trust-badges-bar{background:var(--sidebar)}
+#shopPanel .trust-badge{background:none;border-color:transparent;font-size:12px}
+#shopPanel .trust-badge:hover{transform:none;border-color:transparent}
+
+/* বেস্ট সেলার ও ফিচার্ড */
+#shopPanel :is(#bestSellersWrap,#featuredWrap){max-width:1312px;margin:0 auto}
+#shopPanel .shop-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+#shopPanel .strip-card{flex:0 0 220px;scroll-snap-align:start;display:flex;align-items:center;gap:10px;text-align:left;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text);cursor:pointer}
+#shopPanel .strip-card:hover{border-color:var(--accent)}
+#shopPanel #featuredStrip .strip-card{border-color:var(--accent3)}
+#shopPanel .strip-img{flex:0 0 56px;height:56px;border-radius:8px;overflow:hidden;background:var(--card3);display:grid;place-items:center;font-size:28px}
+#shopPanel .strip-img img{width:100%;height:100%;object-fit:cover}
+#shopPanel .strip-text{display:flex;flex-direction:column;min-width:0}
+#shopPanel .strip-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopPanel .strip-text b{font-size:14px;color:var(--accent)}
+#shopPanel .strip-text small{font-size:11px;color:var(--text2)}
+
+/* খোঁজা, সাজানো ও ক্যাটাগরি */
+#shopPanel .shop-controls{top:58px;flex-direction:column;flex-wrap:nowrap;background:var(--sidebar);padding:12px max(16px,calc((100% - 1280px)/2))}
+#shopPanel .shop-search-row{display:flex;gap:10px;min-width:0}
+#shopPanel .shop-controls input{flex:1 1 auto;min-width:0;height:44px}
+#shopPanel .shop-controls select{flex:0 1 210px;min-width:0;height:44px}
+#shopPanel .shop-controls [hidden]{display:none}
+#shopPanel .cat-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+#shopPanel .cat-chip{flex:0 0 auto;height:36px;padding:0 15px;border-radius:99px;border:1px solid var(--border2);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}
+#shopPanel .cat-chip:hover{border-color:var(--accent)}
+#shopPanel .cat-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+#shopPanel #productGrid{scroll-margin-top:180px}
+
+@media(max-width:768px){
+  #shopPanel .shop-hero{padding:50px 16px 22px;gap:16px}
+  #shopPanel #heroStats{gap:22px}
+  #shopPanel .hero-stat .hs-num{font-size:20px}
+  #shopPanel .shop-controls{top:52px;padding:10px 12px;gap:8px}
+  #shopPanel .shop-controls select{flex-basis:130px;font-size:12px}
+}
+@media(max-width:480px){ #shopPanel .shop-controls{top:50px} }
+@media(max-height:520px){ #shopPanel .shop-controls{position:static} }

@@ -26,7 +26,8 @@ function switchLoginTab(tab){
 function _setAdminUI(on){
   isAdmin=on;
   const na=$('navAdmin'),lb=$('logoutBtn'),ns=$('navShop'),qb=$('adminQuickBar'),db=$('dayCloseBtn');
-  if(na) na.style.display=on?'none':'inline-flex';
+  // লগইন অবস্থায়ও Admin বাটন থাকবে, যাতে Shop থেকে ফেরা যায়
+  if(na) na.style.display='inline-flex';
   if(lb){
     lb.style.display=on?'inline-flex':'none';
     const displayName=currentStaff?`${currentStaff.name} (${staffRoleLabel(currentStaff.role)})`:(DB.adminUser||'admin');

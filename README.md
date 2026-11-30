@@ -37,6 +37,9 @@ css/
   08-responsive.css
   09-animations-cards.css
   10-responsive-overrides-print.css
+  11-navbar.css
+  12-home.css
+  13-product-card.css
   splash.css
 js/
   01-data-store.js

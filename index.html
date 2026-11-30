@@ -11,7 +11,7 @@
 <link rel="manifest" id="pwaManifest">
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff4d6d'/><text y='.9em' font-size='80' x='10'>🛒</text></svg>">
 <title>SuperShop — Management System</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.19.1/umd/index.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
@@ -25,6 +25,9 @@
 <link rel="stylesheet" href="css/08-responsive.css">
 <link rel="stylesheet" href="css/09-animations-cards.css">
 <link rel="stylesheet" href="css/10-responsive-overrides-print.css">
+<link rel="stylesheet" href="css/11-navbar.css">
+<link rel="stylesheet" href="css/12-home.css">
+<link rel="stylesheet" href="css/13-product-card.css">
 </head>
 <body>
 
@@ -55,11 +58,11 @@
   <button id="menuToggle" onclick="toggleSidebar()" title="মেনু">☰</button>
   <div class="topnav-scroll" id="topnavScroll">
   <div class="topnav" id="topnavEl" onscroll="_checkTopnavScrollEnd()">
-    <button id="navShop" class="active" onclick="switchPanel('shop')">🏪 Shop</button>
+    <button id="navShop" class="active" onclick="switchPanel('shop')">🏪 <span class="nl">Shop</span></button>
     <button id="searchBtn" onclick="toggleQuickSearch()" title="দ্রুত খুঁজুন (Ctrl+K)">🔍</button>
-    <button id="cartBtn" onclick="toggleCart()">🛒 Cart <span class="cart-badge" id="cartCount" style="display:none">0</span></button>
+    <button id="cartBtn" onclick="toggleCart()">🛒 <span class="nl">Cart</span> <span class="cart-badge" id="cartCount" style="display:none">0</span></button>
     <button id="wishlistBtn" onclick="openWishlist()" style="position:relative">❤️ <span class="cart-badge" id="wishlistCount" style="display:none">0</span></button>
-    <button id="custLoginBtn" onclick="showCustAuth('login')" style="background:var(--card2)!important;color:var(--text)!important">👤 লগইন</button>
+    <button id="custLoginBtn" onclick="showCustAuth('login')">👤 <span class="nl">লগইন</span></button>
     <button id="custUserBtn" onclick="showCustMenu()" style="display:none;background:var(--card2)!important;color:var(--accent2)!important">👤 <span id="custUserName">User</span> ▾</button>
     <div class="notif-wrap">
       <button id="notifBtn" onclick="toggleNotif()" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px 8px;color:var(--text2)">🔔</button>
@@ -71,8 +74,8 @@
     <button id="pwaInstallBtn" onclick="window._triggerPWAInstall()" title="মোবাইল App হিসেবে Install করুন" style="display:none;background:linear-gradient(135deg,var(--accent),#c0223d);border:none;color:#fff;font-size:12px;padding:5px 10px;border-radius:7px;cursor:pointer;font-family:inherit;font-weight:600">📲 Install</button>
     <button id="shortcutBtn" onclick="$('shortcutPanel').classList.add('show')" title="শর্টকাট (Ctrl+/)" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px 8px;color:var(--text2)">⌨️</button>
     <button id="dayCloseBtn" onclick="showDayClose()" title="দিন বন্ধ রিপোর্ট" style="display:none;background:var(--card2)!important;color:var(--warning)!important;font-size:12px;padding:6px 10px">📊 দিন বন্ধ</button>
-    <button id="navAdmin" onclick="showAdminLogin()">⚙️ Admin</button>
-    <button id="logoutBtn" onclick="logoutAdmin()">🚪 Logout</button>
+    <button id="navAdmin" onclick="switchPanel('admin')" title="Admin">⚙️ <span class="nl">Admin</span></button>
+    <button id="logoutBtn" onclick="logoutAdmin()" style="display:none">🚪 Logout</button>
   </div>
   </div>
 </div>
@@ -274,21 +277,22 @@
 
   <!-- Hero -->
   <div class="shop-hero">
-    <div style="position:relative;z-index:2">
-      <div id="shopHeroLogo" style="display:none;margin-bottom:12px"><img id="shopHeroLogoImg" src="" style="height:60px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.4)"></div>
+    <div class="hero-main">
+      <div id="shopHeroLogo" style="display:none;margin-bottom:12px"><img id="shopHeroLogoImg" src="" alt="দোকানের লোগো" style="height:60px;border-radius:12px"></div>
       <h1>স্বাগতম <span id="shopNameDisplay">SuperShop</span> তে</h1>
-      <p id="shopSubDisplay" style="margin-top:6px;font-size:15px;opacity:.85">সেরা পণ্য, সেরা দামে</p>
-      <div id="shopHeroDesc" style="display:none;margin-top:8px;font-size:13px;opacity:.7;max-width:500px;margin-left:auto;margin-right:auto"></div>
-      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
-        <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)" onclick="document.getElementById('shopSearch').focus();document.getElementById('shopSearch').scrollIntoView({behavior:'smooth'})">🔍 পণ্য খুঁজুন</button>
-        <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)" onclick="toggleCart()">🛒 Cart দেখুন</button>
-        <button id="shopWhatsappBtn" style="display:none" class="btn" style="background:#25d366;color:#fff;border:none">📱 WhatsApp</button>
+      <p id="shopSubDisplay">সেরা পণ্য, সেরা দামে</p>
+      <div id="shopHeroDesc" style="display:none"></div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="document.getElementById('productGrid').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
+        <button class="btn btn-ghost" onclick="toggleCart()">🛒 কার্ট দেখুন</button>
+        <button id="shopWhatsappBtn" style="display:none" class="btn btn-whatsapp">📱 WhatsApp</button>
       </div>
-      <div id="heroStats" style="display:flex;gap:26px;justify-content:center;margin-top:26px;flex-wrap:wrap"></div>
     </div>
+    <div id="heroStats"></div>
   </div>
 
-  <div class="realtime-bar"><span class="rt-dot"></span> রিয়েল-টাইম আপডেট চালু — পণ্য ও স্টক লাইভ দেখানো হচ্ছে | মোট পণ্য: <span id="rtProductCount">0</span> | অনলাইন কাস্টমার: <span id="rtCustCount">0</span></div>
+  <!-- রিয়েল-টাইম কাউন্টার (JS ব্যবহার করে, ক্রেতাকে দেখানো হয় না) -->
+  <div class="realtime-bar" hidden><span id="rtProductCount">0</span> <span id="rtCustCount">0</span></div>
 
   <!-- Trust badges -->
   <div class="trust-badges-bar">
@@ -305,20 +309,29 @@
   <!-- Best Sellers strip -->
   <div id="bestSellersWrap" style="display:none;padding:16px 16px 4px">
     <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px">🔥 বেস্ট সেলার</div>
-    <div id="bestSellersStrip" style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory"></div>
+    <div id="bestSellersStrip" class="shop-strip"></div>
   </div>
 
   <!-- Featured Products strip -->
   <div id="featuredWrap" style="display:none;padding:16px 16px 4px">
     <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:10px">✨ ফিচার্ড পণ্য</div>
-    <div id="featuredStrip" style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory"></div>
+    <div id="featuredStrip" class="shop-strip"></div>
   </div>
 
   <div class="shop-controls">
-    <input type="text" id="shopSearch" placeholder="🔍 পণ্য খুঁজুন..." oninput="renderShop()">
-    <select id="shopCatFilter" onchange="renderShop()">
+    <div class="shop-search-row">
+      <input type="search" id="shopSearch" placeholder="🔍 পণ্য, ক্যাটাগরি বা ট্যাগ খুঁজুন..." aria-label="পণ্য খুঁজুন" oninput="renderShop()">
+      <select id="shopSort" aria-label="সাজানোর ধরন" onchange="renderShop()">
+        <option value="">সাজান: ডিফল্ট</option>
+        <option value="low">দাম: কম থেকে বেশি</option>
+        <option value="high">দাম: বেশি থেকে কম</option>
+        <option value="name">নাম অনুযায়ী</option>
+      </select>
+    </div>
+    <select id="shopCatFilter" onchange="renderShop()" hidden>
       <option value="">সব ক্যাটাগরি</option>
     </select>
+    <div id="shopCatChips" class="cat-chips" role="group" aria-label="ক্যাটাগরি"></div>
   </div>
   <div id="shopCatDescBanner" style="display:none"></div>
   <div class="product-grid" id="productGrid"></div>

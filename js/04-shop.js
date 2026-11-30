@@ -27,15 +27,7 @@ function renderBestSellersStrip(){
     .slice(0,10);
   if(!top.length){wrap.style.display='none';return;}
   wrap.style.display='block';
-  strip.innerHTML=top.map(({p,qty})=>`
-    <div onclick="scrollToProduct('${p.id}')" style="flex:0 0 130px;scroll-snap-align:start;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;cursor:pointer;transition:.15s" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
-      <div style="width:100%;height:70px;background:var(--card2);border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px">
-        ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:`<span style="font-size:30px">${p.icon||'📦'}</span>`}
-      </div>
-      <div style="font-size:11px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
-      <div style="font-size:12px;font-weight:800;color:var(--accent)">${fmt(p.price)}</div>
-      <div style="font-size:9px;color:var(--text2)">🔥 ${qty} বিক্রি</div>
-    </div>`).join('');
+  strip.innerHTML=top.map(({p,qty})=>_stripCard(p,`${qty}টি বিক্রি`)).join('');
 }
 function scrollToProduct(pid){
   $('shopSearch').value='';$('shopCatFilter').value='';
@@ -54,15 +46,13 @@ function renderFeaturedStrip(){
   const list=DB.products.filter(p=>p.featured&&p.stock>0);
   if(!list.length){wrap.style.display='none';return;}
   wrap.style.display='block';
-  strip.innerHTML=list.map(p=>`
-    <div onclick="scrollToProduct('${p.id}')" style="flex:0 0 130px;scroll-snap-align:start;background:var(--card);border:1px solid #ffd16655;border-radius:10px;padding:10px;cursor:pointer;transition:.15s;position:relative" onmouseover="this.style.borderColor='#ffd166'" onmouseout="this.style.borderColor='#ffd16655'">
-      <span style="position:absolute;top:4px;right:4px;font-size:13px">✨</span>
-      <div style="width:100%;height:70px;background:var(--card2);border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px">
-        ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:`<span style="font-size:30px">${p.icon||'📦'}</span>`}
-      </div>
-      <div style="font-size:11px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
-      <div style="font-size:12px;font-weight:800;color:var(--accent)">${fmt(p.price)}</div>
-    </div>`).join('');
+  strip.innerHTML=list.map(p=>_stripCard(p,'')).join('');
+}
+function _stripCard(p,note){
+  return `<button type="button" class="strip-card" data-id="${_esc(p.id)}" onclick="scrollToProduct(this.dataset.id)">
+    <span class="strip-img">${p.img?`<img src="${_esc(p.img)}" alt="">`:_esc(p.icon||'📦')}</span>
+    <span class="strip-text"><span class="strip-name">${_esc(p.name)}</span><b>${fmt(p.price)}</b>${note?`<small>${note}</small>`:''}</span>
+  </button>`;
 }
 // ══════════════════════════════════════
 //  🏆 HERO LIVE STATS (social proof)
@@ -84,6 +74,47 @@ function renderHeroStats(){
   if(avgRating>0) stats.push({num:avgRating.toFixed(1)+' ★',lbl:`${allRatings.length}টি রিভিউ`});
   el.innerHTML=stats.map(s=>`<div class="hero-stat"><div class="hs-num">${s.num}</div><div class="hs-lbl">${s.lbl}</div></div>`).join('');
 }
+// HTML-এ বসানোর আগে লেখা নিরাপদ করা
+function _esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function setShopCat(id){$('shopCatFilter').value=id;renderShop();}
+function renderShopCatChips(active){
+  const box=$('shopCatChips');if(!box)return;
+  const pos=box.scrollLeft;
+  box.innerHTML=[{id:'',name:'সব পণ্য',icon:''},...DB.cats].map(c=>
+    `<button type="button" class="cat-chip" aria-pressed="${c.id===active}" data-cat="${_esc(c.id)}" onclick="setShopCat(this.dataset.cat)">${_esc(c.icon||'')} ${_esc(c.name)}</button>`).join('');
+  box.scrollLeft=pos;
+}
+function _productCardHtml(p){
+  const c=DB.cats.find(x=>x.id===p.cat)||{};
+  const inStock=p.stock>0;
+  const low=inStock&&isLowOrOutStock(p);
+  const wished=wishlist.includes(p.id);
+  const rt=_getProductRating(p.id);
+  const id=_esc(p.id),name=_esc(p.name);
+  const badge=!inStock?'<span class="pc-badge out">স্টক শেষ</span>'
+    :low?`<span class="pc-badge low">মাত্র ${p.stock}টি বাকি</span>`
+    :p.featured?'<span class="pc-badge featured">ফিচার্ড</span>':'';
+  return `<article class="product-card${inStock?'':' is-out'}" data-pid="${id}">
+    <div class="product-img">
+      <button type="button" class="pc-media" data-id="${id}" onclick="openProductQuickView(this.dataset.id)" aria-label="${name} — বিস্তারিত দেখুন">
+        ${p.img?`<img src="${_esc(p.img)}" alt="" loading="lazy">`:`<span>${_esc(p.icon||'📦')}</span>`}
+      </button>
+      ${badge}
+      <button type="button" class="pc-wish" data-id="${id}" onclick="toggleWishlist(this.dataset.id)" aria-pressed="${wished}" aria-label="উইশলিস্টে যোগ বা বাদ দিন">${wished?'❤️':'🤍'}</button>
+    </div>
+    <div class="product-info">
+      <div class="cat">${_esc(c.icon||'')} ${_esc(c.name||'অন্যান্য')}</div>
+      <h3 title="${name}" data-id="${id}" onclick="openProductQuickView(this.dataset.id)">${name}</h3>
+      <button type="button" class="pc-rating" data-id="${id}" onclick="openProductReviews(this.dataset.id)">${rt.count?`${_starHtml(rt.avg)} (${rt.count})`:'রিভিউ দিন'}</button>
+      <div class="price">${fmt(p.price)} <small>/ ${_esc(p.unit||'পিস')}</small></div>
+      <div class="pc-actions">${inStock?`
+        <button type="button" class="btn btn-primary" data-id="${id}" onclick="addToCart(this.dataset.id)">🛒 কার্টে যোগ</button>
+        <button type="button" class="btn btn-ghost" data-id="${id}" onclick="buyNow(this.dataset.id)">কিনুন</button>`
+        :'<button type="button" class="btn btn-ghost" disabled>স্টক শেষ</button>'}
+      </div>
+    </div>
+  </article>`;
+}
 function renderShop(){
   const q=$('shopSearch').value.toLowerCase();
   const cat=$('shopCatFilter').value;
@@ -94,6 +125,7 @@ function renderShop(){
   // Populate cat filter
   $('shopCatFilter').innerHTML='<option value="">সব ক্যাটাগরি</option>'+DB.cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
   $('shopCatFilter').value=cat;
+  renderShopCatChips(cat);
   // Category description banner
   const catDescBanner=$('shopCatDescBanner');
   if(catDescBanner){
@@ -109,35 +141,12 @@ function renderShop(){
     const tagMatch=(p.tags||[]).some(t=>t.toLowerCase().includes(q));
     return(!q||p.name.toLowerCase().includes(q)||c.name?.toLowerCase().includes(q)||tagMatch)&&(!cat||p.cat===cat);
   });
+  const sort=($('shopSort')||{value:''}).value;
+  if(sort==='low') products.sort((a,b)=>a.price-b.price);
+  else if(sort==='high') products.sort((a,b)=>b.price-a.price);
+  else if(sort==='name') products.sort((a,b)=>a.name.localeCompare(b.name,'bn'));
   if(!products.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p></div>';return;}
-  grid.innerHTML=products.map(p=>{
-    const c=DB.cats.find(x=>x.id===p.cat)||{};
-    const inStock=p.stock>0;
-    const isLowStock=inStock&&isLowOrOutStock(p);
-    const imgHtml=p.img
-      ?`<img src="${p.img}" class="zoomable-img" onclick="event.stopPropagation();openLightbox('${p.img}')" style="width:100%;height:100%;object-fit:cover" title="বড় করে দেখতে ক্লিক করুন">`
-      :`<span style="font-size:48px">${p.icon||'📦'}</span>`;
-    const rt=_getProductRating(p.id);
-    return`<div class="product-card" data-pid="${p.id}">
-      <div class="product-img" style="${p.img?'padding:0;overflow:hidden':''}" onclick="openProductQuickView('${p.id}')" title="বিস্তারিত দেখতে ক্লিক করুন">${imgHtml}
-        <span class="stock-badge ${inStock?'in':'out'}" style="z-index:2">${inStock?`স্টক: ${p.stock}`:'শেষ'}</span>
-        ${isLowStock?`<span style="position:absolute;bottom:6px;left:6px;z-index:2;font-size:10px;font-weight:700;background:#ff6b3522;color:#ff6b35;border:1px solid #ff6b3555;padding:2px 8px;border-radius:99px;animation:urgencyPulse 1.5s ease-in-out infinite">🔥 মাত্র ${p.stock}টি বাকি!</span>`:''}
-        ${p.featured?`<span style="position:absolute;top:32px;right:6px;z-index:2;font-size:10px;font-weight:700;background:#ffd166;color:#1a2639;padding:2px 8px;border-radius:20px">✨ ফিচার্ড</span>`:''}
-        <span onclick="event.stopPropagation();toggleWishlist('${p.id}')" title="উইশলিস্টে যোগ/বাদ দিন" style="position:absolute;top:6px;left:6px;z-index:2;cursor:pointer;font-size:16px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))">${wishlist.includes(p.id)?'❤️':'🤍'}</span>
-      </div>
-      <div class="product-info">
-        <h3 title="${p.name}" style="cursor:pointer" onclick="openProductQuickView('${p.id}')">${p.name}</h3>
-        <div class="cat" style="${c.color?`color:${c.color}`:''}">${c.icon||''} ${c.name||'অন্যান্য'}</div>
-        <div class="price">${fmt(p.price)} <small>/ ${p.unit||'পিস'}</small></div>
-        <div style="cursor:pointer" onclick="openProductReviews('${p.id}')" title="রিভিউ দেখুন">${_starHtml(rt.avg)} <small style="color:var(--text2);font-size:11px">${rt.count?`(${rt.count})`:'রিভিউ দিন'}</small></div>
-        ${inStock?`<div class="pc-actions">
-          <button class="btn btn-ghost" onclick="addToCart('${p.id}')" title="কার্টে যোগ করুন">🛒 কার্ট</button>
-          <button class="btn btn-primary" onclick="buyNow('${p.id}')" title="সরাসরি কিনুন">⚡ কিনুন</button>
-        </div>`
-        :`<button class="btn btn-ghost btn-full" disabled style="opacity:.5">স্টক শেষ</button>`}
-      </div>
-    </div>`;
-  }).join('');
+  grid.innerHTML=products.map(p=>_productCardHtml(p)).join('');
   // Update realtime bar
   const rtP=$('rtProductCount');
   if(rtP) rtP.textContent=DB.products.filter(p=>p.stock>0).length;

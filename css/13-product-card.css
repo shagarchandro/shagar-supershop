@@ -1,0 +1,32 @@
+/* ══ PRODUCT CARD ══ */
+#shopPanel .product-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:auto;gap:16px;padding:18px max(16px,calc((100% - 1280px)/2)) 32px}
+#shopPanel .product-card{background:var(--card);border:1px solid var(--border);border-radius:16px;min-width:0}
+#shopPanel .product-card:hover{transform:none;border-color:var(--accent)}
+#shopPanel .product-img{height:auto;aspect-ratio:4/3;padding:0;overflow:hidden;background:var(--card3)}
+#shopPanel .pc-media{width:100%;height:100%;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;font-size:64px}
+#shopPanel .pc-media:focus-visible{outline-offset:-3px}
+#shopPanel .pc-media img{width:100%;height:100%;object-fit:cover}
+#shopPanel .pc-badge{position:absolute;left:0;bottom:10px;padding:4px 12px 4px 10px;border-radius:0 99px 99px 0;font-size:11px;font-weight:600;color:#fff;pointer-events:none}
+#shopPanel .pc-badge.low{background:#c2410c}
+#shopPanel .pc-badge.out{background:#475569}
+#shopPanel .pc-badge.featured{background:var(--accent3);color:#1a2639}
+#shopPanel .pc-wish{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-size:16px;display:grid;place-items:center}
+#shopPanel .is-out .pc-media{filter:grayscale(1);opacity:.55}
+#shopPanel .product-info{flex:1;padding:12px 14px 14px;gap:4px}
+#shopPanel .product-info .cat{font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopPanel .product-info h3{font-size:15px;line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;cursor:pointer;overflow-wrap:anywhere}
+#shopPanel .pc-rating{align-self:flex-start;border:0;background:none;padding:2px 0;color:var(--text2);font-size:12px;cursor:pointer}
+#shopPanel .product-info .price{font-size:20px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;margin-top:auto;padding-top:4px;overflow-wrap:anywhere}
+#shopPanel .pc-actions{flex-direction:row;gap:6px;margin-top:8px}
+#shopPanel .pc-actions .btn{height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
+#shopPanel .pc-actions .btn-primary{flex:1.6 1 0}
+@media(max-width:600px){
+  #shopPanel .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+  #shopPanel .pc-media{font-size:46px}
+  #shopPanel .pc-wish{width:32px;height:32px;top:6px;right:6px;font-size:14px}
+  #shopPanel .product-info{padding:10px}
+  #shopPanel .product-info h3{font-size:13px}
+  #shopPanel .product-info .price{font-size:16px}
+  #shopPanel .pc-actions{flex-direction:column}
+  #shopPanel .pc-actions .btn{width:100%;flex:none;font-size:12px;height:36px}
+}

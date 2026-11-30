@@ -1,0 +1,28 @@
+/* ══ NAVBAR ══ */
+#topbar .topnav{flex:1;gap:4px}
+#topbar .topnav>#navShop{margin-right:auto}
+#topbar .topnav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:38px;height:38px;border-radius:10px;white-space:nowrap}
+#topbar #cartBtn{border:1px solid var(--border2);color:var(--text);padding-inline:14px}
+#topbar #custLoginBtn{color:var(--text)}
+#topbar #navAdmin{background:var(--accent);color:#fff;padding-inline:14px}
+#topbar #navAdmin:hover{background:var(--accent-hover);color:#fff}
+
+#topbar :is(#navShop,#navAdmin)::after{content:none}
+body.admin-mode #navAdmin{display:none!important}
+
+/* ক্রেতার দেখার সময় অ্যাডমিন-সম্পর্কিত বাটন লুকানো */
+body:not(.admin-mode) :is(#menuToggle,#soundBtn,#shortcutBtn,#dayCloseBtn,.notif-wrap,.net-status.online){display:none!important}
+
+@media(max-width:768px){
+  body:not(.admin-mode) #topbar .logo span{display:inline}
+  body:not(.admin-mode) #topbar #custLoginBtn{display:inline-flex!important}
+  body:not(.admin-mode) #topbar #custUserBtn:not([style*="display: none"]):not([style*="display:none"]){display:inline-flex!important;font-size:0}
+  body:not(.admin-mode) #topbar #custUserBtn::before{content:'👤';font-size:16px}
+  body:not(.admin-mode) #topbar .topnav .nl,
+  body:not(.admin-mode) #topbar :is(#navShop,#searchBtn){display:none!important}
+  body:not(.admin-mode) #topbar .topnav{justify-content:flex-end;gap:2px}
+  body:not(.admin-mode) #topbar .topnav button{min-width:40px;height:40px;padding:0 8px;font-size:16px}
+}
+@media(max-width:360px){
+  body:not(.admin-mode) #topbar .logo span{display:none}
+}
