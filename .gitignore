@@ -1,0 +1,45 @@
+# অপারেটিং সিস্টেমের ফাইল
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# এডিটর / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# নির্ভরতা ও বিল্ড আউটপুট (ভবিষ্যতে npm বা বিল্ড টুল ব্যবহার করলে)
+node_modules/
+dist/
+build/
+.cache/
+
+# লগ ও অস্থায়ী ফাইল
+*.log
+*.tmp
+*.bak
+
+# গোপন তথ্য / কনফিগারেশন
+.env
+.env.*
+!.env.example
+.vercel/
+
+# অ্যাপ থেকে ডাউনলোড করা ডেটা
+# এগুলোতে কাস্টমার, স্টাফ, বিক্রয় তথ্য ও পাসওয়ার্ড থাকতে পারে — কখনো কমিট করবেন না
+SuperShop-Backup-*.json
+SuperShop-Contacts-*.vcf
+*.vcf
+*.csv
+*.xlsx
+*.pdf
+QR-*.png
+
+# আর্কাইভ
+*.zip

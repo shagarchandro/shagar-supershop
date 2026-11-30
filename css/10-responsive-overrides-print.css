@@ -1,0 +1,205 @@
+/* ══════════════════════════════════════
+   RESPONSIVE — MOBILE HAMBURGER SIDEBAR
+══════════════════════════════════════ */
+#menuToggle{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:4px 8px;line-height:1}
+#sidebarOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:98;backdrop-filter:blur(2px)}
+#sidebarOverlay.show{display:block}
+
+/* ── 1024px tablets ── */
+@media(max-width:1024px){
+  #sidebar{width:200px}
+  #adminContent{margin-left:200px}
+  .pos-grid{grid-template-columns:1fr 360px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .chart-grid{grid-template-columns:1fr}
+}
+
+/* ── 768px tablets/large phones ── */
+@media(max-width:768px){
+  /* Topbar */
+  #menuToggle{display:inline-flex}
+  #topbar{padding:0 12px;gap:6px}
+  #topbar .logo{font-size:15px}
+  #topbar .logo span{display:none}
+  .topnav button{padding:6px 9px;font-size:12px}
+  #navShop::after{content:'🏪'}
+  #navAdmin::after{content:'⚙️'}
+  #navShop span,#navAdmin span{display:none}
+  /* Hide text keep icons on very small */
+  #custLoginBtn{padding:6px 9px}
+  #logoutBtn{padding:6px 9px}
+
+  /* Sidebar drawer */
+  #sidebar{
+    display:block;
+    position:fixed;top:58px;left:0;bottom:0;
+    width:240px;z-index:99;
+    transform:translateX(-100%);
+    transition:transform .28s cubic-bezier(.4,0,.2,1);
+  }
+  #sidebar.open{transform:translateX(0)}
+  #adminContent{margin-left:0;padding:16px}
+
+  /* Grids */
+  .chart-grid{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+
+  /* Cart */
+  #cartSidebar{width:100%;border-left:none;border-top:1px solid var(--border);top:auto;bottom:0;height:85vh;transform:translateY(100%);transition:.3s}
+  #cartSidebar.open{transform:translateY(0)}
+
+  /* Shop */
+  .shop-hero{padding:32px 16px 24px}
+  .shop-hero h1{font-size:20px}
+  .shop-controls{padding:12px 14px;gap:8px}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:14px;gap:12px}
+  .product-img{height:110px}
+
+  /* POS — tablet/mobile */
+  /* NOTE: .pos-left/.pos-right height & position are governed by the
+     dedicated mobile POS layout block above (max-width:768px, !important) */
+  .pos-wrap{height:auto}
+  .pos-grid{grid-template-columns:1fr;height:auto;gap:12px}
+  .pos-products{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .pos-footer{max-height:none;overflow-y:visible}
+  .pay-methods,.pay-methods-row2{grid-template-columns:repeat(3,1fr)}
+  .pos-action-btns{grid-template-columns:1fr auto}
+  .pos-cust-row{grid-template-columns:1fr 1fr}
+
+  /* Tables */
+  .table-wrap{font-size:12px}
+  th,td{padding:9px 10px}
+
+  /* Toolbar */
+  .toolbar{flex-wrap:wrap;gap:8px}
+  .toolbar input,.toolbar select{flex:1;min-width:140px}
+  .toolbar .spacer{display:none}
+
+  /* Modal */
+  .modal{max-width:100%;margin:8px}
+
+  /* Page header */
+  .page-header h2{font-size:18px}
+}
+
+/* ── 480px small phones ── */
+@media(max-width:480px){
+  #topbar{height:52px;padding:0 10px}
+  .panel{padding-top:52px}
+  #sidebar{top:52px}
+  #adminContent{padding:12px}
+  .topnav button{padding:5px 8px;font-size:11px}
+  #logoutBtn span,.topnav #navShop{font-size:11px}
+
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat-card{padding:14px}
+  .stat-card .value{font-size:18px}
+  .stat-card .icon{font-size:22px}
+
+  .product-grid{grid-template-columns:repeat(2,1fr);padding:10px;gap:10px}
+  .product-img{height:90px;font-size:34px}
+  .product-info{padding:10px}
+  .product-info h3{font-size:12px}
+  .product-info .price{font-size:15px}
+  .btn.btn-primary.btn-full{padding:7px 10px;font-size:12px}
+
+  .shop-hero{padding:24px 12px 18px}
+  .shop-hero h1{font-size:17px}
+  .shop-controls{padding:10px 12px}
+
+  /* POS — small phones */
+  .pos-products{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}
+  .pos-card{padding:8px 6px}
+  .pos-card .pos-img{height:44px}
+  .pos-card .pos-icon{font-size:24px}
+  .pos-card h4{font-size:10px}
+  .pos-card .pos-price{font-size:11px}
+  .pos-card .pos-stock-label{display:none}
+  .pos-scanner-btn{width:36px;height:36px;font-size:15px}
+  .pos-search-bar{gap:6px}
+  .pos-search-bar input{font-size:14px!important;padding:8px 10px!important}
+  .pay-methods,.pay-methods-row2{grid-template-columns:repeat(3,1fr);gap:4px}
+  .pay-method-btn{padding:6px 3px}
+  .pay-method-btn .pm-icon{font-size:16px}
+  .pay-method-btn .pm-label{font-size:9px}
+  .pos-cust-row{grid-template-columns:1fr}
+  .pos-action-btns{grid-template-columns:1fr}
+  .pos-side-btns{flex-direction:row}
+  .pos-side-btns button{flex:1}
+  .pos-cash-row{gap:5px}
+  .pos-bill-item .pi-price{min-width:52px;font-size:11px}
+  .pos-bill-item .pi-qty button{width:20px;height:20px;font-size:12px}
+  .pos-bill-item .pi-qty span{min-width:18px;font-size:11px}
+  .pos-bill-item .pi-img{width:28px;height:28px;font-size:15px}
+  .pos-row.grand{font-size:14px}
+
+  .toolbar input,.toolbar select{min-width:100px;font-size:12px}
+
+  /* hide some table cols on very small */
+  .hide-xs{display:none}
+
+  .chart-grid{gap:10px}
+  .chart-box{padding:14px}
+
+  .login-box{padding:24px 18px;width:calc(100vw - 32px)}
+  .modal-body{padding:16px}
+  .modal-footer{flex-wrap:wrap}
+  .modal-footer button{flex:1}
+}
+
+/* ── 360px extra small ── */
+@media(max-width:360px){
+  #topbar{height:50px;padding:0 8px;gap:4px}
+  .panel{padding-top:50px}
+  #sidebar{top:50px}
+  .topnav button{padding:5px 7px;font-size:11px}
+  #searchBtn,#themeBtn{padding:4px 6px;font-size:16px}
+  .product-grid{grid-template-columns:repeat(2,1fr);padding:8px;gap:8px}
+  .stat-grid{grid-template-columns:1fr 1fr;gap:6px}
+  .stat-card{padding:12px}
+  .stat-card .value{font-size:16px}
+  .pos-products{grid-template-columns:repeat(3,1fr)}
+  #posShopNameDisplay{font-size:15px!important;white-space:normal!important;word-break:break-word}
+  .pay-methods,.pay-methods-row2{grid-template-columns:repeat(2,1fr)}
+  .pos-bill-item .pi-price{min-width:50px;font-size:11px}
+  .admin-quick-bar{gap:10px;font-size:11px;padding:5px 12px}
+  .toolbar{gap:6px}
+  .toolbar input,.toolbar select{font-size:11px;padding:6px 8px}
+  .pos-scanner-btn{width:32px;height:32px;font-size:14px}
+  .pos-search-bar{gap:4px}
+  .pos-search-bar input{padding:7px 8px!important}
+}
+
+/* ── ULTRA NARROW / FOLDABLE COVER SCREENS (<320px) ── */
+@media(max-width:320px){
+  #topbar{padding:0 6px;gap:3px}
+  #topbar .logo{font-size:13px}
+  .pos-products{grid-template-columns:repeat(2,1fr);gap:4px}
+  .pos-card h4{font-size:9px}
+  .pos-card .pos-price{font-size:10px}
+  .stat-grid{grid-template-columns:1fr}
+  .pos-scanner-btn{width:30px;height:30px;font-size:13px}
+  .pos-search-bar input{font-size:12px!important;padding:6px 7px!important}
+  .pay-methods,.pay-methods-row2{grid-template-columns:1fr 1fr}
+  .btn{padding:5px 8px;font-size:10px}
+  .modal-body{padding:10px}
+  th,td{padding:5px 6px;font-size:10px}
+}
+
+/* ── LARGE DESKTOP / ULTRA-WIDE (>1440px): give POS bill panel more room ── */
+@media(min-width:1440px){
+  .pos-grid{grid-template-columns:1fr 440px}
+  .pos-products{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(min-width:1920px){
+  .pos-grid{grid-template-columns:1fr 480px}
+  .pos-products{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+
+/* ── Print improvements ── */
+@media print{
+  #siteFooter,#topbar,#sidebar,#adminPanel .admin-quick-bar,
+  #cartSidebar,#custAuthModal,#loginOverlay,#notifPanel,
+  #quickSearch,.topnav,#menuToggle{display:none!important}
+}

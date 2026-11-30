@@ -1,0 +1,101 @@
+/* ── LIGHT THEME ── */
+body.light-theme{
+  --primary:#f2f5f9;--sidebar:#ffffff;--card:#ffffff;--card2:#f7f9fc;--card3:#eef2f8;
+  --text:#1a2b3c;--text2:#5a7a96;--text3:#8fa8c0;
+  --border:#dde6ef;--border2:#c8d8e8;
+  --shadow:0 2px 16px rgba(0,0,0,.08);--shadow-lg:0 6px 32px rgba(0,0,0,.12);
+}
+body.light-theme #topbar{background:#fff;border-bottom:1px solid #dde6ef;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+body.light-theme .topnav-scroll::after{background:linear-gradient(90deg,transparent,#fff)}
+body.light-theme #sidebar{background:#fff;border-right:1px solid #dde6ef}
+body.light-theme .sidebar-item{color:#5a7a96}
+body.light-theme .sidebar-item:hover{background:#f2f5f9;color:#1a2b3c}
+body.light-theme .sidebar-item.active{background:rgba(255,77,109,.08);color:var(--accent);border-left-color:var(--accent)}
+body.light-theme .stat-card{background:#fff;border-color:#dde6ef;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+/* POS light theme - consolidated */
+body.light-theme .pos-right{background:#fff;border-color:#dde6ef}
+body.light-theme .pos-card{background:#fff;border-color:#dde6ef}
+body.light-theme .pos-card:hover{border-color:var(--accent)}
+body.light-theme .pos-bill-header{background:linear-gradient(135deg,#f7f9fc,#fff)}
+body.light-theme .pos-bill-items{background:#fff}
+body.light-theme .pos-bill-item:hover{background:#f7f9fc;border-radius:7px}
+body.light-theme .pos-bill-item .pi-qty button{background:#eef2f8;border-color:#dde6ef;color:#1a2b3c}
+body.light-theme .pos-bill-item .pi-qty span{background:#eef2f8;color:#1a2b3c}
+body.light-theme .pos-bill-item .pi-img{background:#f7f9fc;border-color:#dde6ef}
+body.light-theme .pos-bill-clear{border-color:#dde6ef;color:#5a7a96}
+body.light-theme .pos-footer{background:#f7f9fc;border-top-color:#dde6ef}
+body.light-theme .pos-totals{background:#fff;border-color:#dde6ef}
+body.light-theme .pos-search-bar input{background:#f7f9fc;border-color:#dde6ef;color:#1a2b3c}
+body.light-theme .pos-cat-tab{background:#f7f9fc;border-color:#dde6ef;color:#5a7a96}
+body.light-theme .pay-method-btn{background:#f7f9fc;border-color:#dde6ef}
+body.light-theme .pos-cash-row{background:#f7f9fc;border-color:#dde6ef}
+body.light-theme .pos-cash-row input{background:#fff;border-color:#dde6ef;color:#1a2b3c}
+body.light-theme .pos-cust-row input{background:#fff;border-color:#dde6ef;color:#1a2b3c}
+body.light-theme .pos-note-input{background:#fff;border-color:#dde6ef;color:#1a2b3c}
+body.light-theme .pos-side-btns button{background:#f7f9fc;border-color:#dde6ef;color:#5a7a96}
+body.light-theme .btn-generate{box-shadow:0 4px 14px rgba(0,180,140,.25)}
+body.light-theme table th{background:#f2f5f9;color:#5a7a96}
+body.light-theme td{border-bottom-color:#eef2f8}
+body.light-theme .modal{background:#fff;border-color:#dde6ef}
+body.light-theme .form-group input,
+body.light-theme .form-group select,
+body.light-theme .form-group textarea{background:#f7f9fc;border-color:#dde6ef;color:#1a2b3c}
+body.light-theme .chart-box{background:#fff;border-color:#dde6ef}
+body.light-theme #notifPanel{background:#fff;border-color:#dde6ef}
+body.light-theme .notif-item:hover{background:rgba(255,255,255,.035)}
+body.light-theme .login-box{background:#fff;border-color:#dde6ef}
+body.light-theme .admin-quick-bar{background:#f7f9fc;border-bottom-color:#dde6ef}
+body.light-theme .product-card{background:#fff;border-color:#dde6ef}
+body.light-theme .site-footer{background:#fff;border-top-color:#dde6ef}
+/* Admin panel-এ footer সম্পূর্ণ লুকানো */
+#adminPanel.active~#siteFooter,
+body.admin-mode #siteFooter,
+.admin-mode #siteFooter{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;pointer-events:none!important}
+/* Admin panel-এ শপ-নির্দিষ্ট টপবার বাটন লুকানো — Cart/Wishlist/কাস্টমার লগইন এখানে অপ্রাসঙ্গিক */
+body.admin-mode #cartBtn,
+body.admin-mode #wishlistBtn,
+body.admin-mode #custLoginBtn,
+body.admin-mode #custUserBtn,
+body.admin-mode #pwaInstallBtn{display:none!important}
+body.light-theme .realtime-bar{background:#f7f9fc;border-bottom-color:#dde6ef}
+body.light-theme .cart-item{background:#f7f9fc}
+body.light-theme #cartSidebar{background:#fff}
+body.light-theme .welcome-banner{background:linear-gradient(135deg,#ff4d6d 0%,#c0223d 40%,#8b0000 100%);position:relative;overflow:hidden}
+.welcome-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,rgba(255,255,255,.06) 0%,transparent 50%);pointer-events:none}
+body.light-theme .topnav button{color:#5a7a96}
+body.light-theme .topnav button:hover{background:#f2f5f9;color:#1a2b3c}
+body.light-theme #cartBtn,body.light-theme #custLoginBtn,body.light-theme #custUserBtn{background:#f2f5f9!important;color:#1a2b3c!important}
+body.light-theme .order-history-item{background:#f7f9fc;border-color:#dde6ef}
+body.light-theme .qs-box{background:#fff;border-color:#dde6ef}
+body.light-theme .qs-result:hover{background:rgba(255,255,255,.04)}
+body.light-theme #quickSearch{background:rgba(0,0,0,.5)}
+body.light-theme .table-wrap{border-color:#dde6ef}
+
+/* ══ AMOLED THEME ══ */
+body.amoled-theme{
+  --primary:#000000;--sidebar:#0a0a0a;--card:#0f0f0f;--card2:#141414;--card3:#1a1a1a;
+  --text:#ffffff;--text2:#a0a0a0;--text3:#606060;
+  --border:#222222;--border2:#2a2a2a;
+  --shadow:0 2px 16px rgba(0,0,0,.8);--shadow-lg:0 6px 32px rgba(0,0,0,.9);
+}
+body.amoled-theme #topbar{background:#000;border-bottom:1px solid #1a1a1a}
+body.amoled-theme .topnav-scroll::after{background:linear-gradient(90deg,transparent,#000)}
+body.amoled-theme #sidebar{background:#000;border-right:1px solid #1a1a1a}
+body.amoled-theme .sidebar-item.active{background:rgba(255,77,109,.15);border-left-color:var(--accent)}
+body.amoled-theme .stat-card{background:#0f0f0f;border-color:#1a1a1a}
+body.amoled-theme .chart-box{background:#0f0f0f;border-color:#1a1a1a}
+body.amoled-theme .modal{background:#0a0a0a;border-color:#222}
+body.amoled-theme .pos-right{background:#000}
+body.amoled-theme .pos-card{background:#0f0f0f;border-color:#1a1a1a}
+body.amoled-theme .pos-card:hover{border-color:var(--accent)}
+body.amoled-theme .pos-footer{background:#000;border-top-color:#1a1a1a}
+body.amoled-theme .pos-totals{background:#0a0a0a;border-color:#1a1a1a}
+body.amoled-theme .login-box{background:#0a0a0a;border-color:#222}
+body.amoled-theme .admin-quick-bar{background:#000;border-bottom-color:#1a1a1a}
+body.amoled-theme table th{background:#0a0a0a}
+body.amoled-theme .form-group input,
+body.amoled-theme .form-group select,
+body.amoled-theme .form-group textarea{background:#111;border-color:#222;color:#fff}
+body.amoled-theme .pay-method-btn{background:#0f0f0f;border-color:#222}
+body.amoled-theme .pos-search-bar input{background:#111;border-color:#222;color:#fff}
+

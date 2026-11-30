@@ -1,0 +1,69 @@
+# SuperShop Management System
+
+রিটেইল POS ও ব্যবসা পরিচালনার অ্যাপ। শুধু HTML, CSS ও JavaScript; ডেটা ব্রাউজারের localStorage-এ থাকে।
+
+## চালানো
+`index.html` ব্রাউজারে খুলুন, অথবা প্রজেক্ট ফোল্ডারে `python3 -m http.server 8000` চালিয়ে http://localhost:8000 খুলুন।
+কোনো বিল্ড ধাপ নেই। ফন্ট ও কিছু লাইব্রেরি CDN থেকে আসে।
+
+আগের একক HTML ফাইলের ডেটা নতুন ঠিকানায় না দেখালে: পুরনো অ্যাপ থেকে Backup ডাউনলোড করে নতুনটিতে Restore করুন।
+
+## গুরুত্বপূর্ণ নিয়ম
+- `index.html`-এ CSS ও JS ফাইলের **ক্রম বদলাবেন না**। সব ফাইল একই global scope ভাগ করে।
+- ফাইল লোডের সময়ই যে কোড চলে, তা শুধু আগের (বা একই) ফাইলের জিনিস ব্যবহার করতে পারবে।
+- `type="module"` যোগ করবেন না; তাহলে HTML-এর `onclick` ফাংশনগুলো কাজ করবে না।
+- ডিফল্ট অ্যাডমিন পাসওয়ার্ড কোডেই আছে, প্রথম ব্যবহারে বদলে নিন।
+
+## ফোল্ডার কাঠামো
+```
+index.html
+.gitignore
+README.md
+css/
+  01-base.css
+  02-components.css
+  03-pos.css
+  04-toolbar-footer.css
+  05-themes.css
+  06-features.css
+  07-layout.css
+  08-responsive.css
+  09-animations-cards.css
+  10-responsive-overrides-print.css
+  splash.css
+js/
+  01-data-store.js
+  02-helpers.js
+  03-auth.js
+  04-shop.js
+  05-print-pdf.js
+  06-dashboard.js
+  07-products.js
+  08-categories.js
+  09-orders.js
+  10-pos.js
+  11-sales-due.js
+  12-customers.js
+  13-expenses.js
+  14-settings.js
+  15-customer-auth.js
+  16-realtime.js
+  17-pos-tools.js
+  18-init-ui.js
+  19-discounts-returns.js
+  20-staff.js
+  21-leave-shift-payroll.js
+  22-backup-labels.js
+  23-reports-loyalty.js
+  24-suppliers-finance.js
+  25-customer-engagement.js
+  26-daily-operations.js
+  27-inventory-tools.js
+  28-widgets-branches.js
+  29-smart-features.js
+  30-cashbook-appointments.js
+  31-ai-assistant.js
+  32-pwa-notifications.js
+  33-extras.js
+  34-app-start.js
+```
