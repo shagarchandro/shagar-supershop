@@ -81,70 +81,6 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
 }
 @media(max-width:360px){body:not(.admin-mode) #topbar .logo span{display:none}}
 
-/* ══ ব্যানার ══ */
-#shopPanel #homeBanner{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:14px;padding:16px 16px 0}
-#shopPanel #slider{position:relative;overflow:hidden;border-radius:18px;min-width:0;background:var(--leaf-dark)}
-#shopPanel #slideTrack{display:flex;height:100%;transition:transform .5s ease}
-#shopPanel .slide{flex:0 0 100%;min-width:0;min-height:320px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:34px 56px 44px;position:relative}
-#shopPanel .slide-brand{color:#fff;background:radial-gradient(circle at 85% 45%,color-mix(in srgb,var(--leaf) 55%,#fff) 0,var(--leaf) 28%,var(--leaf-dark) 75%)}
-#shopPanel .slide-brand::before{content:'';position:absolute;inset:0 0 auto;height:24px;background:repeating-linear-gradient(90deg,#ffc21f 0 36px,#fff7df 36px 72px);
-  -webkit-mask:linear-gradient(#000 0 0) top/100% 14px no-repeat,radial-gradient(18px 10px at 50% 0,#000 98%,#0000) 0 14px/36px 10px repeat-x;
-          mask:linear-gradient(#000 0 0) top/100% 14px no-repeat,radial-gradient(18px 10px at 50% 0,#000 98%,#0000) 0 14px/36px 10px repeat-x}
-#shopPanel .hero-main{flex:1 1 0;min-width:0}
-#shopPanel .slide h1,#shopPanel .slide h2{font-size:clamp(24px,2.8vw,38px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
-#shopPanel .slide p,#shopPanel #shopHeroDesc{margin-top:6px;font-size:14px;line-height:1.7;max-width:44ch}
-#shopPanel #shopHeroDesc{font-size:13px;opacity:.9}
-#shopPanel .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-#shopPanel .slide-btn{min-height:44px;padding-inline:22px;border:0;border-radius:99px;background:#ffc21f;color:#2a1c00;font-size:14px}
-#shopPanel .slide-btn:hover{background:#ffd052}
-#shopPanel .slide-copy .slide-btn{margin-top:18px}
-#shopPanel #heroShelf{display:none;align-items:flex-end;gap:12px;padding:0 12px;border-bottom:9px solid #ffc21f;border-radius:0 0 6px 6px}
-#shopPanel .shelf-item{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:0 0 10px;border:0;background:none;cursor:pointer;transition:transform .2s}
-#shopPanel .shelf-item:hover{transform:translateY(-5px)}
-#shopPanel .shelf-art{width:100%;height:118px;display:grid;place-items:center;overflow:hidden;font-size:54px;border-radius:54px 54px 12px 12px;background:#fff}
-#shopPanel .shelf-item:nth-child(2) .shelf-art{height:148px}
-#shopPanel .shelf-art img{width:100%;height:100%;object-fit:cover}
-#shopPanel .shelf-tag{max-width:100%;display:flex;flex-direction:column;align-items:center;padding:5px 8px;border-radius:9px;background:#fff;color:#14261c}
-#shopPanel .shelf-tag small{max-width:80px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#shopPanel .shelf-tag b{font-size:13px;color:#c62828}
-#shopPanel .slide-delivery{background:linear-gradient(120deg,#ffcf3f,#ff9f2e);color:#2a1600}
-#shopPanel .slide-delivery .slide-btn{background:#14261c;color:#fff}
-#shopPanel .slide-art{display:grid;grid-template-columns:repeat(2,92px);gap:12px;flex-shrink:0}
-#shopPanel .slide-art span{height:92px;display:grid;place-items:center;font-size:46px;border-radius:24px;background:rgba(255,255,255,.75)}
-#shopPanel .slide-art span:nth-child(odd){transform:translateY(12px)}
-#shopPanel .slide-img{padding:0}
-#shopPanel .slide-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:#fff;text-align:center;line-height:320px}
-#shopPanel .slide-arrow{position:absolute;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#14261c;font-size:22px;line-height:1;cursor:pointer}
-#shopPanel .slide-arrow.prev{left:10px}
-#shopPanel .slide-arrow.next{right:10px}
-#shopPanel #slideDots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
-#shopPanel #slideDots button{pointer-events:auto;width:10px;height:10px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer;transition:width .2s}
-#shopPanel #slideDots button[aria-current="true"]{width:28px;background:#fff}
-#shopPanel #sideTiles{display:grid;grid-auto-rows:1fr;gap:14px;min-width:0}
-#shopPanel .side-tile{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:18px 20px;border:0;border-radius:18px;text-align:left;text-decoration:none;cursor:pointer;transition:filter .2s}
-#shopPanel .side-tile:hover{filter:brightness(1.04)}
-#shopPanel .side-tile.warm{background:linear-gradient(130deg,#ffe0cc,#ffc4a3);color:#47190a}
-#shopPanel .side-tile.green{background:linear-gradient(130deg,#d6f3df,#a9e2bd);color:#0b3a20}
-#shopPanel .st-text{display:flex;flex-direction:column;gap:2px;min-width:0}
-#shopPanel .st-text b{font-size:19px;line-height:1.4;overflow-wrap:anywhere}
-#shopPanel .st-text small{font-size:13px}
-#shopPanel .st-icon{font-size:56px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.18))}
-@media(min-width:1200px){#shopPanel #heroShelf{display:flex}#shopPanel .slide-brand h1{font-size:27px}}
-@media(max-width:1100px){
-  #shopPanel #homeBanner{grid-template-columns:minmax(0,1fr)}
-  #shopPanel #sideTiles{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-}
-@media(max-width:600px){
-  #shopPanel #homeBanner{padding:12px 12px 0;gap:10px}
-  #shopPanel .slide{min-height:250px;padding:30px 20px 34px}
-  #shopPanel .slide-arrow,#shopPanel .slide-art{display:none}
-  #shopPanel #sideTiles{gap:10px}
-  #shopPanel .side-tile{padding:12px}
-  #shopPanel .st-text b{font-size:14px}
-  #shopPanel .st-text small{font-size:11px}
-  #shopPanel .st-icon{font-size:30px}
-}
-
 /* ══ ক্যাটাগরি ব্যান্ড ══ */
 #shopPanel #homeCats{margin:18px 16px 0;padding:18px 14px;max-width:none;border-radius:18px;background:var(--leaf);color:#fff}
 #shopPanel #homeCats h2{text-align:center;margin-bottom:14px}
@@ -181,7 +117,6 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
 #shopPanel .shop-strip{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px 2px 8px}
 #shopPanel .home-rail .rail-arrow{top:30%}
 
-#shopPanel .slide-offer{background:linear-gradient(120deg,#d93a2b,#a91d4a);color:#fff}
 @media(max-width:600px){
   #shopPanel .home-rail{padding:18px 12px 0}
   #shopPanel .rail-head{justify-content:space-between;gap:8px}
@@ -192,20 +127,7 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
 }
 
 /* ══ ভাসমান কার্ট ও উপরে যাওয়ার বাটন ══ */
-#floatCart{position:fixed;right:0;top:52%;z-index:240;width:76px;display:flex;flex-direction:column;align-items:center;padding:0 0 8px;overflow:hidden;border:0;border-radius:14px 0 0 14px;background:var(--card);color:var(--text);font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.22)}
-body.admin-mode :is(#floatCart,#backToTopBtn){display:none!important}
-#floatCart .fc-top{align-self:stretch;display:flex;flex-direction:column;align-items:center;padding:9px 0 6px;margin-bottom:5px;background:var(--cta,#c64f08);color:#fff;font-size:22px;line-height:1.2}
-#floatCart .fc-label{font-size:11px;font-weight:600}
-#floatCart .fc-count{font-size:11px;color:var(--text2)}
-#floatCart .fc-total{max-width:100%;padding:0 4px;font-size:13px;overflow-wrap:anywhere}
 body:not(.admin-mode) #backToTopBtn{position:fixed;right:16px;bottom:18px;z-index:250;width:46px;height:46px;align-items:center;justify-content:center;padding-top:8px;border:0;border-radius:50%;background:var(--cta);color:#fff;font-size:26px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-@media(min-width:961px){#shopPanel #storeMain{padding-right:68px}}
-@media(max-width:960px){
-  #floatCart{top:auto;bottom:76px;right:10px;width:auto;min-width:56px;border-radius:14px;padding-bottom:5px}
-  #floatCart .fc-top{padding:6px 0 3px;margin-bottom:3px;font-size:18px}
-  #floatCart .fc-total{font-size:12px}
-  #floatCart :is(.fc-label,.fc-count){display:none}
-}
 @media(max-width:768px){
   #cartSidebar{width:100%;max-width:100%;height:92dvh;border-radius:22px 22px 0 0;visibility:hidden;transition:transform .3s,visibility .3s}
   #cartSidebar.open{visibility:visible}

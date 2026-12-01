@@ -1,0 +1,143 @@
+/* ══ হোম ব্যানার ══ */
+#shopPanel #homeBanner{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:14px;padding:16px 16px 0}
+#shopPanel #slider{container-type:inline-size;position:relative;overflow:hidden;min-width:0;border-radius:24px;background:var(--leaf-dark);box-shadow:0 18px 36px -24px rgba(0,40,20,.55)}
+#shopPanel #slideTrack{display:flex;height:100%;transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+#shopPanel .slide{position:relative;isolation:isolate;overflow:hidden;flex:0 0 100%;min-width:0;min-height:350px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:42px 52px 58px;color:#fff}
+/* পটভূমির হালকা বৃত্ত */
+#shopPanel .slide:not(.slide-img)::after{content:'';position:absolute;z-index:-1;right:-110px;bottom:-170px;width:460px;height:460px;border-radius:50%;background:rgba(255,255,255,.09);box-shadow:0 0 0 48px rgba(255,255,255,.055),0 0 0 100px rgba(255,255,255,.035)}
+#shopPanel .slide-brand{background:linear-gradient(125deg,var(--leaf-dark),var(--leaf) 75%,color-mix(in srgb,var(--leaf) 65%,#b9e86b))}
+#shopPanel .slide-brand::before{content:'';position:absolute;inset:0 0 auto;height:24px;background:repeating-linear-gradient(90deg,#ffc21f 0 36px,#fff7df 36px 72px);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 14px no-repeat,radial-gradient(18px 10px at 50% 0,#000 98%,#0000) 0 14px/36px 10px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% 14px no-repeat,radial-gradient(18px 10px at 50% 0,#000 98%,#0000) 0 14px/36px 10px repeat-x}
+#shopPanel .slide-offer{background:linear-gradient(125deg,#8f1237,#d9362b 65%,#f26a2e)}
+#shopPanel .slide-picks{background:linear-gradient(125deg,#14213d,#1d4e89 65%,#1f8a8a)}
+#shopPanel .slide-delivery{background:linear-gradient(125deg,#ffd84d,#ffb627 60%,#ff922b);color:#2a1600}
+#shopPanel :is(.hero-main,.slide-copy){flex:1 1 0;min-width:0}
+#shopPanel .slide :is(h1,h2){font-size:clamp(24px,5cqi,40px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+#shopPanel .slide-brand h1 span span{color:#ffd23f}
+#shopPanel .slide p,#shopPanel #shopHeroDesc{max-width:40ch;margin-top:8px;font-size:14px;line-height:1.7}
+#shopPanel #shopHeroDesc{font-size:13px;opacity:.9}
+#shopPanel .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#shopPanel .slide-btn{min-height:46px;padding-inline:26px;border:0;border-radius:99px;background:#ffc21f;color:#2a1c00;font-size:14px;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.55)}
+#shopPanel .slide-btn:hover{background:#ffd052}
+#shopPanel .slide-copy .slide-btn{margin-top:20px}
+#shopPanel :is(.slide-offer,.slide-picks) .slide-btn{background:#fff;color:#1d2433}
+#shopPanel .slide-delivery .slide-btn{background:#14261c;color:#fff}
+
+/* স্বাগতম স্লাইডের তাক */
+#shopPanel #heroShelf{display:flex;align-items:flex-end;gap:10px;flex-shrink:0;padding:0 10px;border-bottom:9px solid #ffc21f;border-radius:0 0 6px 6px}
+#shopPanel .shelf-item{display:flex;flex-direction:column;align-items:center;gap:8px;width:92px;padding:0 0 10px;border:0;background:none;cursor:pointer;transition:translate .2s}
+#shopPanel .shelf-item:hover{translate:0 -5px}
+#shopPanel .shelf-art{width:100%;height:112px;display:grid;place-items:center;overflow:hidden;font-size:52px;border-radius:50px 50px 12px 12px;background:#fff;box-shadow:0 14px 24px -14px rgba(0,0,0,.6)}
+#shopPanel .shelf-item:nth-child(2) .shelf-art{height:146px}
+#shopPanel .shelf-art img{width:100%;height:100%;object-fit:cover}
+#shopPanel .shelf-tag{max-width:100%;display:flex;flex-direction:column;align-items:center;padding:5px 8px;border-radius:9px;background:#fff;color:#14261c}
+#shopPanel .shelf-tag small{max-width:76px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopPanel .shelf-tag b{font-size:13px;color:#c62828}
+
+/* ছাড় ও বাছাই পণ্যের কার্ড */
+#shopPanel .deals{display:flex;gap:10px;flex-shrink:0}
+#shopPanel .deal{position:relative;display:flex;flex-direction:column;gap:2px;width:108px;padding:6px 6px 10px;border:0;border-radius:18px;background:#fff;color:#14261c;font-family:inherit;text-align:center;cursor:pointer;box-shadow:0 18px 28px -16px rgba(0,0,0,.65);transition:translate .2s}
+#shopPanel .deal:nth-child(2){margin-top:-18px;margin-bottom:18px}
+#shopPanel .deal:hover{translate:0 -6px}
+#shopPanel .deal-art{position:relative;display:grid;place-items:center;height:92px;overflow:hidden;border-radius:13px;background:color-mix(in srgb,var(--tint) 24%,#fff);font-size:48px}
+#shopPanel .deal-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shopPanel .deal em{position:absolute;top:-9px;left:50%;translate:-50% 0;padding:2px 9px;border-radius:99px;background:#ffc21f;color:#2a1c00;font-size:11px;font-style:normal;font-weight:700;white-space:nowrap}
+#shopPanel .deal small{margin-top:4px;overflow:hidden;font-size:11px;white-space:nowrap;text-overflow:ellipsis}
+#shopPanel .deal b{font-size:14px;color:#c62828;overflow-wrap:anywhere}
+#shopPanel .deal s{display:block;min-height:16px;font-size:11px;font-weight:500;color:#64746b}
+
+/* অর্ডারের ধাপ */
+#shopPanel .steps{display:grid;gap:10px;flex-shrink:0;width:236px;list-style:none}
+#shopPanel .steps li{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.82);box-shadow:0 12px 22px -16px rgba(80,40,0,.7)}
+#shopPanel .steps li+li::before{content:'';position:absolute;left:32px;top:-11px;height:12px;border-left:3px dotted #2a1600}
+#shopPanel .steps i{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:50%;background:#fff;font-size:21px;font-style:normal}
+#shopPanel .steps b{display:block;font-size:13px}
+#shopPanel .steps small{display:block;font-size:11px;color:#6b4a14}
+
+/* দোকানের নিজের ছবি */
+#shopPanel .slide-img{padding:0}
+#shopPanel .slide-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;color:#fff;text-align:center;line-height:350px}
+
+/* নিয়ন্ত্রণ */
+#shopPanel .slide-arrow{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.93);color:#14261c;font-size:23px;line-height:1;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.25);transition:opacity .2s}
+#shopPanel .slide-arrow.prev{left:8px}
+#shopPanel .slide-arrow.next{right:8px}
+@media(hover:hover){#shopPanel #slider .slide-arrow{opacity:0}#shopPanel #slider:hover .slide-arrow,#shopPanel #slider .slide-arrow:focus-visible{opacity:1}}
+#shopPanel .slide-controls{position:absolute;left:50%;bottom:10px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:3px 4px 3px 11px;border-radius:99px;background:rgba(0,0,0,.32)}
+#shopPanel #slideDots{display:flex;align-items:center;gap:6px}
+#shopPanel #slideDots button{position:relative;overflow:hidden;width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s}
+#shopPanel #slideDots button[aria-current="true"]{width:34px}
+#shopPanel #slideDots i{position:absolute;inset:0;border-radius:inherit;background:#fff;transform-origin:left;scale:0 1}
+#shopPanel #slideDots [aria-current="true"] i{animation:bannerfill 6s linear forwards}
+#shopPanel #slidePlay{width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:9px;cursor:pointer}
+@keyframes bannerfill{from{scale:0 1}to{scale:1 1}}
+#shopPanel #slider.paused #slideDots i,#shopPanel #slider:has(:focus-visible) #slideDots i{animation-play-state:paused}
+@media(hover:hover){#shopPanel #slider:hover #slideDots i{animation-play-state:paused}}
+#shopPanel #slider :is(button):focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* স্লাইড বদলালে লেখা ও কার্ড একে একে আসে */
+@media(prefers-reduced-motion:no-preference){
+  #shopPanel .slide.is-active :is(.slide-copy,.hero-main){animation:bannerin .6s .1s both}
+  #shopPanel .slide.is-active :is(.slide-art,#heroShelf){animation:bannerin .6s .25s both}
+}
+@keyframes bannerin{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+  #shopPanel #slideTrack{transition:none}
+  #shopPanel #slidePlay{display:none}
+  #shopPanel #slideDots [aria-current="true"] i{animation:none;scale:1 1}
+}
+
+/* সরু স্লাইডার: লেখা উপরে, কার্ড নিচে */
+@container (max-width:640px){
+  #shopPanel .slide:not(.slide-img){flex-direction:column;justify-content:center;gap:22px;padding:40px 18px 52px;text-align:center}
+  #shopPanel :is(.hero-main,.slide-copy){flex:0 0 auto;width:100%}
+  #shopPanel .slide p,#shopPanel #shopHeroDesc{margin-inline:auto}
+  #shopPanel .hero-actions{justify-content:center;margin-top:14px}
+  #shopPanel .slide-btn{min-height:42px}
+  #shopPanel .slide-copy .slide-btn{margin-top:14px}
+  #shopPanel .deals,#shopPanel #heroShelf{max-width:100%;justify-content:center;gap:8px}
+  #shopPanel .deal{flex:0 1 96px;width:auto;min-width:0}
+  #shopPanel .deal:nth-child(2){margin-block:0}
+  #shopPanel .deal-art{height:62px;font-size:34px}
+  #shopPanel .shelf-item{width:auto;flex:0 1 84px;min-width:0}
+  #shopPanel .shelf-art,#shopPanel .shelf-item:nth-child(2) .shelf-art{height:66px;font-size:34px;border-radius:30px 30px 10px 10px}
+  #shopPanel .steps{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #shopPanel .steps li{flex-direction:column;gap:4px;padding:8px 4px}
+  #shopPanel .steps li+li::before{display:none}
+  #shopPanel .steps i{width:34px;height:34px;font-size:17px}
+  #shopPanel .steps b{font-size:11px;line-height:1.4}
+  #shopPanel .steps small{display:none}
+}
+
+/* পাশের টাইল */
+#shopPanel #sideTiles{display:grid;grid-auto-rows:1fr;gap:14px;min-width:0}
+#shopPanel .side-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:20px;border:0;border-radius:24px;font-family:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:translate .2s,box-shadow .2s}
+#shopPanel .side-tile::after{content:'';position:absolute;z-index:-1;right:-34px;top:50%;translate:0 -50%;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 22px rgba(255,255,255,.24)}
+#shopPanel .side-tile:hover{translate:0 -3px;box-shadow:0 16px 26px -18px rgba(0,0,0,.5)}
+#shopPanel .side-tile.warm{background:linear-gradient(130deg,#ffd9c2,#ffae85);color:#47190a}
+#shopPanel .side-tile.green{background:linear-gradient(130deg,#d6f3df,#8fd8ad);color:#0b3a20}
+#shopPanel .st-text{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+#shopPanel .st-text b{font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+#shopPanel .st-text small{font-size:13px;overflow-wrap:anywhere}
+#shopPanel .st-text em{margin-top:8px;padding:5px 15px;border-radius:99px;background:#14261c;color:#fff;font-size:12px;font-style:normal;font-weight:600}
+#shopPanel .st-icon{flex-shrink:0;font-size:58px;filter:drop-shadow(0 10px 7px rgba(0,0,0,.2));transition:scale .2s,rotate .2s}
+#shopPanel .side-tile:hover .st-icon{scale:1.1;rotate:-6deg}
+@media(max-width:1100px){
+  #shopPanel #homeBanner{grid-template-columns:minmax(0,1fr)}
+  #shopPanel #sideTiles{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  #shopPanel #homeBanner{padding:12px 12px 0;gap:10px}
+  #shopPanel #slider{border-radius:18px}
+  #shopPanel .slide{min-height:360px}
+  #shopPanel .slide-img{min-height:200px}
+  #shopPanel .slide-arrow{display:none}
+  #shopPanel #sideTiles{gap:10px}
+  #shopPanel .side-tile{padding:12px;border-radius:16px}
+  #shopPanel .side-tile::after{width:76px;height:76px;right:-24px;box-shadow:0 0 0 12px rgba(255,255,255,.24)}
+  #shopPanel .st-text b{font-size:13px}
+  #shopPanel .st-text small{font-size:11px}
+  #shopPanel .st-text em{margin-top:5px;padding:2px 11px;font-size:11px}
+  #shopPanel .st-icon{font-size:28px}
+}

@@ -55,6 +55,9 @@ css/
   18-login.css
   19-categories.css
   20-product-view.css
+  21-banner.css
+  22-offer.css
+  23-float-cart.css
   splash.css
 js/
   01-data-store.js

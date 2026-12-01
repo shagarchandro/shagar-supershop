@@ -35,6 +35,9 @@
 <link rel="stylesheet" href="css/18-login.css">
 <link rel="stylesheet" href="css/19-categories.css">
 <link rel="stylesheet" href="css/20-product-view.css">
+<link rel="stylesheet" href="css/21-banner.css">
+<link rel="stylesheet" href="css/22-offer.css">
+<link rel="stylesheet" href="css/23-float-cart.css">
 </head>
 <body>
 
@@ -291,7 +294,7 @@
   <div id="homeBanner">
     <div id="slider" role="region" aria-roledescription="carousel" aria-label="অফার ও খবর">
       <div id="slideTrack">
-        <div class="slide slide-brand">
+        <div class="slide slide-brand is-active">
           <div class="hero-main">
             <div id="shopHeroLogo" style="display:none;margin-bottom:10px"><img id="shopHeroLogoImg" src="" alt="দোকানের লোগো" style="height:52px;border-radius:12px"></div>
             <h1>স্বাগতম <span class="nowrap-name"><span id="shopNameDisplay">SuperShop</span> তে</span></h1>
@@ -307,7 +310,10 @@
       </div>
       <button type="button" class="slide-arrow prev" onclick="stepSlide(-1)" aria-label="আগের ব্যানার">‹</button>
       <button type="button" class="slide-arrow next" onclick="stepSlide(1)" aria-label="পরের ব্যানার">›</button>
-      <div id="slideDots"></div>
+      <div class="slide-controls">
+        <div id="slideDots"></div>
+        <button type="button" id="slidePlay" onclick="toggleSlidePlay()" aria-label="ব্যানার থামান">❚❚</button>
+      </div>
     </div>
     <div id="sideTiles"></div>
   </div>
@@ -335,7 +341,11 @@
   </section>
 
   <section id="offersWrap" class="home-rail" style="display:none" aria-labelledby="offersWrapTitle">
-    <div class="rail-head"><h2 id="offersWrapTitle">ছাড়ে কিনুন</h2><button type="button" class="see-all" onclick="openHomeCat(OFFERS)">সব দেখুন</button></div>
+    <div class="rail-head">
+      <span class="offer-seal" aria-hidden="true">%</span>
+      <div class="offer-title"><h2 id="offersWrapTitle">ছাড়ে কিনুন</h2><p id="offersSub"></p></div>
+      <button type="button" class="see-all" onclick="openHomeCat(OFFERS)">সব দেখুন</button>
+    </div>
     <div class="rail-wrap">
       <button type="button" class="rail-arrow prev" onclick="scrollRail('offersStrip',-1)" aria-label="আগে">‹</button>
       <div id="offersStrip" class="shop-strip"></div>
@@ -393,10 +403,15 @@
 
 <!-- ভাসমান কার্ট -->
 <button type="button" id="floatCart" onclick="event.stopPropagation();toggleCart()">
-  <span class="fc-top"><span aria-hidden="true">🛍️</span> <span class="fc-label">কার্ট</span></span>
-  <span class="fc-count" id="floatCount">0টি পণ্য</span>
-  <b class="fc-total" id="floatTotal">৳0</b>
+  <span class="fc-top">
+    <span class="fc-bag" aria-hidden="true">🛍️<i id="floatBadge" hidden></i></span>
+    <span class="fc-label">কার্ট</span>
+  </span>
+  <span class="fc-thumbs" id="floatThumbs" aria-hidden="true" hidden></span>
+  <span class="fc-info"><span class="fc-count" id="floatCount">0টি পণ্য</span><b class="fc-total" id="floatTotal">৳0</b></span>
+  <span class="fc-go" aria-hidden="true">কার্ট দেখুন</span>
 </button>
+<div id="floatPeek" aria-hidden="true"></div>
 
 <!-- CART SIDEBAR -->
 <div id="cartSidebar">

@@ -17,20 +17,41 @@ const OFFERS='__offers';
 // আগের দাম (MRP) বিক্রয় দামের চেয়ে বেশি হলে ছাড়ের পরিমাণ
 function _off(p){return p.mrp>p.price?Math.round((p.mrp-p.price)*100)/100:0;}
 function _money(v){return fmt(v).replace(/\.00$/,'');}
-function _renderRail(wrapId,stripId,list){
+function _renderRail(wrapId,stripId,list,card=_productCardHtml){
   const wrap=$(wrapId),strip=$(stripId);if(!wrap||!strip)return;
   wrap.style.display=list.length?'':'none';
   const pos=strip.scrollLeft;
-  strip.innerHTML=list.map(p=>_productCardHtml(p)).join('');
+  strip.innerHTML=list.map(p=>card(p)).join('');
   strip.scrollLeft=pos;
 }
 function renderHomeRails(){
   const live=shopProducts().filter(p=>p.stock>0);
   const sold={};
   (DB.sales||[]).forEach(s=>(s.items||[]).forEach(i=>{sold[i.productId]=(sold[i.productId]||0)+i.qty;}));
-  _renderRail('offersWrap','offersStrip',live.filter(_off).sort((a,b)=>_off(b)/b.mrp-_off(a)/a.mrp).slice(0,12));
+  const offers=live.filter(_off).sort((a,b)=>_off(b)/b.mrp-_off(a)/a.mrp);
+  if(offers.length) $('offersSub').textContent=`${offers.length}টি পণ্যে ছাড়, সর্বোচ্চ ${Math.round(_off(offers[0])/offers[0].mrp*100)}%`;
+  _renderRail('offersWrap','offersStrip',offers.slice(0,12),_offerCardHtml);
   _renderRail('bestSellersWrap','bestSellersStrip',live.filter(p=>sold[p.id]).sort((a,b)=>sold[b.id]-sold[a.id]).slice(0,10));
   _renderRail('featuredWrap','featuredStrip',live.filter(p=>p.featured));
+}
+// অফার সারির কুপন-ধাঁচের কার্ড
+function _offerCardHtml(p){
+  const off=_off(p),pct=Math.round(off/p.mrp*100);
+  const id=_esc(p.id),name=_esc(p.name),wished=wishlist.includes(p.id);
+  return `<article class="offer-card" style="--tint:${_tint(p.cat)}" data-pid="${id}">
+    <button type="button" class="oc-stub" data-id="${id}" onclick="openProductQuickView(this.dataset.id)" aria-label="${name} — বিস্তারিত দেখুন">
+      <span class="oc-art">${p.img?`<img src="${_esc(p.img)}" alt="" loading="lazy">`:`<span aria-hidden="true">${_esc(p.icon||'📦')}</span>`}</span>
+      <span class="oc-pct"><b>${pct?`${pct}%`:_money(off)}</b> ছাড়</span>
+    </button>
+    <div class="oc-body">
+      <h3 title="${name}" data-id="${id}" onclick="openProductQuickView(this.dataset.id)">${name}</h3>
+      <div class="oc-unit">প্রতি ${_esc(p.unit||'পিস')}${isLowOrOutStock(p)?`<em>মাত্র ${p.stock}টি বাকি</em>`:''}</div>
+      <div class="oc-price"><b>${_money(p.price)}</b> <s>${_money(p.mrp)}</s></div>
+      <div class="oc-save">${_money(off)} সাশ্রয়</div>
+      <div class="pc-actions" data-pid="${id}">${_cardActions(p)}</div>
+    </div>
+    <button type="button" class="pc-wish" data-id="${id}" onclick="toggleWishlist(this.dataset.id)" aria-pressed="${wished}" aria-label="উইশলিস্টে যোগ বা বাদ দিন">${wished?'❤️':'🤍'}</button>
+  </article>`;
 }
 // HTML-এ বসানোর আগে লেখা নিরাপদ করা
 function _esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -382,17 +403,16 @@ function updateCartUI(){
   $('cartTaxLabel').textContent=`ট্যাক্স (${taxRate()}%)`;
   $('cartTax').textContent=fmt(tax);
   $('cartTotal').textContent=fmt(sub+tax);
-  $('floatCount').textContent=`${total}টি পণ্য`;
-  $('floatTotal').textContent=_money(sub+tax);
+  renderFloatCart(total,sub+tax);
   const list=$('cartItemsList');
   if(!cart.length){list.innerHTML='<div class="empty-state"><div class="ei">🛒</div><p>কার্ট খালি</p><button type="button" class="btn btn-primary" onclick="toggleCart()">কেনাকাটা করুন</button></div>';return;}
   list.innerHTML=cart.map(item=>{
     const p=DB.products.find(x=>x.productId===item.productId)||DB.products.find(x=>x.id===item.productId);
-    const thumb=p?.img?`<img src="${p.img}" style="width:46px;height:46px;object-fit:cover;border-radius:8px">`:`<span style="font-size:28px">${item.icon}</span>`;
+    const thumb=p?.img?`<img src="${_esc(p.img)}" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:8px">`:`<span style="font-size:28px">${_esc(item.icon)}</span>`;
     return`<div class="cart-item">
       ${thumb}
       <div class="cart-item-info">
-        <h4>${item.name}</h4>
+        <h4>${_esc(item.name)}</h4>
         <p>${fmt(item.price)} × ${item.qty} = ${fmt(item.price*item.qty)}</p>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">

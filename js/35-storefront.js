@@ -47,28 +47,41 @@ let _slide=0,_slideSig='';
 function _bannerUrls(){
   return (DB.settings.banners||[]).filter(u=>/^(https?:\/\/|data:image\/|(\.\/)?[\w-]+(\/[\w.-]+)*\.(png|jpe?g|webp|gif|svg)$)/i.test(u));
 }
+// ব্যানারের ভেতরের ছোট পণ্য কার্ড
+function _dealCard(p){
+  const off=_off(p),pct=off?Math.round(off/p.mrp*100):0;
+  return `<button type="button" class="deal" style="--tint:${_tint(p.cat)}" data-id="${_esc(p.id)}" onclick="openProductQuickView(this.dataset.id)">
+    <span class="deal-art">${p.img?`<img src="${_esc(p.img)}" alt="">`:`<span aria-hidden="true">${_esc(p.icon||'📦')}</span>`}</span>
+    ${pct?`<em>${pct}% ছাড়</em>`:''}
+    <small>${_esc(p.name)}</small><b>${_money(p.price)}${off?` <s>${_money(p.mrp)}</s>`:''}</b>
+  </button>`;
+}
+function showFeatured(){$('featuredWrap').scrollIntoView({behavior:'smooth',block:'center'});}
 function renderBanner(){
-  const s=DB.settings,urls=_bannerUrls();
-  const icons=shopCats().slice(0,4).map(c=>c.icon||'🏷️');
-  const offers=shopProducts().filter(p=>p.stock>0&&_off(p));
-  const maxOff=Math.max(0,...offers.map(_off));
-  const sig=JSON.stringify([urls,icons,offers.length,maxOff]);
+  const urls=_bannerUrls(),live=shopProducts().filter(p=>p.stock>0);
+  const rate=p=>_off(p)/p.mrp;
+  const offers=live.filter(_off).sort((a,b)=>rate(b)-rate(a));
+  const maxPct=offers.length?Math.round(rate(offers[0])*100):0;
+  const picks=live.filter(p=>p.featured);
+  const card=p=>[p.id,p.name,p.price,p.mrp,p.img,p.icon,p.cat];
+  const sig=JSON.stringify([urls,offers.length,offers.slice(0,3).map(card),picks.slice(0,3).map(card)]);
   if(sig!==_slideSig){
     _slideSig=sig;
     const track=$('slideTrack');
     track.querySelectorAll('.slide:not(.slide-brand)').forEach(el=>el.remove());
     track.insertAdjacentHTML('afterbegin',urls.map((u,i)=>`<div class="slide slide-img"><img src="${_esc(u)}" alt="ব্যানার ${i+1}"></div>`).join(''));
-    if(offers.length) track.insertAdjacentHTML('beforeend',`<div class="slide slide-offer">
-      <div class="slide-copy"><h2>${_money(maxOff)} পর্যন্ত ছাড়</h2><p>${offers.length}টি পণ্যে এখন আগের দামের চেয়ে কমে কিনুন।</p>
-        <button type="button" class="btn slide-btn" onclick="openHomeCat(OFFERS)">ছাড়ের পণ্য দেখুন</button></div>
-      <div class="slide-art" aria-hidden="true">${offers.slice(0,4).map(p=>`<span>${_esc(p.icon||'📦')}</span>`).join('')}</div>
-    </div>`);
-    track.insertAdjacentHTML('beforeend',`<div class="slide slide-delivery">
-      <div class="slide-copy"><h2>ঘরে বসেই বাজার করুন</h2><p>পছন্দের পণ্য কার্টে দিন, নাম ও মোবাইল নম্বর লিখে অর্ডার করুন। ক্যাশ অন ডেলিভারি।</p>
-        <button type="button" class="btn slide-btn" onclick="showAllProducts()">পণ্য বাছুন</button></div>
-      <div class="slide-art" aria-hidden="true">${icons.map(i=>`<span>${_esc(i)}</span>`).join('')}</div>
-    </div>`);
-    $('slideDots').innerHTML=[...track.children].map((_,i)=>`<button type="button" onclick="goSlide(${i})" aria-label="ব্যানার ${i+1}"></button>`).join('');
+    const slide=(cls,title,text,btn,action,art)=>`<div class="slide ${cls}">
+      <div class="slide-copy"><h2>${title}</h2><p>${text}</p><button type="button" class="btn slide-btn" onclick="${action}">${btn}</button></div>${art}</div>`;
+    const cards=list=>`<div class="slide-art deals">${list.slice(0,3).map(_dealCard).join('')}</div>`;
+    if(offers.length) track.insertAdjacentHTML('beforeend',slide('slide-offer',
+      maxPct?`${maxPct}% পর্যন্ত ছাড়`:'ছাড় চলছে',`${offers.length}টি পণ্যে এখন আগের দামের চেয়ে কমে কিনুন।`,
+      'ছাড়ের পণ্য দেখুন','openHomeCat(OFFERS)',cards(offers)));
+    if(picks.length>=3) track.insertAdjacentHTML('beforeend',slide('slide-picks',
+      'আমাদের বাছাই করা পণ্য','দোকানের পছন্দের পণ্যগুলো এক জায়গায় দেখে নিন।','বাছাই পণ্য দেখুন','showFeatured()',cards(picks)));
+    const step=(icon,title,note)=>`<li><i aria-hidden="true">${icon}</i><span><b>${title}</b><small>${note}</small></span></li>`;
+    track.insertAdjacentHTML('beforeend',slide('slide-delivery','ঘরে বসেই বাজার করুন','তিন ধাপে অর্ডার, টাকা দিন পণ্য হাতে পেয়ে।','পণ্য বাছুন','showAllProducts()',
+      `<ol class="slide-art steps">${step('🛒','কার্টে যোগ করুন','পছন্দের পণ্য বাছুন')}${step('📝','অর্ডার দিন','নাম ও মোবাইল নম্বর')}${step('🚚','হাতে পেয়ে টাকা দিন','ক্যাশ অন ডেলিভারি')}</ol>`));
+    $('slideDots').innerHTML=[...track.children].map((_,i)=>`<button type="button" onclick="goSlide(${i})" aria-label="ব্যানার ${i+1}"><i></i></button>`).join('');
     goSlide(0);
   }
   renderSideTiles();
@@ -77,13 +90,18 @@ function goSlide(i){
   const slides=[...$('slideTrack').children];
   _slide=(i+slides.length)%slides.length;
   $('slideTrack').style.transform=`translateX(-${_slide*100}%)`;
-  slides.forEach((el,k)=>el.inert=k!==_slide);
+  slides.forEach((el,k)=>{el.inert=k!==_slide;el.classList.toggle('is-active',k===_slide);});
   [...$('slideDots').children].forEach((d,k)=>d.setAttribute('aria-current',k===_slide));
 }
 function stepSlide(d){goSlide(_slide+d);}
+function toggleSlidePlay(){
+  const off=$('slider').classList.toggle('paused'),btn=$('slidePlay');
+  btn.textContent=off?'▶':'❚❚';
+  btn.setAttribute('aria-label',off?'ব্যানার চালু করুন':'ব্যানার থামান');
+}
 function _sideTile(cls,icon,title,note,attrs){
   const tag=attrs.startsWith('href')?'a':'button';
-  return `<${tag} ${tag==='button'?'type="button" ':''}class="side-tile ${cls}" ${attrs}><span class="st-text"><b>${_esc(title)}</b><small>${_esc(note)}</small></span><span class="st-icon" aria-hidden="true">${_esc(icon)}</span></${tag}>`;
+  return `<${tag} ${tag==='button'?'type="button" ':''}class="side-tile ${cls}" ${attrs}><span class="st-text"><b>${_esc(title)}</b><small>${_esc(note)}</small><em>${attrs.startsWith('href')?'অর্ডার করুন':'দেখুন'}</em></span><span class="st-icon" aria-hidden="true">${_esc(icon)}</span></${tag}>`;
 }
 function renderSideTiles(){
   const s=DB.settings,tiles=[];
@@ -105,11 +123,8 @@ function renderSideTiles(){
     const d=e.changedTouches[0].clientX-x;
     if(Math.abs(d)>45) stepSlide(d<0?1:-1);
   },{passive:true});
-  // নিজে নিজে বদলায়; মাউস/ফোকাস থাকলে বা "reduce motion" চালু থাকলে থেমে থাকে
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(()=>{
-    if(!document.hidden&&box.offsetParent&&!box.matches(':hover')&&!box.querySelector(':focus-visible')) stepSlide(1);
-  },5500);
+  // নিজে নিজে বদলায়: চালু ডটের অগ্রগতি শেষ হলে পরের ব্যানার। থামানো CSS-এ (হোভার, ফোকাস, বিরতি বাটন, reduce motion)
+  $('slideDots').addEventListener('animationend',()=>stepSlide(1));
 })();
 
 // সারিতে যথেষ্ট জিনিস না থাকলে তীর বাটন লুকানো
@@ -136,3 +151,31 @@ function syncCatGrid(){
 }
 function toggleHomeCats(){_catsOpen=!_catsOpen;syncCatGrid();}
 window.addEventListener('resize',syncCatGrid);
+
+// ── ভাসমান কার্ট ──
+let _floatQty=null;
+function renderFloatCart(qty,total){
+  const btn=$('floatCart');
+  const pic=i=>{
+    const img=DB.products.find(p=>p.id===i.productId)?.img;
+    return img?`<img src="${_esc(img)}" alt="">`:_esc(i.icon||'📦');
+  };
+  const latest=[...cart].reverse();
+  btn.classList.toggle('has-items',qty>0);
+  btn.setAttribute('aria-label',qty?`কার্ট দেখুন: ${qty}টি পণ্য, মোট ${_money(total)}`:'কার্ট খালি, কার্ট খুলুন');
+  $('floatCount').textContent=qty?`${qty}টি পণ্য`:'কার্ট খালি';
+  const sum=$('floatTotal');sum.textContent=_money(total);
+  sum.classList.toggle('long',sum.textContent.length>8);
+  sum.classList.toggle('xlong',sum.textContent.length>12);
+  const badge=$('floatBadge');badge.hidden=!qty;badge.textContent=qty>99?'99+':qty;
+  const thumbs=$('floatThumbs');thumbs.hidden=!qty;
+  thumbs.innerHTML=latest.slice(0,3).map(i=>`<span>${pic(i)}</span>`).join('')+(latest.length>3?`<span class="more">+${latest.length-3}</span>`:'');
+  // মাউস রাখলে ছোট তালিকা
+  $('floatPeek').innerHTML=qty?`<h4>আপনার কার্ট</h4>
+    <ul>${latest.slice(0,4).map(i=>`<li><span class="fp-pic">${pic(i)}</span><span class="fp-name">${_esc(i.name)}<small>${_money(i.price)} × ${i.qty}</small></span><b>${_money(i.price*i.qty)}</b></li>`).join('')}</ul>
+    ${latest.length>4?`<p>আরও ${latest.length-4}টি পণ্য আছে</p>`:''}
+    <div><span>${taxRate()?'ট্যাক্সসহ মোট':'মোট'}</span><b>${_money(total)}</b></div>`:'';
+  // পরিমাণ বদলালে ছোট ঝাঁকুনি
+  if(_floatQty!==null&&qty!==_floatQty){btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');}
+  _floatQty=qty;
+}

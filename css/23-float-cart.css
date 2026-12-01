@@ -1,0 +1,75 @@
+/* ══ ভাসমান কার্ট ══ */
+#floatCart{position:fixed;right:0;top:50%;translate:0 -50%;z-index:240;width:84px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border:1px solid var(--border);border-right:0;border-radius:22px 0 0 22px;background:var(--card);color:var(--text);font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;cursor:pointer;box-shadow:0 16px 36px -10px rgba(0,30,15,.38);transition:width .18s,box-shadow .18s}
+#floatCart:hover{width:90px;box-shadow:0 20px 40px -10px rgba(0,30,15,.5)}
+#floatCart:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+#floatCart [hidden]{display:none!important}
+#floatCart .fc-top{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 8px;background:linear-gradient(160deg,#f2791d,var(--cta,#c64f08) 75%);color:#fff}
+#floatCart .fc-bag{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;font-size:24px;line-height:1;box-shadow:0 6px 12px -6px rgba(70,20,0,.7)}
+#floatCart .fc-bag i{position:absolute;top:-5px;right:-9px;min-width:23px;height:23px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff;border-radius:99px;background:#c9141b;color:#fff;font-size:11px;font-style:normal;font-weight:700}
+#floatCart .fc-label{font-size:12px;font-weight:700}
+#floatCart .fc-thumbs{display:flex;flex-direction:column;align-items:center;padding-top:9px}
+#floatCart .fc-thumbs span{position:relative;display:grid;place-items:center;width:34px;height:34px;overflow:hidden;border:2px solid var(--card);border-radius:50%;background:var(--card3);font-size:17px;line-height:1}
+#floatCart .fc-thumbs span+span{margin-top:-9px}
+#floatCart .fc-thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#floatCart .fc-thumbs .more{background:var(--text);color:var(--card);font-size:11px;font-weight:700}
+#floatCart .fc-info{display:flex;flex-direction:column;align-items:center;min-width:0;padding:7px 5px 8px}
+#floatCart .fc-count{font-size:11px;color:var(--text2)}
+#floatCart .fc-total{max-width:100%;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#floatCart .fc-go{padding:7px 3px;background:var(--leaf,#0a7d43);color:#fff;font-size:11px;font-weight:600;white-space:nowrap}
+#floatCart:not(.has-items) .fc-go{display:none}
+#floatCart.bump{animation:fcbump .5s ease}
+#floatCart.bump .fc-bag{animation:fcswing .6s ease}
+@keyframes fcbump{35%{scale:1.09}70%{scale:.98}}
+@keyframes fcswing{25%{rotate:-16deg}55%{rotate:12deg}80%{rotate:-5deg}}
+
+/* মাউস রাখলে ছোট তালিকা (পড়ার জন্য; ক্লিক করলে পুরো কার্ট) */
+#floatPeek{position:fixed;right:102px;top:50%;translate:12px -50%;z-index:240;width:290px;padding:14px 15px;border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;box-shadow:0 22px 48px -14px rgba(0,30,15,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,translate .18s,visibility .18s}
+#floatPeek:empty{display:none}
+#floatPeek h4{margin-bottom:8px;font-size:14px}
+#floatPeek ul{display:grid;gap:8px;list-style:none}
+#floatPeek li{display:flex;align-items:center;gap:9px;min-width:0}
+#floatPeek .fp-pic{position:relative;display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;overflow:hidden;border-radius:11px;background:var(--card3);font-size:20px}
+#floatPeek .fp-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#floatPeek .fp-name{flex:1;min-width:0;overflow:hidden;font-size:12px;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+#floatPeek .fp-name small{display:block;font-size:11px;font-weight:400;color:var(--text2)}
+#floatPeek li>b{font-size:13px}
+#floatPeek p{margin-top:8px;font-size:11px;color:var(--text2)}
+#floatPeek>div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--border);font-size:12px}
+#floatPeek>div b{font-size:17px;color:var(--price,#c62828)}
+@media(hover:hover) and (min-width:961px) and (min-height:520px){
+  #floatCart:is(:hover,:focus-visible)+#floatPeek{opacity:1;visibility:visible;translate:0 -50%}
+}
+
+body.admin-mode :is(#floatCart,#floatPeek){display:none!important}
+body:has(#cartSidebar.open) :is(#floatCart,#floatPeek){opacity:0;visibility:hidden}
+
+@media(min-width:961px){
+  #shopPanel #storeMain{padding-right:76px}
+  /* বড় অঙ্ক যেন এক লাইনে ধরে */
+  #floatCart .fc-total.long{font-size:11px;white-space:nowrap;letter-spacing:-.2px}
+  #floatCart .fc-total.xlong{font-size:9.5px}
+}
+/* কম উচ্চতার স্ক্রিনে ছোট আকার */
+@media(max-height:620px) and (min-width:961px){#floatCart .fc-thumbs{display:none}}
+
+/* ট্যাবলেট ও মোবাইল: নিচে লম্বা বার; কার্ট খালি থাকলে শুধু গোল বাটন */
+@media(max-width:960px){
+  #floatCart,#floatCart:hover{top:auto;translate:none;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--cta,#c64f08)}
+  #floatCart .fc-top{padding:0;background:none}
+  #floatCart .fc-bag{width:42px;height:42px;font-size:21px}
+  #floatCart :is(.fc-label,.fc-thumbs,.fc-info,.fc-go){display:none}
+  #floatCart.has-items{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:520px;height:62px;margin-inline:auto;display:flex;flex-direction:row;align-items:center;gap:12px;padding:0 9px 0 12px;border-radius:20px;background:linear-gradient(120deg,var(--leaf-dark,#065a30),var(--leaf,#0a7d43));color:#fff;text-align:left}
+  #floatCart.has-items .fc-info{display:flex;flex:1;align-items:flex-start;padding:0;margin-left:3px}
+  #floatCart.has-items .fc-count{color:#d5f2e1}
+  #floatCart.has-items .fc-total{font-size:17px;line-height:1.35;white-space:nowrap}
+  #floatCart.has-items .fc-go{display:block;flex-shrink:0;padding:11px 16px;border-radius:13px;background:#ffc21f;color:#2a1c00;font-size:13px;font-weight:700}
+  body:not(.admin-mode):has(#floatCart.has-items) #backToTopBtn{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(min-width:420px) and (max-width:960px){
+  #floatCart.has-items .fc-thumbs:not([hidden]){display:flex;flex-direction:row;padding:0}
+  #floatCart.has-items .fc-thumbs span{border-color:#fff;color:var(--text)}
+  #floatCart.has-items .fc-thumbs span+span{margin:0 0 0 -10px}
+  #floatCart.has-items .fc-thumbs .more{color:var(--card)}
+}
+@media(prefers-reduced-motion:reduce){#floatCart.bump,#floatCart.bump .fc-bag{animation:none}}
+@media print{#floatCart,#floatPeek{display:none!important}}
