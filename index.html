@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="css/22-offer.css">
 <link rel="stylesheet" href="css/23-float-cart.css">
 <link rel="stylesheet" href="css/24-reviews.css">
+<link rel="stylesheet" href="css/25-admin.css">
 </head>
 <body>
 
@@ -117,16 +118,6 @@
     </div>
     <div id="qsResults" class="qs-results"><div class="qs-empty">টাইপ করুন...</div></div>
   </div>
-</div>
-
-<!-- ADMIN QUICK BAR -->
-<div class="admin-quick-bar" id="adminQuickBar">
-  <span class="qb-item">📦 পণ্য: <b id="qbProducts">0</b></span>
-  <span class="qb-item">📋 আজকের অর্ডার: <b id="qbOrders">0</b></span>
-  <span class="qb-item">💰 আজকের বিক্রয়: <b id="qbSales">৳0</b></span>
-  <span class="qb-item">⚠️ কম স্টক: <b id="qbLow" style="color:var(--danger)">0</b></span>
-  <span class="qb-item">👥 কাস্টমার: <b id="qbCusts">0</b></span>
-  <span class="qb-item" id="qbDueWrap" style="display:none;cursor:pointer" onclick="showPage('due',document.querySelector('.sidebar-item[onclick*=due]'))">📒 বাকি: <b id="qbDue" style="color:var(--warning)">৳0</b></span>
 </div>
 
 <!-- CUSTOMER AUTH MODAL -->
@@ -457,8 +448,8 @@
     </div>
 
     <!-- Sidebar Search -->
-    <div style="padding:8px 12px">
-      <input id="sidebarSearch" placeholder="🔍 মেনু খুঁজুন..." oninput="filterSidebar(this.value)" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(31,51,72,.7);color:var(--text);padding:7px 10px;border-radius:9px;font-family:inherit;font-size:12px;outline:none;transition:var(--transition)">
+    <div class="adm-side-search">
+      <input id="sidebarSearch" placeholder="🔍 মেনু খুঁজুন..." aria-label="মেনু খুঁজুন" oninput="filterSidebar(this.value)">
     </div>
 
     <!-- Navigation Groups -->
@@ -508,24 +499,34 @@
     </div>
 
     <!-- Quick Actions -->
-    <div style="padding:10px 12px;border-top:1px solid rgba(31,51,72,.4);margin-top:4px">
-      <div style="font-size:9px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">দ্রুত কাজ</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
-        <button onclick="openGRNModal()" style="background:rgba(116,143,252,.1);border:1px solid rgba(116,143,252,.2);color:var(--info);padding:7px 6px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center">📦 GRN</button>
-        <button onclick="openCashFloatModal()" style="background:rgba(0,212,168,.1);border:1px solid rgba(0,212,168,.2);color:var(--success);padding:7px 6px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center">💰 Float</button>
-        <button onclick="showMonthComparison()" style="background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.2);color:var(--accent3);padding:7px 6px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center">📈 তুলনা</button>
-        <button onclick="exportAllData()" style="background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.2);color:var(--accent);padding:7px 6px;border-radius:9px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center">💾 ব্যাকআপ</button>
+    <div class="adm-quick">
+      <b>দ্রুত কাজ</b>
+      <div>
+        <button type="button" onclick="openGRNModal()">📦 GRN</button>
+        <button type="button" onclick="openCashFloatModal()">💰 Float</button>
+        <button type="button" onclick="showMonthComparison()">📈 তুলনা</button>
+        <button type="button" onclick="exportAllData()">💾 ব্যাকআপ</button>
       </div>
     </div>
 
     <!-- Version -->
-    <div style="padding:8px 16px 14px;text-align:center;font-size:9px;color:var(--text3)">
+    <div class="adm-version" style="padding:8px 16px 14px;text-align:center;font-size:9px">
       SuperShop v3.0 • <span id="sidebarDate"></span>
     </div>
   </div>
 
   <!-- Admin Content -->
   <div id="adminContent">
+
+<!-- ADMIN QUICK BAR -->
+<div class="admin-quick-bar" id="adminQuickBar">
+  <span class="qb-item">📦 পণ্য: <b id="qbProducts">0</b></span>
+  <span class="qb-item">📋 আজকের অর্ডার: <b id="qbOrders">0</b></span>
+  <span class="qb-item">💰 আজকের বিক্রয়: <b id="qbSales">৳0</b></span>
+  <span class="qb-item">⚠️ কম স্টক: <b id="qbLow" style="color:var(--danger)">0</b></span>
+  <span class="qb-item">👥 নিবন্ধিত কাস্টমার: <b id="qbCusts">0</b></span>
+  <span class="qb-item" id="qbDueWrap" style="display:none;cursor:pointer" onclick="showPage('due',document.querySelector('.sidebar-item[onclick*=due]'))">📒 বাকি: <b id="qbDue" style="color:var(--warning)">৳0</b></span>
+</div>
 
     <!-- DASHBOARD -->
     <div class="page active" id="page-dashboard">
@@ -535,9 +536,12 @@
           <h3 id="dashWelcome">স্বাগতম, Admin! 👋</h3>
           <p id="dashDate" style="opacity:.85;font-size:13px;margin-top:3px"></p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:12px" onclick="showPage('pos',null)">🖥️ POS খুলুন</button>
-          <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:12px" onclick="loadDash()">🔄 রিফ্রেশ</button>
+        <div class="adm-actions">
+          <button type="button" class="main" data-adm="pos" onclick="admGo('pos')">🧾 নতুন বিল</button>
+          <button type="button" data-adm="addProduct" onclick="admGo('products');openProductModal()">➕ পণ্য যোগ</button>
+          <button type="button" data-adm="orders" onclick="admGo('orders')">📋 অর্ডার দেখুন</button>
+          <button type="button" data-adm="due" onclick="admGo('due')">📒 বাকি আদায়</button>
+          <button type="button" onclick="loadDash()">🔄 রিফ্রেশ</button>
         </div>
       </div>
       <!-- Stock Alert -->
@@ -545,14 +549,14 @@
       <div class="stock-alert-bar" id="expiryAlertBar" onclick="showExpiringProducts()" style="cursor:pointer;background:rgba(255,209,102,.1);border-color:rgba(255,209,102,.3);color:var(--accent3)"></div>
 
       <!-- Date Range Filter -->
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px">
-        <span style="font-size:12px;color:var(--text2);font-weight:600">📅 কাস্টম পরিসীমা:</span>
-        <input type="date" id="dashDateFrom" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:6px;font-family:inherit;font-size:12px">
-        <span style="color:var(--text2);font-size:12px">থেকে</span>
-        <input type="date" id="dashDateTo" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:6px;font-family:inherit;font-size:12px">
+      <div class="dash-range">
+        <span>📅 কাস্টম পরিসীমা:</span>
+        <input type="date" id="dashDateFrom" aria-label="তারিখ">
+        <span>থেকে</span>
+        <input type="date" id="dashDateTo" aria-label="তারিখ">
         <button class="btn btn-primary btn-sm" onclick="applyDashDateRange()">🔍 ফিল্টার করুন</button>
         <button class="btn btn-ghost btn-sm" id="clearDashRangeBtn" onclick="clearDashDateRange()" style="display:none">✕ আজকের ড্যাশবোর্ড</button>
-        <span id="dashRangeLabel" style="margin-left:auto;font-size:12px;color:var(--accent2);font-weight:600"></span>
+        <span id="dashRangeLabel"></span>
       </div>
 
       <!-- Main Stats -->
@@ -568,9 +572,9 @@
 
       <!-- Sales Trend -->
       <div class="chart-box" style="margin-bottom:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <div class="trend-head">
           <h3 style="font-size:14px;font-weight:600;color:var(--text)">📈 বিক্রয় ট্রেন্ড অ্যানালাইসিস</h3>
-          <div style="display:flex;gap:6px;align-items:center">
+          <div class="trend-tools">
             <span id="trendChangeLabel" style="font-size:12px;font-weight:600"></span>
             <div style="display:flex;gap:4px;background:var(--card2);border-radius:8px;padding:2px">
               <button class="trend-tab active" data-period="week" onclick="switchTrendPeriod('week')" style="background:none;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;color:var(--text2);font-family:inherit">সাপ্তাহিক</button>
@@ -1447,11 +1451,11 @@
         <div class="form-group">
           <label>প্রাইমারি কালার বেছে নিন</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px" id="colorSwatches">
-            ${[['#ff4d6d','লাল'],['#748ffc','নীল'],['#00d4a8','সবুজ'],['#f7c948','হলুদ'],['#a855f7','বেগুনি'],['#f97316','কমলা'],['#06b6d4','আকাশি'],['#ec4899','গোলাপি']].map(([c,n])=>`
+            ${[['#0a7d43','দোকানের সবুজ'],['#ff4d6d','লাল'],['#748ffc','নীল'],['#00d4a8','সবুজ'],['#f7c948','হলুদ'],['#a855f7','বেগুনি'],['#f97316','কমলা'],['#06b6d4','আকাশি'],['#ec4899','গোলাপি']].map(([c,n])=>`
               <div class="color-swatch" style="background:${c}" title="${n}" onclick="applyBrandColor('${c}',this)"></div>`).join('')}
-            <input type="color" id="customColorPicker" value="#ff4d6d" onchange="applyBrandColor(this.value,null)" title="কাস্টম রঙ" style="width:32px;height:32px;border:none;border-radius:8px;cursor:pointer;padding:0;background:none">
+            <input type="color" id="customColorPicker" value="#0a7d43" onchange="applyBrandColor(this.value,null)" title="কাস্টম রঙ" style="width:32px;height:32px;border:none;border-radius:8px;cursor:pointer;padding:0;background:none">
           </div>
-          <div style="font-size:11px;color:var(--text2);margin-top:6px">বর্তমান রঙ: <span id="currentColorLabel" style="font-weight:700;color:var(--accent)">#ff4d6d</span></div>
+          <div style="font-size:11px;color:var(--text2);margin-top:6px">বর্তমান রঙ: <span id="currentColorLabel" style="font-weight:700;color:var(--accent)">#0a7d43</span></div>
         </div>
 
         </div><!-- end stab-branch -->
@@ -1738,6 +1742,7 @@
 <script src="js/35-storefront.js"></script>
 <script src="js/36-demo-data.js"></script>
 <script src="js/34-app-start.js"></script>
+<script src="js/38-admin-icons.js"></script>
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 

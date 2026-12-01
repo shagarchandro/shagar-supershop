@@ -92,7 +92,7 @@ function loadDash(){
 
   $('dashStats2').innerHTML=`
     <div class="dash-mini-card" onclick="showPage('sales',document.querySelector('.sidebar-item[onclick*=sales]'))" style="cursor:pointer">
-      <div class="dm-icon" style="background:rgba(255,77,109,.12)">📅</div>
+      <div class="dm-icon" style="background:rgba(18,148,90,.12)">📅</div>
       <div><div class="dm-val">${fmt(monthRev)}</div><div class="dm-label">এই মাসের বিক্রয়</div></div>
       <span style="margin-left:auto;color:var(--text2);font-size:18px">›</span>
     </div>
@@ -310,6 +310,7 @@ function renderMonthlyTarget(monthRev){
 
 function statusBadge(s){const m={Pending:'warn',Confirmed:'info',Delivered:'success',Cancelled:'danger'};return`<span class="badge badge-${m[s]||'gray'}">${s}</span>`;}
 
+function _chartColor(name,fallback){return getComputedStyle(document.body).getPropertyValue(name).trim()||fallback;}
 function drawBarChart(){
   const c=$('barChart');if(!c)return;
   const ctx=c.getContext('2d');
@@ -347,19 +348,17 @@ function drawBarChart(){
     const y=padT+chartH-bH;
     // Gradient
     const isToday=i===6;
-    const grad=ctx.createLinearGradient(0,y,0,padT+chartH);
-    grad.addColorStop(0,isToday?'#ff4d6d':'#748ffc');
-    grad.addColorStop(1,isToday?'rgba(255,77,109,.08)':'rgba(116,143,252,.08)');
-    ctx.fillStyle=grad;
+    const today2=_chartColor('--chart-2','#e8710a');
+    ctx.fillStyle=isToday?today2:_chartColor('--chart-1','#12945a');
     ctx.beginPath();ctx.roundRect(x,y,barW,bH,[4,4,0,0]);ctx.fill();
     // Day label
-    ctx.fillStyle=isToday?'#ff4d6d':textColor;
+    ctx.fillStyle=isToday?today2:textColor;
     ctx.font=isToday?'bold 10px Poppins':'10px Poppins';
     ctx.textAlign='center';
     ctx.fillText(isToday?'আজ':labels[i],x+barW/2,H-6);
     // Value label on top
     if(v>0){
-      ctx.fillStyle=isToday?'#ff4d6d':textColor;
+      ctx.fillStyle=isToday?today2:textColor;
       ctx.font='9px Poppins';ctx.textAlign='center';
       ctx.fillText(v>=1000?`${(v/1000).toFixed(1)}k`:`${Math.round(v)}`,x+barW/2,y-5);
     }
@@ -370,7 +369,7 @@ function drawPieChart(){
   const c=$('pieChart');if(!c)return;
   const ctx=c.getContext('2d');
   const isLight=document.body.classList.contains('light-theme');
-  const centerColor=isLight?'#f7f9fc':'#162436';
+  const centerColor=_chartColor('--card','#fff');
   const textColor=isLight?'#5a7a96':'#7a97b8';
   c.width=c.parentElement.clientWidth-24;c.height=160;
   const catTotals={};
@@ -386,7 +385,7 @@ function drawPieChart(){
     ctx.fillText('কোনো বিক্রয় নেই',80,85);return;
   }
   const total=entries.reduce((s,[,v])=>s+v,0);
-  const colors=['#ff4d6d','#00d4a8','#748ffc','#ffd166','#a855f7'];
+  const colors=[_chartColor('--chart-1','#12945a'),_chartColor('--chart-2','#e8710a'),'#4f6ef7','#e0b021','#a855f7'];
   let start=-Math.PI/2;
   const cx=80,cy=80,r=68,ri=34;
   entries.forEach(([,val],i)=>{

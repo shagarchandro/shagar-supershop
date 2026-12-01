@@ -115,11 +115,11 @@ function renderProducts(){
       <td style="display:flex;gap:4px;flex-wrap:wrap">
         ${canDo('canEditProduct')?`<button class="btn btn-warn btn-sm" onclick="openProductModal('${p.id}')">✏️</button>`:''}
         ${canDo('canGRN')?`<button class="btn btn-info btn-sm" onclick="quickRestock('${p.id}')" title="স্টক যোগ">📦+</button>`:''}
-        <button class="btn btn-ghost btn-sm" onclick="showStockHistory('${p.id}')" title="স্টক ইতিহাস">📋</button>
+        <button class="btn btn-ghost btn-sm" onclick="showStockHistory('${p.id}')" title="স্টক ইতিহাস">📜</button>
         ${p.priceHistory?.length?`<button class="btn btn-ghost btn-sm" onclick="showPriceHistory('${p.id}')" title="মূল্য পরিবর্তনের ইতিহাস">📈</button>`:''}
-        <button class="btn btn-ghost btn-sm" onclick="showProductQR('${p.id}')" title="QR Code">🔗</button>
+        <button class="btn btn-ghost btn-sm" onclick="showProductQR('${p.id}')" title="QR Code">🔳</button>
         ${canDo('canEditProduct')?`<button class="btn btn-ghost btn-sm" onclick="openVariantModal('${p.id}')" title="ভ্যারিয়েন্ট (রঙ/সাইজ)"${p.variants?.length?` style="color:var(--accent2)"`:''}>🗃️${p.variants?.length?`<b style="font-size:9px;background:var(--accent);color:#fff;border-radius:99px;padding:0 3px;margin-left:1px">${p.variants.length}</b>`:''}</button>`:''  }
-        ${canDo('canEditProduct')?`<button class="btn btn-ghost btn-sm" onclick="cloneProduct('${p.id}')" title="পণ্য কপি করুন">📋</button>`:''}
+        ${canDo('canEditProduct')?`<button class="btn btn-ghost btn-sm" onclick="cloneProduct('${p.id}')" title="পণ্য কপি করুন">📑</button>`:''}
         ${p.barcode?`<button class="btn btn-ghost btn-sm" onclick="printBarcodeLabel('${p.id}')" title="বারকোড লেবেল প্রিন্ট">🏷️</button>`:''}
         ${canDo('canEditProduct')?`<button class="btn btn-ghost btn-sm" onclick="toggleProductActive('${p.id}')" title="${p.active===false?'সক্রিয় করুন':'আর্কাইভ করুন (মুছবে না, শুধু লুকাবে)'}">${p.active===false?'♻️':'🗄️'}</button>`:''}
         ${canDo('canDelete')?`<button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')" title="স্থায়ীভাবে মুছুন">🗑️</button>`:''}

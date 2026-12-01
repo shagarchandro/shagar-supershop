@@ -1,0 +1,241 @@
+/* ══ অ্যাডমিন প্যানেল ডিজাইন ══ (শুধু body.admin-mode) */
+body.admin-mode{
+  --adm:var(--brand,#0a7d43);--adm-dark:color-mix(in srgb,var(--adm) 78%,#000);
+  --side:color-mix(in srgb,var(--adm) 36%,#07150e);--cta:#e8710a;
+  --accent:var(--adm);--accent-hover:var(--adm-dark);
+  --chart-1:var(--brand,#12945a);--chart-2:#e8710a;
+  --soft:color-mix(in srgb,var(--accent) 12%,transparent);
+  --radius:16px;--radius-sm:10px;
+  --shadow-card:0 1px 2px rgba(10,40,24,.06),0 6px 18px rgba(10,40,24,.05);
+  font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;
+}
+body.admin-mode.light-theme{
+  --primary:#f0f4f1;--sidebar:#fff;--card:#fff;--card2:#f6f9f7;--card3:#e9f0eb;
+  --text:#14261c;--text2:#52685a;--text3:#879a8e;--border:#dde7e0;--border2:#c7d7cc;
+  --success:#0a7f58;--accent2:#0a7f58;--warning:#a8650b;--accent3:#a8650b;--info:#3552cc;--accent4:#3552cc;--danger:#cc2f48;
+}
+body.admin-mode:not(.light-theme){--accent:color-mix(in srgb,var(--adm) 45%,#5fe3a0)}
+body.admin-mode:not(.light-theme):not(.amoled-theme){
+  --primary:#0d1611;--sidebar:#101c15;--card:#15221b;--card2:#1b2b22;--card3:#233629;
+  --text:#e9f2ec;--text2:#9db4a6;--text3:#698172;--border:#273a2f;--border2:#354c3d;
+}
+body.admin-mode.amoled-theme{--side:#000}
+body.admin-mode :is(input,select,textarea,button){font-family:inherit}
+body.admin-mode :is(.btn,.sidebar-item,button,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── টপবার ── */
+body.admin-mode #topbar{background:var(--card);border-bottom:1px solid var(--border);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.admin-mode #topbar .logo{color:var(--text)}
+body.admin-mode #topbar .logo b{color:var(--accent)!important}
+body.admin-mode #topbar .topnav button{min-width:38px;height:38px;border-radius:11px;color:var(--text2)}
+body.admin-mode #topbar .topnav button:hover{background:var(--card3);color:var(--text)}
+body.admin-mode #topbar #navShop{padding:0 14px;border:1px solid var(--border2);color:var(--text);background:var(--card)}
+body.admin-mode #topbar #navShop.active{background:var(--card)}
+body.admin-mode #topbar #logoutBtn{padding:0 14px;border:0!important;background:var(--soft)!important;color:var(--text)!important;font-weight:600}
+body.admin-mode #topbar #dayCloseBtn{background:color-mix(in srgb,var(--cta) 14%,transparent)!important;color:var(--text)!important;border:0!important;border-radius:11px!important;font-weight:600}
+body.admin-mode #menuToggle{color:var(--text)}
+@media(min-width:1000px){
+  body.admin-mode #topbar #searchBtn{display:inline-flex;align-items:center;gap:10px;width:260px;padding:0 14px;justify-content:flex-start;background:var(--card2);border:1px solid var(--border)}
+  body.admin-mode #topbar #searchBtn::after{content:'দ্রুত খুঁজুন (Ctrl+K)';font-size:12px;white-space:nowrap}
+}
+
+/* ── সাইডবার ── */
+body.admin-mode #sidebar{background:var(--side);border-right:0;color:#fff;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+body.admin-mode.amoled-theme #sidebar{border-right:1px solid #1c1c1c}
+body.admin-mode #sidebarProfile{margin:12px 10px 4px!important;padding:12px!important;border:0!important;border-radius:16px;background:rgba(255,255,255,.09)}
+body.admin-mode #sidebarAvatar{background:#fff!important;color:var(--adm-dark)!important;box-shadow:none!important}
+body.admin-mode #sidebarUserName{color:#fff!important}
+body.admin-mode #sidebarUserRole{color:#ffd29c!important}
+body.admin-mode #sidebarProfile button{width:34px;height:34px;background:rgba(255,255,255,.12)!important;border:0!important;color:#fff!important}
+body.admin-mode #sidebarProfile .rt-dot{background:#5fe3a0}
+body.admin-mode #sidebarSessionTime{color:rgba(255,255,255,.72)}
+body.admin-mode #sidebarProfile div{color:rgba(255,255,255,.72)}
+.adm-side-search{padding:8px 10px}
+.adm-side-search input{width:100%;height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:11px;background:rgba(0,0,0,.18);color:#fff;font-size:12px}
+.adm-side-search input::placeholder{color:rgba(255,255,255,.65)}
+body.admin-mode #sidebar .sidebar-label{padding:14px 20px 5px;color:rgba(255,255,255,.55);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
+body.admin-mode #sidebar .sidebar-item{width:calc(100% - 20px);min-height:40px;margin:1px 10px;padding:7px 10px;border:0;border-radius:12px;color:rgba(255,255,255,.86)}
+body.admin-mode #sidebar .sidebar-item .icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.09);font-size:14px}
+body.admin-mode #sidebar .sidebar-item:hover{background:rgba(255,255,255,.1);color:#fff}
+body.admin-mode #sidebar .sidebar-item.active{background:#fff;color:#10301f;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+body.admin-mode #sidebar .sidebar-item.active .icon{background:color-mix(in srgb,var(--adm) 18%,#fff)}
+body.admin-mode :is(#dueSidebarBadge,#reviewSidebarBadge){margin-left:auto;background:var(--cta)!important;color:#fff!important}
+.adm-quick{margin-top:10px;padding:12px 10px;border-top:1px solid rgba(255,255,255,.13)}
+.adm-quick>b{display:block;margin:0 10px 8px;font-size:11px;font-weight:600;color:rgba(255,255,255,.55)}
+.adm-quick div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.adm-quick button{min-height:40px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:11px;background:rgba(255,255,255,.07);color:#fff;font-size:11px;font-weight:600;cursor:pointer}
+.adm-quick button:hover{background:rgba(255,255,255,.17)}
+body.admin-mode .adm-version{color:rgba(255,255,255,.5)}
+
+/* ── কনটেন্ট ও পেজ হেডার ── */
+body.admin-mode #adminContent{padding-top:20px;background:var(--primary)}
+body.admin-mode .admin-quick-bar{margin:0 0 16px;padding:0;gap:8px;background:none;border:0}
+body.admin-mode #adminContent:has(:is(#page-dashboard,#page-pos).active) .admin-quick-bar{display:none}
+body.admin-mode .admin-quick-bar .qb-item{padding:6px 12px;border:1px solid var(--border);border-radius:99px;background:var(--card);white-space:nowrap}
+body.admin-mode .admin-quick-bar .qb-item b{color:var(--text)}
+body.admin-mode .page-header{margin-bottom:18px;padding:0;border:0}
+body.admin-mode .page-header h2{padding:0;font-size:24px;line-height:1.4}
+body.admin-mode .page-header h2::before{content:none}
+body.admin-mode .section-title{border:0;padding-bottom:0;font-size:15px;color:var(--text);letter-spacing:0;text-transform:none}
+
+/* ── বাটন, টুলবার, ফর্ম ── */
+body.admin-mode .btn{border-radius:11px}
+body.admin-mode .btn-primary{background:var(--adm);color:#fff;box-shadow:none}
+body.admin-mode .btn-primary:hover{background:var(--adm-dark);box-shadow:0 4px 12px color-mix(in srgb,var(--adm) 35%,transparent)}
+body.admin-mode .btn-ghost{background:var(--card);border:1px solid var(--border2);color:var(--text)}
+body.admin-mode .btn-ghost:hover{background:var(--card3);border-color:var(--accent)}
+body.admin-mode .toolbar{gap:8px}
+body.admin-mode .toolbar :is(input,select){min-height:40px;background:var(--card);border:1px solid var(--border2);border-radius:11px;color:var(--text)}
+body.admin-mode .toolbar :is(input,select):focus,body.admin-mode .form-group :is(input,select,textarea):focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+body.admin-mode .toolbar .btn{min-height:38px}
+body.admin-mode .form-group :is(input,select,textarea){border-radius:11px;background:var(--card2);border-color:var(--border2);color:var(--text)}
+body.admin-mode .modal{background:var(--card);border-color:var(--border);border-radius:20px}
+body.admin-mode :is(.modal-header,.modal-footer){background:var(--card2);border-color:var(--border)}
+
+/* ── টেবিল ── */
+body.admin-mode .table-wrap{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-card)}
+body.admin-mode #adminContent th{background:var(--card2);border-bottom:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
+body.admin-mode #adminContent td{border-bottom:1px solid var(--border)}
+body.admin-mode #adminContent tbody tr:nth-child(n) td{background:transparent}
+body.admin-mode #adminContent tbody tr:hover td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+body.admin-mode #adminContent tbody tr:last-child td{border-bottom:0}
+/* অ্যাকশন ঘর সারির সাথে এক লাইনে থাকবে */
+body.admin-mode #adminContent td[style*="display:flex"]{display:table-cell!important}
+body.admin-mode #adminContent td[style*="display:flex"]>*{margin:2px 3px 2px 0;vertical-align:middle}
+body.admin-mode #adminContent td[style*="flex-wrap"]{min-width:200px}
+
+/* ── কার্ড ── */
+body.admin-mode #adminContent :is(.chart-box,.stat-card,.dash-mini-card){background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card)}
+body.admin-mode #adminContent .chart-box{min-width:0}
+body.admin-mode #adminContent canvas{max-width:100%}
+body.admin-mode .stat-card.s1{--tone:var(--success)}
+body.admin-mode .stat-card.s2{--tone:var(--info)}
+body.admin-mode .stat-card.s3{--tone:#8b5cf6}
+body.admin-mode .stat-card.s4{--tone:var(--cta)}
+body.admin-mode .stat-card::before{content:none}
+body.admin-mode .stat-card::after{content:none}
+
+/* ── ড্যাশবোর্ড: দোকানের ছাউনি দেওয়া স্বাগত অংশ ── */
+body.admin-mode .welcome-banner{background:var(--side);box-shadow:none;border-radius:20px;padding:38px 24px 22px;margin-bottom:16px}
+body.admin-mode.amoled-theme .welcome-banner{background:#0c1a12}
+body.admin-mode .welcome-banner::before{inset:0 0 auto;height:20px;background:repeating-linear-gradient(90deg,var(--cta) 0 32px,#fff4e6 32px 64px);
+  -webkit-mask:radial-gradient(16px at 16px 4px,#000 97%,#0000) 0 0/32px 100%;mask:radial-gradient(16px at 16px 4px,#000 97%,#0000) 0 0/32px 100%}
+body.admin-mode .welcome-banner h3{font-size:24px;line-height:1.4;overflow-wrap:anywhere}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px}
+.adm-actions button{min-height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.adm-actions button:hover{background:rgba(255,255,255,.22)}
+.adm-actions button.main{background:var(--cta);border-color:var(--cta)}
+.adm-actions button.main:hover{filter:brightness(1.1)}
+.dash-range{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);font-size:12px;color:var(--text2)}
+.dash-range>span:first-child{font-weight:600}
+.dash-range input{min-height:36px;padding:0 10px;border:1px solid var(--border2);border-radius:10px;background:var(--card2);color:var(--text);font-size:12px}
+body.admin-mode:not(.light-theme) .dash-range input{color-scheme:dark}
+#dashRangeLabel{margin-left:auto;font-weight:600;color:var(--accent)}
+body.admin-mode #dashStats,body.admin-mode #dashStats2{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.admin-mode #dashStats{margin-bottom:14px}
+body.admin-mode #dashStats2{margin-top:0!important;margin-bottom:16px}
+body.admin-mode #dashStats .stat-card:not(.skeleton){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-content:start;padding:18px}
+body.admin-mode #dashStats .stat-card .icon{grid-column:2;grid-row:1/span 2;align-self:start;width:48px;height:48px;margin:0;display:grid;place-items:center;border-radius:14px;font-size:24px;filter:none;background:color-mix(in srgb,var(--tone) 15%,transparent)}
+body.admin-mode #dashStats .stat-card .label{grid-column:1;grid-row:1;margin:0;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+body.admin-mode #dashStats .stat-card .value{grid-column:1;grid-row:2;margin:6px 0 0;font-size:clamp(19px,2vw,28px);font-weight:700;letter-spacing:-.5px;line-height:1.3;overflow-wrap:anywhere}
+body.admin-mode #dashStats .stat-card .sub{grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border2);opacity:1}
+body.admin-mode .dash-mini-card{min-width:0}
+body.admin-mode .dash-mini-card>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.trend-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+body.admin-mode .trend-head h3{margin:0}
+.trend-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+body.admin-mode .trend-tab.active{background:var(--adm)!important;color:#fff!important}
+body.admin-mode .chart-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+body.admin-mode #dashBottom{grid-template-columns:minmax(0,1fr) 300px!important}
+body.admin-mode #dashBottom>div{min-width:0}
+
+/* ── POS ও ভাসমান বাটন ── */
+body.admin-mode .btn-generate{background:var(--adm);box-shadow:0 6px 16px color-mix(in srgb,var(--adm) 30%,transparent)}
+body.admin-mode #scannerBtn,body.admin-mode .pos-search-bar button{background:var(--adm)!important;box-shadow:none}
+body.admin-mode .pos-cat-tab.active{background:var(--adm);border-color:var(--adm);color:#fff;box-shadow:none}
+body.admin-mode .pos-card:hover,body.admin-mode .pos-card.added{border-color:var(--accent)}
+body.admin-mode .pay-method-btn.active{border-color:var(--accent);background:var(--soft);color:var(--text);box-shadow:none}
+body.admin-mode .calc-fab{background:var(--card);border:1px solid var(--border2);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+body.admin-mode .pos-bottom-nav{background:var(--card)}
+body.admin-mode .pbn-item{min-height:50px;font-size:10px}
+body.admin-mode .pbn-icon{padding:2px 12px;border-radius:99px}
+body.admin-mode .pbn-item.active .pbn-icon{background:var(--soft)}
+
+body.admin-mode:not(.light-theme) :is(.pos-card,.pos-cat-tab,.pay-method-btn:not(.active),.pos-right,.pos-totals){background:var(--card);border-color:var(--border)}
+
+@media(max-width:1100px){
+  body.admin-mode #dashStats,body.admin-mode #dashStats2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body.admin-mode .chart-grid{grid-template-columns:minmax(0,1fr)}
+  body.admin-mode #dashBottom{grid-template-columns:minmax(0,1fr)!important}
+}
+#page-ai :is(input,textarea){min-width:0}
+@media(max-width:768px){
+  body.admin-mode #sidebar{z-index:500}
+  body.admin-mode #sidebarOverlay{z-index:490}
+  body.admin-mode #sidebar:not(.open){box-shadow:none}
+  body.admin-mode .admin-quick-bar.show{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  body.admin-mode #adminContent{padding-top:12px;padding-bottom:84px}
+  body.admin-mode .page-header h2{font-size:19px}
+  body.admin-mode .welcome-banner{padding:34px 16px 16px}
+  body.admin-mode .welcome-banner h3{font-size:19px}
+  .adm-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .adm-actions button{padding:0 8px;font-size:12px}
+  .adm-actions button:last-child:nth-child(odd){grid-column:1/-1}
+  body.admin-mode #calcFab{bottom:76px}
+  body.admin-mode:has(#page-pos.active) #calcFab{bottom:122px}
+  /* POS: বিল প্যানেল গুটানো থাকলে পণ্যের জন্য বেশি জায়গা */
+  body.admin-mode .pos-wrap:has(.pos-right.collapsed) .pos-left{padding-bottom:64px!important}
+  body.admin-mode .pos-right .pos-bill-items{flex:0 0 auto!important;min-height:64px;max-height:22vh;overflow-y:auto}
+  body.admin-mode .pos-search-bar{min-width:0}
+  body.admin-mode .pos-search-bar>*:not(button){flex:1;min-width:0}
+  body.admin-mode .pos-search-bar input{width:100%;min-width:0}
+  body.admin-mode .pos-search-bar button{flex:0 0 auto}
+}
+@media(max-width:480px){
+  body.admin-mode #dashStats .stat-card:not(.skeleton){padding:12px}
+  body.admin-mode #dashStats .stat-card .icon{grid-row:1;width:32px;height:32px;font-size:17px;border-radius:10px}
+  body.admin-mode #dashStats .stat-card .value{grid-column:1/-1;font-size:19px}
+  body.admin-mode #dashStats2 .dash-mini-card{padding:10px;gap:8px}
+  body.admin-mode #dashStats2 .dash-mini-card>span:last-child{display:none}
+  body.admin-mode #dashStats2 .dm-icon{width:32px;height:32px;font-size:17px}
+  body.admin-mode #dashStats2 .dm-val{font-size:13px}
+}
+
+/* ══ আইকন ══ */
+.adm-ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em;flex:0 0 auto;pointer-events:none}
+.adm-ic.gap{margin-right:.45em}
+body.admin-mode :is(.sidebar-item .icon,.dm-icon,.stat-card .icon,.pm-icon,.pbn-icon) .adm-ic{width:1em;height:1em;vertical-align:top}
+body.admin-mode #topbar .topnav button .adm-ic{width:20px;height:20px;vertical-align:middle}
+body.admin-mode #topbar .topnav button .adm-ic:not(.gap){margin:0}
+body.admin-mode #topbar #dayCloseBtn .adm-ic,body.admin-mode #topbar #netStatusChip .adm-ic{width:16px;height:16px}
+body.admin-mode #topbar .logo .adm-ic{width:34px;height:34px;padding:7px;border-radius:11px;background:var(--adm);color:#fff;vertical-align:middle}
+/* সাইডবার: প্রতিটি ভাগের আলাদা রং */
+body.admin-mode #sidebar .sidebar-item .icon{width:30px;height:30px;font-size:17px;color:var(--ic,#8ff0bd)}
+body.admin-mode #sidebar .sidebar-section:nth-of-type(n) .sidebar-item .icon .adm-ic{stroke-width:2}
+body.admin-mode #sidebar .sidebar-item[onclick*="'products'"],body.admin-mode #sidebar .sidebar-item[onclick*="'categories'"]{--ic:#ffc46b}
+body.admin-mode #sidebar .sidebar-item:is([onclick*="'orders'"],[onclick*="'reviews'"],[onclick*="'sales'"]){--ic:#8fd0ff}
+body.admin-mode #sidebar .sidebar-item:is([onclick*="'due'"],[onclick*="'expenses'"],[onclick*="'cashbook'"]){--ic:#ffa8a0}
+body.admin-mode #sidebar .sidebar-item:is([onclick*="'customers'"],[onclick*="'appointments'"]){--ic:#cdb5ff}
+body.admin-mode #sidebar .sidebar-item:is([onclick*="'attendance'"],[onclick*="'payroll'"]){--ic:#ffe27a}
+body.admin-mode #sidebar .sidebar-item:is([onclick*="'ai'"],[onclick*="'activity'"],[onclick*="'settings'"]){--ic:#7fe6e0}
+body.admin-mode #sidebar .sidebar-item.active .icon{background:var(--adm);color:#fff}
+/* ড্যাশবোর্ড কার্ড */
+body.admin-mode #dashStats .stat-card .icon{color:var(--tone);font-size:24px}
+body.admin-mode #dashStats2 .dm-icon{color:var(--accent);font-size:21px}
+body.admin-mode #dashStats2 .dash-mini-card:nth-child(2) .dm-icon{color:var(--success)}
+body.admin-mode #dashStats2 .dash-mini-card:nth-child(3) .dm-icon{color:var(--info)}
+body.admin-mode #dashStats2 .dash-mini-card:nth-child(4) .dm-icon{color:var(--cta)}
+body.admin-mode .page-header h2 .adm-ic,body.admin-mode #posShopNameDisplay .adm-ic{width:40px;height:40px;padding:9px;border-radius:13px;background:var(--soft);color:var(--accent);vertical-align:middle;margin-right:12px}
+body.admin-mode .pm-icon{font-size:22px}
+body.admin-mode .pay-method-btn.active .pm-icon{color:var(--accent)}
+body.admin-mode .btn-sm .adm-ic:not(.gap){width:16px;height:16px;vertical-align:-.2em}
+body.admin-mode .pbn-icon{font-size:20px}
+body.admin-mode .pbn-item.active .pbn-icon{color:var(--accent)}
+body.admin-mode .calc-fab .adm-ic{width:22px;height:22px;color:var(--text)}
+body.admin-mode .empty-state .ei .adm-ic{width:48px;height:48px;stroke-width:1.5}
+/* রঙিন (ভরাট) বাটনে আইকন লেখার রঙেই থাকবে */
+body.admin-mode :is(.btn-primary,.adm-actions button,#sidebar .sidebar-item.active .icon) .adm-ic{color:inherit!important}
+@media(max-width:480px){body.admin-mode #topbar #logoutBtn{padding:0 8px}body.admin-mode #topbar #logoutBtn .adm-ic{width:16px;height:16px;margin-right:4px}}
+@media(max-width:768px){
+  body.admin-mode .page-header h2 .adm-ic,body.admin-mode #posShopNameDisplay .adm-ic{width:32px;height:32px;padding:7px;border-radius:10px;margin-right:8px}
+}

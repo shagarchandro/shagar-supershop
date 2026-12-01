@@ -222,7 +222,10 @@ const ROLE_PERMISSIONS={
   }
 };
 
+// ড্যাশবোর্ডের শর্টকাট থেকে পেজ খোলা
+function admGo(id){showPage(id,document.querySelector(`.sidebar-item[onclick*="'${id}'"]`));}
 function applyStaffPermissions(){
+  document.querySelectorAll('[data-adm]').forEach(b=>b.style.display='');
   // ── Step 1: সব কিছু reset করো (owner/no-staff দেখছে assumed) ──
   document.querySelectorAll('.sidebar-item').forEach(btn=>btn.style.display='');
   const posAdv=$('posAdvancedBtns');
@@ -238,6 +241,12 @@ function applyStaffPermissions(){
 
   const role=currentStaff.role;
   const perms=ROLE_PERMISSIONS[role]||ROLE_PERMISSIONS.pos;
+
+  document.querySelectorAll('[data-adm]').forEach(b=>{
+    const k=b.dataset.adm;
+    const blocked=k==='addProduct'?!perms.canEditProduct||perms.hideSidebarPages.includes('products'):perms.hideSidebarPages.includes(k);
+    if(blocked) b.style.display='none';
+  });
 
   // ── Step 2: Sidebar pages hide করো ──
   document.querySelectorAll('.sidebar-item').forEach(btn=>{
@@ -347,6 +356,7 @@ function showPage(id,btn){
   $(`page-${id}`).classList.add('active');
   document.querySelectorAll('.sidebar-item').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
+  document.querySelectorAll('#posBottomNav .pbn-item').forEach(b=>b.classList.toggle('active',!!b.getAttribute('onclick')?.includes(`showPage('${id}'`)));
   const renderers={dashboard:loadDash,products:renderProducts,categories:renderCats,orders:renderOrders,reviews:renderAdminReviews,pos:renderPOS,sales:renderSales,customers:renderCustomers,due:renderDuePage,expenses:renderExp,activity:renderActivityLog,settings:loadSettings,cashbook:renderCashbook,appointments:renderAppointments,attendance:renderAttendance,payroll:renderPayroll,ai:()=>{loadAiKeyField();}};
   if(renderers[id]) renderers[id]();
   // Restore scroll position for this page

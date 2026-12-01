@@ -59,6 +59,7 @@ css/
   22-offer.css
   23-float-cart.css
   24-reviews.css
+  25-admin.css
   splash.css
 js/
   01-data-store.js
@@ -98,4 +99,5 @@ js/
   35-storefront.js          # ক্রেতার হোম পেজ (index.html-এ app-start এর আগে লোড হয়)
   36-demo-data.js           # ডেমো ক্যাটাগরি ও পণ্য
   37-reviews.js             # ক্রেতার রিভিউ ও অ্যাডমিন রিভিউ পেজ
+  38-admin-icons.js         # অ্যাডমিন প্যানেলের SVG আইকন (Lucide, ISC)
 ```
