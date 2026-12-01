@@ -211,4 +211,3 @@ body:not(.admin-mode) #backToTopBtn{position:fixed;right:16px;bottom:18px;z-inde
   #cartSidebar.open{visibility:visible}
   #cartSidebar .cart-footer{border-radius:0}
 }
-#siteFooter{padding-bottom:96px}

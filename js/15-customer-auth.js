@@ -90,12 +90,12 @@ function refreshFooterAuthLinks(){
     const[label,url]=q.split('|').map(x=>x.trim());
     if(!label) return '';
     // শুধু http(s) লিংক ক্লিকযোগ্য
-    return /^https?:\/\//i.test(url||'')?`<li><a href="${_esc(url)}" target="_blank" rel="noopener">🔗 ${_esc(label)}</a></li>`:`<li>🔗 ${_esc(label)}</li>`;
+    return /^https?:\/\//i.test(url||'')?`<li><a href="${_esc(url)}" target="_blank" rel="noopener">${_esc(label)}</a></li>`:`<li>${_esc(label)}</li>`;
   }).join('');
   const authLinks=currentCust
-    ?item('showMyOrders()','📋 আমার অর্ডার')+item('openWishlist()','❤️ উইশলিস্ট')+item('doCustLogout()','🚪 লগআউট')
-    :item("showCustAuth('login')",'👤 লগইন')+item("showCustAuth('reg')",'📝 রেজিস্টার')+item('openWishlist()','❤️ উইশলিস্ট');
-  fq.innerHTML=item("window.scrollTo({top:0,behavior:'smooth'})",'🏪 Shop')+item('event.stopPropagation();toggleCart()','🛒 Cart')+authLinks+extras;
+    ?item('showMyOrders()','আমার অর্ডার')+item('openWishlist()','উইশলিস্ট')+item('doCustLogout()','লগআউট')
+    :item("showCustAuth('login')",'লগইন')+item("showCustAuth('reg')",'রেজিস্টার')+item('openWishlist()','উইশলিস্ট');
+  fq.innerHTML=item("window.scrollTo({top:0,behavior:'smooth'})",'দোকান')+item('event.stopPropagation();toggleCart()','কার্ট')+authLinks+extras;
 }
 function showCustMenu(){
   const dd=$('custDropdown');

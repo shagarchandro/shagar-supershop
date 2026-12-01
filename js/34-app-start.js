@@ -132,35 +132,37 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const dd=$('dashDate');if(dd) dd.textContent=new Date().toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   const fy=$('footerYear');if(fy) fy.textContent=new Date().getFullYear();
 
+  // শুধু ওয়েব লিংক: "facebook.com/x" লিখলে https:// যোগ হবে, অন্য স্কিম বাদ
+  function _webUrl(v){
+    v=String(v||'').trim();
+    if(!v) return '';
+    if(/^https?:\/\//i.test(v)) return v;
+    return /^[a-z][a-z0-9+.-]*:/i.test(v)?'':`https://${v.replace(/^\/+/,'')}`;
+  }
   function updateFooter(){
     const s=DB.settings;
     // Basic footer info
     const fn=$('footerName');if(fn) fn.textContent=s.name||'SuperShop';
     const fd=$('footerDesc');if(fd) fd.textContent=s.footerdesc||`${s.name||'SuperShop'} — সেরা পণ্য, সেরা দামে। আমাদের দোকান থেকে কেনাকাটা করুন।`;
     const phone=s.phone||'01700000000';
-    const fp=$('footerPhone');if(fp) fp.innerHTML=`<a href="tel:${_esc(phone)}">📞 ${_esc(phone)}</a>`;
+    const setRow=(id,html)=>{const li=$(id);if(!li)return;li.hidden=!html;li.querySelector('.ft-val').innerHTML=html;};
+    setRow('footerPhone',`<a href="tel:${_esc(phone)}">${_esc(phone)}</a>`);
     const head=$('headCall');
     if(head){head.hidden=!s.phone;head.href=`tel:${s.phone||''}`;head.textContent=`📞 ${s.phone||''}`;}
     const call=$('footerCall');if(call) call.href=`tel:${phone}`;
     const wa=$('footerWa');
     if(wa){wa.hidden=!s.whatsapp;if(s.whatsapp) wa.href=`https://wa.me/${waNumber(s.whatsapp)}`;}
-    const fa=$('footerAddr');if(fa) fa.textContent=`📍 ${s.addr||'ঢাকা, বাংলাদেশ'}`;
-    // Hours
-    const fh=$('footerHours');if(fh) fh.textContent=s.hours?`🕐 ${s.hours}`:'🕐 সকাল ৯টা — রাত ১০টা';
-    // Email
-    const fe=$('footerEmail');
-    if(fe){if(s.email){fe.style.display='';fe.innerHTML=`<a href="mailto:${s.email}" style="color:inherit;text-decoration:none">✉️ ${s.email}</a>`;}else fe.style.display='none';}
-    // Website
-    const fw=$('footerWebsite');
-    if(fw){if(s.website){fw.style.display='';fw.innerHTML=`<a href="${s.website}" target="_blank" style="color:inherit;text-decoration:none">🌐 ${s.website.replace(/^https?:\/\//,'')}</a>`;}else fw.style.display='none';}
+    setRow('footerAddr',_esc(s.addr||'ঢাকা, বাংলাদেশ'));
+    setRow('footerHours',_esc(s.hours||'সকাল ৯টা — রাত ১০টা'));
+    setRow('footerEmail',s.email?`<a href="mailto:${_esc(s.email)}">${_esc(s.email)}</a>`:'');
+    const site=_webUrl(s.website);
+    setRow('footerWebsite',site?`<a href="${_esc(site)}" target="_blank" rel="noopener">${_esc(site.replace(/^https?:\/\//i,'').replace(/\/$/,''))}</a>`:'');
     // Footer social icons
     const fs=$('footerSocial');
     if(fs){
-      const socials=[];
-      if(s.facebook) socials.push(`<a href="${s.facebook}" target="_blank" style="background:#1877f2;color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📘 Facebook</a>`);
-      if(s.instagram) socials.push(`<a href="${s.instagram}" target="_blank" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📸 Instagram</a>`);
-      if(s.whatsapp) socials.push(`<a href="https://wa.me/${waNumber(s.whatsapp)}" target="_blank" style="background:#25d366;color:#fff;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px">📱 WhatsApp</a>`);
-      fs.innerHTML=socials.join('');
+      const social=(url,cls,label)=>url?`<a class="${cls}" href="${_esc(url)}" target="_blank" rel="noopener">${label}</a>`:'';
+      fs.innerHTML=social(_webUrl(s.facebook),'fb','📘 Facebook')+social(_webUrl(s.instagram),'ig','📸 Instagram')
+        +social(s.whatsapp?`https://wa.me/${waNumber(s.whatsapp)}`:'','wa','💬 WhatsApp');
     }
     // Footer rating summary
     const fr=$('footerRating');
@@ -168,20 +170,20 @@ document.addEventListener('DOMContentLoaded', ()=>{
       const allR=(DB.reviews||[]).map(r=>r.rating);
       if(allR.length){
         const avg=allR.reduce((a,b)=>a+b,0)/allR.length;
-        fr.style.display='flex';
-        fr.innerHTML=`${_starHtml(avg,13)} <b style="color:var(--text)">${avg.toFixed(1)}</b> <span>(${allR.length}টি রিভিউ)</span>`;
-      }else{fr.style.display='none';}
+        fr.hidden=false;
+        fr.innerHTML=`${_starHtml(avg,14)} <b>${avg.toFixed(1)}</b> <span>(${allR.length}টি রিভিউ)</span>`;
+      }else{fr.hidden=true;}
     }
     // Footer category quick-links
     const fcl=$('footerCatLinks');
     if(fcl){
-      const cats=shopCats().slice(0,6);
-      fcl.innerHTML=cats.length?cats.map(c=>`<li><button type="button" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">${_esc(c.icon||'🏷️')} ${_esc(c.name)}</button></li>`).join('')
+      const cats=shopCats().slice(0,8);
+      fcl.innerHTML=cats.length?cats.map(c=>`<li><button type="button" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">${_esc(c.name)}</button></li>`).join('')
         :'<li>কোনো ক্যাটাগরি নেই</li>';
     }
     // Footer brand name
     const fb=$('footerBrand');
-    if(fb) fb.innerHTML=`🛒 ${(s.name||'SuperShop').replace(/(\S+)$/,'<span>$1</span>')}`;
+    if(fb) fb.innerHTML=`🛒 ${_esc(s.name||'SuperShop').replace(/(\S+)$/,'<span>$1</span>')}`;
     // Quick links
     refreshFooterAuthLinks();
 

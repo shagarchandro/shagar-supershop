@@ -1614,47 +1614,54 @@
 <!-- ═══════════ SITE FOOTER ═══════════ -->
 <footer class="site-footer" id="siteFooter">
   <div class="footer-help">
-    <div>
-      <h2>কিছু জানতে চান?</h2>
-      <p>পণ্য বা অর্ডার নিয়ে সরাসরি আমাদের সাথে কথা বলুন।</p>
-    </div>
-    <div class="footer-help-actions">
-      <a id="footerCall" class="btn btn-primary" href="tel:01700000000">📞 কল করুন</a>
-      <a id="footerWa" class="btn btn-whatsapp" target="_blank" rel="noopener" hidden>📱 WhatsApp</a>
-    </div>
-  </div>
-  <div class="footer-grid">
-    <div class="footer-about">
-      <div class="footer-brand" id="footerBrand">🛒 Super<span>Shop</span></div>
-      <p class="footer-desc" id="footerDesc">সেরা পণ্য, সেরা দামে। আমাদের অনলাইন ও অফলাইন শপ থেকে কেনাকাটা করুন।</p>
-      <div id="footerRating" style="display:none;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--text2)"></div>
-      <div id="footerSocial" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"></div>
-    </div>
-    <nav aria-label="দ্রুত লিংক">
-      <div class="footer-heading">দ্রুত লিংক</div>
-      <ul class="footer-links" id="footerQuickLinks"></ul>
-    </nav>
-    <nav aria-label="ক্যাটাগরি">
-      <div class="footer-heading">ক্যাটাগরি</div>
-      <ul class="footer-links" id="footerCatLinks"></ul>
-    </nav>
-    <div class="footer-contact">
-      <div class="footer-heading">যোগাযোগ</div>
-      <ul class="footer-links" id="footerContactList">
-        <li id="footerPhone">📞 01700000000</li>
-        <li id="footerAddr">📍 ঢাকা, বাংলাদেশ</li>
-        <li id="footerHours">🕐 সকাল ৯টা — রাত ১০টা</li>
-        <li id="footerEmail" style="display:none">✉️ </li>
-        <li id="footerWebsite" style="display:none">🌐 </li>
-      </ul>
+    <div class="footer-help-card">
+      <span class="footer-help-icon" aria-hidden="true">🛎️</span>
+      <div class="footer-help-text">
+        <h2>কিছু জানতে চান?</h2>
+        <p>পণ্য বা অর্ডার নিয়ে সরাসরি আমাদের সাথে কথা বলুন।</p>
+      </div>
+      <div class="footer-help-actions">
+        <a id="footerCall" href="tel:01700000000">📞 <span>কল করুন</span></a>
+        <a id="footerWa" target="_blank" rel="noopener" hidden>💬 <span>WhatsApp</span></a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span>© <span id="footerYear"></span> <span id="footerName">SuperShop</span> — সর্বস্বত্ব সংরক্ষিত</span>
-    <div class="footer-pay-icons" aria-label="পেমেন্ট মাধ্যম">
-      <span class="pay-chip cash">💵 Cash</span>
-      <span class="pay-chip card">💳 Card</span>
-      <span class="pay-chip mobile">📱 Mobile Banking</span>
+  <div class="footer-main">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand" id="footerBrand">🛒 Super<span>Shop</span></div>
+        <p class="footer-desc" id="footerDesc">সেরা পণ্য, সেরা দামে। আমাদের অনলাইন ও অফলাইন শপ থেকে কেনাকাটা করুন।</p>
+        <div id="footerRating" hidden></div>
+        <div id="footerSocial"></div>
+      </div>
+      <nav class="footer-quick" aria-label="দ্রুত লিংক">
+        <h3 class="footer-heading">দ্রুত লিংক</h3>
+        <ul class="footer-links" id="footerQuickLinks"></ul>
+      </nav>
+      <nav class="footer-cats" aria-label="ক্যাটাগরি">
+        <h3 class="footer-heading">ক্যাটাগরি</h3>
+        <ul class="footer-links" id="footerCatLinks"></ul>
+        <button type="button" class="footer-all" onclick="openHomeCat('')">সব পণ্য দেখুন</button>
+      </nav>
+      <div class="footer-contact">
+        <h3 class="footer-heading">যোগাযোগ</h3>
+        <ul id="footerContactList">
+          <li id="footerPhone"><span class="ft-ico" aria-hidden="true">📞</span><div><small>ফোন</small><span class="ft-val">01700000000</span></div></li>
+          <li id="footerAddr"><span class="ft-ico" aria-hidden="true">📍</span><div><small>ঠিকানা</small><span class="ft-val">ঢাকা, বাংলাদেশ</span></div></li>
+          <li id="footerHours"><span class="ft-ico" aria-hidden="true">🕐</span><div><small>খোলা থাকে</small><span class="ft-val">সকাল ৯টা — রাত ১০টা</span></div></li>
+          <li id="footerEmail" hidden><span class="ft-ico" aria-hidden="true">✉️</span><div><small>ইমেইল</small><span class="ft-val"></span></div></li>
+          <li id="footerWebsite" hidden><span class="ft-ico" aria-hidden="true">🌐</span><div><small>ওয়েবসাইট</small><span class="ft-val"></span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footerYear"></span> <span id="footerName">SuperShop</span> — সর্বস্বত্ব সংরক্ষিত</span>
+      <div class="footer-pay-icons" role="group" aria-label="পেমেন্ট মাধ্যম">
+        <b>পেমেন্ট</b>
+        <span class="pay-chip">💵 Cash</span>
+        <span class="pay-chip">💳 Card</span>
+        <span class="pay-chip">📱 Mobile Banking</span>
+      </div>
     </div>
   </div>
 </footer>
