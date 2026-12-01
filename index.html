@@ -33,6 +33,8 @@
 <link rel="stylesheet" href="css/16-polish.css">
 <link rel="stylesheet" href="css/17-store.css">
 <link rel="stylesheet" href="css/18-login.css">
+<link rel="stylesheet" href="css/19-categories.css">
+<link rel="stylesheet" href="css/20-product-view.css">
 </head>
 <body>
 
@@ -328,11 +330,8 @@
   <!-- ক্যাটাগরি টাইল -->
   <section id="homeCats" class="home-section" aria-labelledby="homeCatsTitle">
     <h2 id="homeCatsTitle">ক্যাটাগরি অনুযায়ী কিনুন</h2>
-    <div class="rail-wrap">
-      <button type="button" class="rail-arrow prev" onclick="scrollRail('homeCatGrid',-1)" aria-label="আগে">‹</button>
-      <div id="homeCatGrid" class="home-cat-grid"></div>
-      <button type="button" class="rail-arrow next" onclick="scrollRail('homeCatGrid',1)" aria-label="পরে">›</button>
-    </div>
+    <div id="homeCatGrid" class="home-cat-grid"></div>
+    <button type="button" id="homeCatMore" onclick="toggleHomeCats()" aria-expanded="false" hidden></button>
   </section>
 
   <section id="offersWrap" class="home-rail" style="display:none" aria-labelledby="offersWrapTitle">
@@ -663,10 +662,14 @@
         <div class="spacer"></div>
         <button class="btn btn-primary" onclick="openCatModal()">➕ নতুন ক্যাটাগরি</button>
       </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th style="width:70px">ক্রম</th><th>ক্যাটাগরির নাম</th><th>আইকন</th><th>রঙ</th><th>মোট পণ্য</th><th class="hide-xs">স্টক মূল্য</th><th class="hide-xs">এই মাসের বিক্রয়</th><th>একশন</th></tr></thead>
-        <tbody id="catsBody"></tbody>
-      </table></div>
+      <div class="cat-bar">
+        <div id="catFilter" role="group" aria-label="ক্যাটাগরি ফিল্টার"></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="catShowAll" onclick="showAllCats()">👁️ সব দেখান</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost btn-sm owner-only" onclick="askAddDemo()">📦 ডেমো পণ্য যোগ</button>
+        <button type="button" class="btn btn-ghost btn-sm owner-only" id="demoRemoveBtn" onclick="askRemoveDemo()">🧹 ডেমো পণ্য মুছুন</button>
+      </div>
+      <div id="catsBody" class="cat-cards"></div>
     </div>
 
     <!-- ORDERS -->
@@ -1691,6 +1694,7 @@
 <script src="js/32-pwa-notifications.js"></script>
 <script src="js/33-extras.js"></script>
 <script src="js/35-storefront.js"></script>
+<script src="js/36-demo-data.js"></script>
 <script src="js/34-app-start.js"></script>
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>

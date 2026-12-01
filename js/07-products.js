@@ -296,6 +296,7 @@ function saveProduct(id){
       if(p.priceHistory.length>30) p.priceHistory=p.priceHistory.slice(0,30);
     }
     Object.assign(p,{name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp});
+    delete p.demo;
   }else{
     DB.products.push({id:`p${uid()}`,name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp});
   }

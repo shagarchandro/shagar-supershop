@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     // Footer category quick-links
     const fcl=$('footerCatLinks');
     if(fcl){
-      const cats=(DB.cats||[]).slice(0,6);
+      const cats=shopCats().slice(0,6);
       fcl.innerHTML=cats.length?cats.map(c=>`<li><button type="button" data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)">${_esc(c.icon||'🏷️')} ${_esc(c.name)}</button></li>`).join('')
         :'<li>কোনো ক্যাটাগরি নেই</li>';
     }

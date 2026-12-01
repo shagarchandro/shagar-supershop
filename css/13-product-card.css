@@ -1,32 +1,87 @@
 /* ══ PRODUCT CARD ══ */
 #shopPanel .product-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:auto;gap:16px;padding:18px max(16px,calc((100% - 1280px)/2)) 32px}
-#shopPanel .product-card{background:var(--card);border:1px solid var(--border);border-radius:16px;min-width:0}
-#shopPanel .product-card:hover{transform:none;border-color:var(--accent)}
-#shopPanel .product-img{height:auto;aspect-ratio:4/3;padding:0;overflow:hidden;background:var(--card3)}
-#shopPanel .pc-media{width:100%;height:100%;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;font-size:64px}
+#shopPanel .product-card{display:flex;flex-direction:column;min-width:0;padding:7px;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:0 2px 10px rgba(15,50,30,.06);transition:border-color .2s,box-shadow .2s,translate .2s}
+#shopPanel .product-card:hover{transform:none;border-color:color-mix(in srgb,var(--tint) 75%,var(--border));box-shadow:0 18px 34px -18px color-mix(in srgb,var(--tint) 70%,transparent)}
+#shopPanel .product-card:has(.pc-qty){border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf)}
+@media(hover:hover){#shopPanel .product-card:hover{translate:0 -3px}}
+
+/* ছবি */
+#shopPanel .product-img{position:relative;height:auto;aspect-ratio:1/.86;padding:0;overflow:hidden;border-radius:15px;background:var(--card3)}
+#shopPanel .pc-media{position:relative;width:100%;height:100%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;overflow:hidden;font-size:72px;background:radial-gradient(circle at 50% 44%,var(--card) 0 27%,color-mix(in srgb,var(--tint) 13%,var(--card)) 28% 43%,color-mix(in srgb,var(--tint) 24%,var(--card)) 44%)}
 #shopPanel .pc-media:focus-visible{outline-offset:-3px}
-#shopPanel .pc-media img{width:100%;height:100%;object-fit:cover}
-#shopPanel .pc-badge{position:absolute;left:0;bottom:10px;padding:4px 12px 4px 10px;border-radius:0 99px 99px 0;font-size:11px;font-weight:600;color:#fff;pointer-events:none}
-#shopPanel .pc-badge.low{background:#c2410c}
-#shopPanel .pc-badge.out{background:#475569}
-#shopPanel .pc-badge.featured{background:var(--accent3);color:#1a2639}
-#shopPanel .pc-wish{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-size:16px;display:grid;place-items:center}
-#shopPanel .is-out .pc-media{filter:grayscale(1);opacity:.55}
-#shopPanel .product-info{flex:1;padding:12px 14px 14px;gap:4px}
-#shopPanel .product-info .cat{font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#shopPanel .product-info h3{font-size:15px;line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;cursor:pointer;overflow-wrap:anywhere}
-#shopPanel .pc-rating{align-self:flex-start;border:0;background:none;padding:2px 0;color:var(--text2);font-size:12px;cursor:pointer}
-#shopPanel .product-info .price{font-size:20px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;margin-top:auto;padding-top:4px;overflow-wrap:anywhere}
-#shopPanel .pc-actions{flex-direction:row;gap:6px;margin-top:8px}
-#shopPanel .pc-actions .btn{height:40px;padding:0 10px;font-size:13px;white-space:nowrap}
-#shopPanel .pc-actions .btn-primary{flex:1.6 1 0}
+#shopPanel .pc-media>span{line-height:1;filter:drop-shadow(0 9px 7px rgba(0,0,0,.22));transition:transform .25s}
+#shopPanel .pc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+#shopPanel .pc-media:hover>span{transform:scale(1.1) translateY(-3px)}
+#shopPanel .pc-media:hover img{transform:scale(1.06)}
+#shopPanel .pc-view{position:absolute;left:50%;bottom:10px;translate:-50% 8px;padding:6px 14px;border-radius:99px;background:rgba(10,25,18,.82);color:#fff;font:600 11px/1.4 'Poppins','Hind Siliguri',system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+@media(hover:hover){#shopPanel .pc-media:is(:hover,:focus-visible) .pc-view{opacity:1;translate:-50% 0}
+  #shopPanel .product-img:has(.pc-media:is(:hover,:focus-visible)) .pc-badge:not(.out){opacity:0}}
+#shopPanel .pc-off{position:absolute;top:0;left:0;max-width:calc(100% - 50px);padding:5px 12px;border-radius:15px 0 15px 0;background:#d93025;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#shopPanel .pc-badge{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .2s}
+#shopPanel .pc-badge.low{background:#b93d08}
+#shopPanel .pc-badge.featured{background:#ffc83d;color:#2b2100}
+#shopPanel .pc-badge.out{left:50%;bottom:50%;translate:-50% 50%;rotate:-8deg;padding:6px 18px;background:rgba(30,41,59,.9);border:2px solid #fff;font-size:13px}
+#shopPanel .pc-wish{position:absolute;top:7px;right:7px;width:36px;height:36px;border-radius:50%;border:0;background:var(--card);box-shadow:0 3px 10px rgba(0,0,0,.16);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:transform .15s}
+#shopPanel .pc-wish:active{transform:scale(.88)}
+#shopPanel .is-out .pc-media{filter:grayscale(1);opacity:.5}
+
+/* অনুভূমিক সারি */
+#shopPanel .shop-strip .product-card{flex:0 0 220px;scroll-snap-align:start}
+
+/* তথ্য */
+#shopPanel .product-info{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 5px 3px;text-align:left}
+#shopPanel .pc-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#shopPanel .pc-unit{min-width:0;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--tint) 16%,var(--card));color:var(--text);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopPanel .pc-rating{flex-shrink:0;min-height:26px;border:0;background:none;padding:0 2px;color:var(--text2);font-size:11px;cursor:pointer}
+#shopPanel .pc-rating i{font-style:normal;color:#f2a900;font-size:13px}
+#shopPanel .product-info h3{font-size:14px;font-weight:600;line-height:1.45;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;overflow-wrap:anywhere}
+#shopPanel .product-info h3:hover{color:var(--leaf)}
+#shopPanel .pc-desc{min-height:18px;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shopPanel .product-info .price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:7px;margin-top:auto;padding-top:5px;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#shopPanel .price b{font-size:21px;font-weight:700;color:var(--price);line-height:1.3}
+#shopPanel .price s{font-size:12px;font-weight:500;color:var(--text2)}
+#shopPanel .pc-save{min-height:21px}
+#shopPanel .pc-save span{display:inline-block;padding:1px 8px;border-radius:6px;background:color-mix(in srgb,var(--leaf) 14%,var(--card));color:color-mix(in srgb,var(--leaf) 65%,var(--text));font-size:11px;font-weight:600}
+
+/* বাটন */
+#shopPanel .pc-actions{display:flex;flex-direction:row;gap:6px;width:100%;margin-top:7px}
+#shopPanel :is(.pc-add,.pc-qty,.pc-buy){height:42px;border-radius:12px}
+#shopPanel :is(.pc-add,.pc-qty){flex:1;min-width:0}
+#shopPanel .pc-add{display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;border:1.5px solid var(--leaf);background:color-mix(in srgb,var(--leaf) 9%,var(--card));color:color-mix(in srgb,var(--leaf) 60%,var(--text));font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+#shopPanel .pc-add:hover{background:var(--leaf);color:#fff}
+#shopPanel .pc-add:disabled{border-color:var(--border);background:var(--card3);color:var(--text2);cursor:not-allowed}
+#shopPanel .pc-qty{display:flex;align-items:center;justify-content:space-between;overflow:hidden;background:var(--leaf);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+#shopPanel .pc-qty button{align-self:stretch;flex:0 0 40px;border:0;background:rgba(0,0,0,.2);color:#fff;font-size:21px;cursor:pointer}
+#shopPanel .pc-qty button:hover{background:rgba(0,0,0,.34)}
+#shopPanel .pc-buy{flex:0 0 auto;display:grid;place-items:center;padding:0 12px;border:0;background:var(--cta);color:#fff;font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+#shopPanel .pc-qty i{font-style:normal}
+#shopPanel .pc-buy i{display:none}
+#shopPanel .pc-buy:hover{filter:brightness(1.12)}
+#shopPanel :is(.pc-add,.pc-qty button,.pc-buy,.pc-wish,.pc-rating):focus-visible{outline:2px solid var(--text);outline-offset:-3px}
+
 @media(max-width:600px){
   #shopPanel .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
-  #shopPanel .pc-media{font-size:46px}
-  #shopPanel .pc-wish{width:32px;height:32px;top:6px;right:6px;font-size:14px}
-  #shopPanel .product-info{padding:10px}
+  #shopPanel .product-card{padding:5px;border-radius:16px}
+  #shopPanel .product-img{border-radius:12px}
+  #shopPanel .shop-strip .product-card{flex-basis:168px}
+  #shopPanel .pc-media{font-size:52px}
+  #shopPanel .pc-off{border-radius:12px 0 12px 0;padding:3px 8px;font-size:11px}
+  #shopPanel .pc-badge{left:6px;bottom:6px;font-size:10px;padding:2px 8px}
+  #shopPanel .pc-badge.out{left:50%;bottom:50%;font-size:11px;padding:4px 12px}
+  #shopPanel .pc-wish{width:32px;height:32px;top:5px;right:5px;font-size:13px}
+  #shopPanel .product-info{padding:8px 3px 2px}
   #shopPanel .product-info h3{font-size:13px}
-  #shopPanel .product-info .price{font-size:16px}
-  #shopPanel .pc-actions{flex-direction:column}
-  #shopPanel .pc-actions .btn{width:100%;flex:none;font-size:12px;height:36px}
+  #shopPanel .pc-desc{font-size:11px}
+  #shopPanel .price b{font-size:17px}
+  #shopPanel .pc-actions{gap:4px}
+  #shopPanel :is(.pc-add,.pc-qty,.pc-buy){height:38px;border-radius:10px}
+  #shopPanel .pc-add{font-size:12px;gap:3px;padding:0 2px}
+  #shopPanel .pc-buy{padding:0 8px;font-size:12px}
+  #shopPanel .pc-qty i{display:none}
+  #shopPanel .pc-qty{font-size:11px}
+  #shopPanel .pc-qty button{flex-basis:28px;font-size:18px}
+}
+/* খুব সরু স্ক্রিন: "কার্টে" শব্দসহ বাটন যেন ধরে */
+@media(max-width:360px){
+  #shopPanel .pc-add>span{display:none}
 }

@@ -50,12 +50,12 @@ function toast(msg,type='success'){
   setTimeout(()=>d.remove(),3200);
 }
 let _confirmCb=null;
-function confirm2(msg,cb){
+function confirm2(msg,cb,okText='হ্যাঁ, মুছুন',okClass='btn-danger'){
   window._confirmCb=cb;
   openModal('⚠️ নিশ্চিত করুন',
-    `<p style="font-size:14px;color:var(--text2);line-height:1.7">${msg}</p>`,
+    `<p style="font-size:14px;color:var(--text2);line-height:1.7;white-space:pre-line">${msg}</p>`,
     `<button class="btn btn-ghost" onclick="closeModal()">না, বাতিল</button>
-     <button class="btn btn-danger" onclick="runConfirm()">হ্যাঁ, মুছুন</button>`);
+     <button class="btn ${okClass}" onclick="runConfirm()">${okText}</button>`);
 }
 function runConfirm(){
   closeModal();
@@ -94,6 +94,7 @@ function runPinConfirm(){
 }
 
 function openModal(title,body,footer=''){
+  $('modalBox').classList.remove('pv-modal');
   $('modalTitle').textContent=title;
   $('modalBody').innerHTML=body;
   $('modalFooter').innerHTML=footer;
@@ -101,3 +102,9 @@ function openModal(title,body,footer=''){
 }
 function closeModal(){$('modalOverlay').classList.remove('show')}
 
+
+// ক্রেতার দোকানে কী দেখা যাবে (লুকানো ক্যাটাগরি ও আর্কাইভ করা পণ্য বাদ)
+function catHidden(id){return DB.cats.some(c=>c.id===id&&c.hidden);}
+function shopCats(){return DB.cats.filter(c=>!c.hidden);}
+function shopVisible(p){return !!p&&p.active!==false&&!catHidden(p.cat);}
+function shopProducts(){return DB.products.filter(shopVisible);}

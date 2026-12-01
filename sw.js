@@ -1,5 +1,5 @@
 // ফাইল যোগ/বাদ দিলে ASSETS তালিকা ও CACHE-এর ভার্সন আপডেট করুন
-const CACHE='supershop-v19';
+const CACHE='supershop-v22';
 const ASSETS=[
   "./",
   "index.html",
@@ -23,6 +23,8 @@ const ASSETS=[
   "css/16-polish.css",
   "css/17-store.css",
   "css/18-login.css",
+  "css/19-categories.css",
+  "css/20-product-view.css",
   "css/splash.css",
   "js/01-data-store.js",
   "js/02-helpers.js",
@@ -58,7 +60,8 @@ const ASSETS=[
   "js/32-pwa-notifications.js",
   "js/33-extras.js",
   "js/34-app-start.js",
-  "js/35-storefront.js"
+  "js/35-storefront.js",
+  "js/36-demo-data.js"
 ];
 const CDN=[
   "https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap",

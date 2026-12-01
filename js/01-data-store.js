@@ -36,6 +36,7 @@ let DB = {
 };
 
 // Sample data seed
+const FRESH_INSTALL=!DB.products&&!DB.cats;
 if(!DB.cats){
   DB.cats=[
     {id:'c1',name:'ইলেকট্রনিক্স',icon:'💻'},

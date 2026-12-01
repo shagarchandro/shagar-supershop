@@ -149,14 +149,16 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
 #shopPanel #homeCats{margin:18px 16px 0;padding:18px 14px;max-width:none;border-radius:18px;background:var(--leaf);color:#fff}
 #shopPanel #homeCats h2{text-align:center;margin-bottom:14px}
 #shopPanel .rail-wrap{position:relative}
-#shopPanel .home-cat-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px}
-#shopPanel .home-cat{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+#shopPanel .home-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px 14px}
+#shopPanel .home-cat[hidden],#shopPanel #homeCatMore[hidden]{display:none}
+#shopPanel #homeCatMore{display:block;margin:16px auto 0;min-height:40px;padding:0 22px;border:0;border-radius:99px;background:#fff;color:#0b5c31;font-size:13px;font-weight:600;cursor:pointer}
+#shopPanel .home-cat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:0;border:0;background:none;color:#fff;cursor:pointer}
 #shopPanel .home-cat-icon{width:100%;height:124px;display:grid;place-items:center;overflow:hidden;margin-bottom:8px;border-radius:14px;font-size:58px;background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--tint) 28%,#fff),#fff 72%);transition:transform .2s}
 #shopPanel .home-cat:hover .home-cat-icon{transform:translateY(-4px)}
 #shopPanel .home-cat-icon img{width:100%;height:100%;object-fit:cover}
 #shopPanel .home-cat b{font-size:14px;text-align:center;overflow-wrap:anywhere}
 #shopPanel .home-cat small{font-size:11px;opacity:.85}
-#shopPanel .rail-arrow{position:absolute;z-index:2;top:46px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:21px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#shopPanel .rail-arrow{position:absolute;z-index:2;top:45%;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:21px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 #shopPanel .rail-arrow.prev{left:-6px}
 #shopPanel .rail-arrow.next{right:-6px}
 #shopPanel .rail-wrap:not(.scrolls) .rail-arrow{display:none}
@@ -165,7 +167,7 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
 @media(max-width:600px){
   #shopPanel #homeCats{margin:14px 12px 0;padding:14px 10px}
   #shopPanel .trust-badges-bar{margin:12px 12px 0}
-  #shopPanel .home-cat-grid{grid-auto-columns:108px;gap:10px}
+  #shopPanel .home-cat-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:14px 8px}
   #shopPanel .home-cat-icon{height:92px;font-size:42px}
   #shopPanel .home-cat b{font-size:12px}
   #shopPanel .rail-arrow{display:none}
@@ -177,31 +179,8 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
 #shopPanel .rail-head h2{font-size:21px;font-weight:700;text-align:center;padding-bottom:6px;background:linear-gradient(var(--leaf),var(--leaf)) bottom/56px 4px no-repeat}
 #shopPanel .see-all{position:absolute;right:0;min-height:38px;padding:0 16px;border:0;border-radius:10px;background:var(--leaf);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
 #shopPanel .shop-strip{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px 2px 8px}
-#shopPanel .shop-strip .product-card{flex:0 0 220px;scroll-snap-align:start}
-#shopPanel .home-rail .rail-arrow{top:45%}
+#shopPanel .home-rail .rail-arrow{top:30%}
 
-/* ══ পণ্য কার্ড ══ */
-#shopPanel .product-card{display:flex;flex-direction:column;border-radius:14px;box-shadow:0 3px 14px rgba(15,50,30,.07)}
-#shopPanel .product-card:hover{border-color:var(--leaf)}
-#shopPanel .product-img{position:relative}
-#shopPanel .pc-off{position:absolute;top:12px;right:6px;rotate:8deg;max-width:70%;padding:4px 10px;border-radius:6px;background:#e53935;color:#fff;font-size:12px;font-weight:700;pointer-events:none;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-#shopPanel .pc-wish{left:8px;right:auto}
-#shopPanel .product-info{text-align:center;align-items:stretch;gap:2px}
-#shopPanel .product-info h3{font-size:14px;-webkit-line-clamp:1}
-#shopPanel .pc-desc{min-height:18px;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#shopPanel .pc-rating{align-self:center}
-#shopPanel .product-info .price{font-size:13px;font-weight:500}
-#shopPanel .price b{font-size:20px;font-weight:700;color:var(--price)}
-#shopPanel .price s,#shopPanel .price small{font-size:12px;color:var(--text2)}
-#shopPanel .pc-actions{display:flex;flex-direction:column;gap:2px;margin-top:8px}
-#shopPanel :is(.pc-add,.pc-qty){width:100%;height:40px;border-radius:10px}
-#shopPanel .pc-add{border:0;background:var(--cta);color:#fff;font-size:13px;font-weight:600;cursor:pointer}
-#shopPanel .pc-add:hover{filter:brightness(1.1)}
-#shopPanel .pc-add:disabled{background:var(--card3);color:var(--text2);cursor:not-allowed;filter:none}
-#shopPanel .pc-qty{display:flex;align-items:center;justify-content:space-between;overflow:hidden;border:2px solid var(--cta);color:var(--text);font-size:13px;font-weight:600}
-#shopPanel .pc-qty button{align-self:stretch;width:44px;border:0;background:var(--cta);color:#fff;font-size:20px;cursor:pointer}
-#shopPanel .pc-buy{height:30px;border:0;background:none;color:var(--text2);font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#shopPanel .pc-buy:hover{color:var(--leaf)}
 #shopPanel .slide-offer{background:linear-gradient(120deg,#d93a2b,#a91d4a);color:#fff}
 @media(max-width:600px){
   #shopPanel .home-rail{padding:18px 12px 0}
@@ -209,14 +188,7 @@ body:not(.admin-mode) #topbar :focus-visible{outline-color:#fff}
   #shopPanel .rail-head h2{font-size:17px}
   #shopPanel .see-all{position:static;flex-shrink:0}
   #shopPanel .shop-strip{gap:10px}
-  #shopPanel .shop-strip .product-card{flex-basis:164px}
   #shopPanel .home-rail .rail-arrow{display:none}
-  #shopPanel .product-info h3{font-size:13px}
-  #shopPanel .price b{font-size:17px}
-  #shopPanel .pc-off{font-size:11px;padding:3px 7px}
-  #shopPanel .pc-add{font-size:12px}
-  #shopPanel .pc-qty button{width:36px}
-  #shopPanel .pc-qty span{font-size:12px}
 }
 
 /* ══ ভাসমান কার্ট ও উপরে যাওয়ার বাটন ══ */

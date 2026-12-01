@@ -22,10 +22,11 @@ function renderStoreChrome(q,cat){
   const active=DB.cats.find(c=>c.id===cat);
   $('listTitle').textContent=q?`“${$('shopSearch').value}” খোঁজার ফল`:cat===OFFERS?'ছাড়ের পণ্য':active?active.name:'সব পণ্য';
   renderStoreSide(cat);
+  syncCatGrid();
 }
 function renderStoreSide(cat){
   const box=$('storeSide'),pos=box.scrollTop;
-  const items=DB.products.filter(p=>p.active!==false);
+  const items=shopProducts();
   const row=(id,icon,name,n)=>`<li><button type="button" data-cat="${_esc(id)}" ${id===cat?'aria-current="true"':''} onclick="openHomeCat(this.dataset.cat)">
     <span class="side-icon" style="--tint:${_tint(id)}" aria-hidden="true">${_esc(icon)}</span><span class="side-name">${_esc(name)}</span><small>${n}</small></button></li>`;
   const offers=items.filter(_off).length;
@@ -33,7 +34,7 @@ function renderStoreSide(cat){
       ${offers?`<button type="button" data-cat="${OFFERS}" onclick="openHomeCat(this.dataset.cat)">🏷️ ছাড়ের পণ্য (${offers})</button>`:''}
       <button type="button" onclick="openStoreWishlist()">❤️ আমার উইশলিস্ট</button>
     </div>
-    <ul>${row('','🛍️','সব পণ্য',items.length)}${DB.cats.map(c=>row(c.id,c.icon||'🏷️',c.name,items.filter(p=>p.cat===c.id).length)).join('')}</ul>`;
+    <ul>${row('','🛍️','সব পণ্য',items.length)}${shopCats().map(c=>row(c.id,c.icon||'🏷️',c.name,items.filter(p=>p.cat===c.id).length)).join('')}</ul>`;
   box.scrollTop=pos;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape') toggleStoreSide(false);});
@@ -48,8 +49,8 @@ function _bannerUrls(){
 }
 function renderBanner(){
   const s=DB.settings,urls=_bannerUrls();
-  const icons=DB.cats.slice(0,4).map(c=>c.icon||'🏷️');
-  const offers=DB.products.filter(p=>p.stock>0&&p.active!==false&&_off(p));
+  const icons=shopCats().slice(0,4).map(c=>c.icon||'🏷️');
+  const offers=shopProducts().filter(p=>p.stock>0&&_off(p));
   const maxOff=Math.max(0,...offers.map(_off));
   const sig=JSON.stringify([urls,icons,offers.length,maxOff]);
   if(sig!==_slideSig){
@@ -86,10 +87,10 @@ function _sideTile(cls,icon,title,note,attrs){
 }
 function renderSideTiles(){
   const s=DB.settings,tiles=[];
-  const count=c=>DB.products.filter(p=>p.cat===c.id&&p.active!==false).length;
-  const cats=DB.cats.filter(count);
+  const count=c=>shopProducts().filter(p=>p.cat===c.id).length;
+  const cats=shopCats().filter(count);
   const catTile=(c,cls)=>_sideTile(cls,c.icon||'🏷️',c.name,`${count(c)}টি পণ্য দেখুন`,`data-cat="${_esc(c.id)}" onclick="openHomeCat(this.dataset.cat)"`);
-  const offers=DB.products.filter(p=>p.stock>0&&p.active!==false&&_off(p)).length;
+  const offers=shopProducts().filter(p=>p.stock>0&&_off(p)).length;
   if(offers) tiles.push(_sideTile('warm','🏷️','ছাড়ের পণ্য',`${offers}টি পণ্যে ছাড় চলছে`,`data-cat="${OFFERS}" onclick="openHomeCat(this.dataset.cat)"`));
   else if(cats[0]) tiles.push(catTile(cats[0],'warm'));
   if(s.whatsapp) tiles.push(_sideTile('green','💬','WhatsApp-এ অর্ডার','মেসেজ পাঠিয়ে অর্ডার দিন',`href="https://wa.me/${_esc(waNumber(s.whatsapp))}" target="_blank" rel="noopener"`));
@@ -118,3 +119,20 @@ function syncRails(){
   });
 }
 window.addEventListener('resize',syncRails);
+
+// হোমে প্রথমে দুই সারি ক্যাটাগরি, বাটন চাপলে সব
+let _catsOpen=false;
+function syncCatGrid(){
+  const grid=$('homeCatGrid'),btn=$('homeCatMore');
+  const items=[...grid.children];
+  if(!grid.offsetParent) return;
+  items.forEach(el=>el.hidden=false);
+  const cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  const limit=cols*2,extra=items.length-limit;
+  items.forEach((el,i)=>el.hidden=!_catsOpen&&i>=limit);
+  btn.hidden=extra<=0;
+  btn.textContent=_catsOpen?'কম দেখান':`আরও ${extra}টি ক্যাটাগরি দেখুন`;
+  btn.setAttribute('aria-expanded',_catsOpen);
+}
+function toggleHomeCats(){_catsOpen=!_catsOpen;syncCatGrid();}
+window.addEventListener('resize',syncCatGrid);

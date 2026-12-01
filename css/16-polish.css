@@ -1,14 +1,4 @@
 /* ══ SHOP POLISH ══ */
-/* ক্যাটাগরি অনুযায়ী রঙিন পটভূমি */
-#shopPanel .pc-media{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--tint) 42%,var(--card)),color-mix(in srgb,var(--tint) 14%,var(--card)))}
-#shopPanel .pc-media>span{filter:drop-shadow(0 12px 10px rgba(0,0,0,.28));transition:transform .25s}
-#shopPanel .pc-media:hover>span{transform:scale(1.1) translateY(-3px)}
-#shopPanel .pc-media img{transition:transform .35s}
-#shopPanel .pc-media:hover img{transform:scale(1.05)}
-#shopPanel .product-card{border-radius:20px;transition:border-color .2s,box-shadow .2s}
-#shopPanel .product-card:hover{border-color:color-mix(in srgb,var(--tint) 70%,var(--border));box-shadow:0 14px 34px -14px color-mix(in srgb,var(--tint) 55%,transparent)}
-#shopPanel .product-info .price{color:var(--text)}
-#shopPanel .pc-actions .btn{border-radius:12px;box-shadow:none}
 
 /* কার্ট ড্রয়ার */
 #cartSidebar{width:420px;max-width:92vw;height:100dvh;border-radius:22px 0 0 22px;font-family:'Poppins','Hind Siliguri',system-ui,sans-serif}

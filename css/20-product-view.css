@@ -1,0 +1,91 @@
+/* ══ পণ্যের বিস্তারিত (ভিউ কার্ড) ══ */
+#modalBox.pv-modal{display:flex;flex-direction:column;max-width:880px;max-height:min(92vh,92dvh);overflow:hidden}
+#modalBox.pv-modal .modal-header{flex-shrink:0;padding:12px 18px;background:none;border-bottom:1px solid var(--border)}
+#modalBox.pv-modal .modal-header h3{font-size:14px;font-weight:600;color:var(--text2)}
+#modalBox.pv-modal .close-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--card2);font-size:15px}
+#modalBox.pv-modal .modal-body{flex:1;min-height:0;overflow-y:auto;padding:18px;overscroll-behavior:contain}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+
+/* ছবি */
+.pv-media{position:relative;aspect-ratio:1;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 46%,var(--card) 0 26%,color-mix(in srgb,var(--tint) 13%,var(--card)) 27% 42%,color-mix(in srgb,var(--tint) 25%,var(--card)) 43%)}
+.pv-pic{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;padding:0;border:0;background:none;font-size:130px;line-height:1}
+.pv-pic>span{filter:drop-shadow(0 16px 12px rgba(0,0,0,.24))}
+.pv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-pic.zoom{cursor:zoom-in}
+.pv-media.is-out .pv-pic{filter:grayscale(1);opacity:.5}
+.pv-off{position:absolute;top:0;left:0;padding:8px 18px;border-radius:18px 0 18px 0;background:#d93025;color:#fff;font-size:14px;font-weight:700;pointer-events:none}
+.pv-wish{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:19px;cursor:pointer}
+
+/* তথ্য */
+.pv-info{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.pv-cat{max-width:100%;min-height:30px;padding:3px 13px;border:0;border-radius:99px;background:color-mix(in srgb,var(--tint) 18%,var(--card));color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer}
+.pv-info h2{font-size:23px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.pv-rating{display:flex;align-items:center;gap:8px;min-height:28px;padding:0;border:0;background:none;color:var(--text2);font:500 12px inherit;font-family:inherit;cursor:pointer}
+.pv-rating>span:last-child{text-decoration:underline;text-underline-offset:3px}
+.pv-pricebox{align-self:stretch;padding:12px 15px;border-radius:14px;background:var(--card2)}
+.pv-price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pv-price b{font-size:32px;font-weight:700;line-height:1.3;color:var(--price)}
+.pv-price s{font-size:16px;color:var(--text2)}
+.pv-price small{font-size:13px;color:var(--text2)}
+.pv-save{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--leaf) 65%,var(--text))}
+.pv-stock{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.pv-stock::before{content:'';width:10px;height:10px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.pv-stock.low::before{background:#e8710a;box-shadow:0 0 0 4px rgba(232,113,10,.2)}
+.pv-stock.out::before{background:#94a3b8;box-shadow:0 0 0 4px rgba(148,163,184,.22)}
+.pv-desc{font-size:14px;line-height:1.7;color:var(--text2);white-space:pre-line;overflow-wrap:anywhere}
+.pv-call{align-self:stretch;display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px dashed color-mix(in srgb,var(--leaf) 55%,var(--border));border-radius:14px;color:var(--text);text-decoration:none;font-size:12px}
+.pv-call>span:first-child{font-size:20px}
+.pv-call b{display:block;font-size:15px}
+
+/* একই ক্যাটাগরির পণ্য */
+.pv-related{margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.pv-related h4{margin-bottom:10px;font-size:14px}
+.pv-related>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pv-related button{display:flex;flex-direction:column;gap:4px;min-width:0;padding:6px 6px 9px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font-family:inherit;text-align:left;cursor:pointer}
+.pv-related button:hover{border-color:var(--tint)}
+.pv-related i{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--tint) 18%,var(--card));font-size:36px;font-style:normal}
+.pv-related img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-related span{overflow:hidden;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+.pv-related i span{font-size:inherit;overflow:visible}
+.pv-related b{font-size:14px;color:var(--price);overflow-wrap:anywhere}
+
+/* নিচের বাটন */
+#modalBox.pv-modal .modal-footer{flex-shrink:0;flex-wrap:nowrap;align-items:center;gap:8px;padding:12px 18px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--border);box-shadow:0 -8px 20px -14px rgba(0,0,0,.3)}
+.pv-modal .pc-actions{display:flex;flex-direction:row;flex:1;gap:8px;min-width:0;margin:0}
+.pv-modal .modal-footer :is(.pc-add,.pc-qty,.pc-buy,.pv-share){height:48px;border-radius:13px;font-family:inherit;font-size:15px;font-weight:700;white-space:nowrap}
+.pv-modal .pc-add{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:var(--leaf);color:#fff;cursor:pointer}
+.pv-modal .pc-add:disabled{background:var(--card3);color:var(--text2);cursor:not-allowed}
+.pv-modal .pc-qty{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;overflow:hidden;border:2px solid var(--leaf);color:var(--text)}
+.pv-modal .pc-qty i{font-style:normal}
+.pv-modal .pc-qty button{align-self:stretch;flex:0 0 50px;border:0;background:var(--leaf);color:#fff;font-size:23px;cursor:pointer}
+.pv-modal .pc-buy{flex:1;min-width:0;border:0;background:var(--cta);color:#fff;cursor:pointer}
+.pv-modal .pc-buy i{font-style:normal}
+#modalBox.pv-modal .modal-footer .pv-share{flex:0 0 auto;padding:0 16px;border:1px solid var(--border);background:var(--card2);color:var(--text);cursor:pointer}
+.pv-modal button:focus-visible,.pv-modal a:focus-visible{outline:2px solid var(--text);outline-offset:-3px}
+
+@media(max-width:640px){
+  body:not(.admin-mode) .modal-overlay:has(.pv-modal){align-items:flex-end;padding:0}
+  body:not(.admin-mode) #modalBox.pv-modal{margin:0;max-width:none;max-height:92dvh;border-radius:22px 22px 0 0}
+  #modalBox.pv-modal .modal-body{padding:12px}
+  .pv{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pv-media{aspect-ratio:4/3}
+  .pv-pic{font-size:100px}
+  .pv-info h2{font-size:19px}
+  .pv-price b{font-size:27px}
+  .pv-related>div{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:128px;overflow-x:auto;padding-bottom:4px}
+  #modalBox.pv-modal .modal-footer{gap:6px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .pv-modal .modal-footer :is(.pc-add,.pc-qty,.pc-buy,.pv-share){font-size:13px}
+  .pv-modal .pc-actions{gap:6px}
+  .pv-modal .pc-qty button{flex-basis:38px}
+  .pv-modal .pc-qty i{display:none}
+  #modalBox.pv-modal .modal-footer .pv-share{width:48px;padding:0}
+  .pv-modal .pc-buy i{display:none}
+  .pv-share span{display:none}
+}
+/* আড়াআড়ি ফোন */
+@media(max-height:520px){
+  #modalBox.pv-modal .modal-header{padding-block:6px}
+  .pv-media{aspect-ratio:4/3}
+  .pv-pic{font-size:80px}
+  #modalBox.pv-modal .modal-footer{padding-block:8px}
+}
