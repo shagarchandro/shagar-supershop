@@ -164,16 +164,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
       fs.innerHTML=social(_webUrl(s.facebook),'fb','📘 Facebook')+social(_webUrl(s.instagram),'ig','📸 Instagram')
         +social(s.whatsapp?`https://wa.me/${waNumber(s.whatsapp)}`:'','wa','💬 WhatsApp');
     }
-    // Footer rating summary
-    const fr=$('footerRating');
-    if(fr){
-      const allR=(DB.reviews||[]).map(r=>r.rating);
-      if(allR.length){
-        const avg=allR.reduce((a,b)=>a+b,0)/allR.length;
-        fr.hidden=false;
-        fr.innerHTML=`${_starHtml(avg,14)} <b>${avg.toFixed(1)}</b> <span>(${allR.length}টি রিভিউ)</span>`;
-      }else{fr.hidden=true;}
-    }
+    renderFooterRating();
     // Footer category quick-links
     const fcl=$('footerCatLinks');
     if(fcl){
@@ -276,6 +267,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   }else{
     populateCatFilters();
     renderShop();
+    syncReviewsRoute();
   }
   // Render flash sale bar if active (visible on shop page)
   renderFlashSaleBar();

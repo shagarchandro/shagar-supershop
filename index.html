@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="css/21-banner.css">
 <link rel="stylesheet" href="css/22-offer.css">
 <link rel="stylesheet" href="css/23-float-cart.css">
+<link rel="stylesheet" href="css/24-reviews.css">
 </head>
 <body>
 
@@ -389,6 +390,8 @@
   <div id="shopCatDescBanner" style="display:none"></div>
   <div class="product-grid" id="productGrid"></div>
 
+  <section id="homeReviews" aria-labelledby="homeReviewsTitle" hidden></section>
+
   <section class="home-section order-section" aria-labelledby="orderStepsTitle">
     <h2 id="orderStepsTitle">অর্ডার করবেন যেভাবে</h2>
     <ol class="order-steps">
@@ -397,6 +400,7 @@
       <li><b>অর্ডার দিন</b><span>“অর্ডার দিন” চাপলেই অর্ডার জমা হবে।</span></li>
     </ol>
   </section>
+  <section id="reviewsPage" aria-labelledby="reviewsTitle"></section>
   </div><!-- /storeMain -->
   </div><!-- /store-layout -->
 </div>
@@ -473,6 +477,7 @@
     <div class="sidebar-section">
       <div class="sidebar-label">বিক্রয় ও অর্ডার</div>
       <button class="sidebar-item" onclick="showPage('orders',this)" data-label="অনলাইন অর্ডার"><span class="icon">📋</span> অনলাইন অর্ডার</button>
+      <button class="sidebar-item" onclick="showPage('reviews',this)" data-label="রিভিউ"><span class="icon">⭐</span> রিভিউ <span id="reviewSidebarBadge" title="উত্তর বাকি" hidden></span></button>
       <button class="sidebar-item" onclick="showPage('sales',this)" data-label="বিক্রয় ইতিহাস"><span class="icon">💰</span> বিক্রয় ইতিহাস</button>
     </div>
 
@@ -685,6 +690,20 @@
         <button type="button" class="btn btn-ghost btn-sm owner-only" id="demoRemoveBtn" onclick="askRemoveDemo()">🧹 ডেমো পণ্য মুছুন</button>
       </div>
       <div id="catsBody" class="cat-cards"></div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="page" id="page-reviews">
+      <div class="page-header"><h2>⭐ ক্রেতার রিভিউ</h2><p>রিভিউ পড়ুন, উত্তর দিন, প্রয়োজনে লুকান</p></div>
+      <div id="admRvStats"></div>
+      <div id="admRvFilters" role="group" aria-label="রিভিউ ফিল্টার"></div>
+      <div class="toolbar">
+        <input type="search" id="admRvSearch" placeholder="ক্রেতা, পণ্য বা মন্তব্য খুঁজুন" aria-label="রিভিউ খুঁজুন" oninput="renderAdminReviews()">
+        <select id="admRvSort" aria-label="সাজানোর ধরন" onchange="renderAdminReviews()">
+          <option value="new">নতুন আগে</option><option value="low">কম রেটিং আগে</option><option value="high">বেশি রেটিং আগে</option>
+        </select>
+      </div>
+      <div id="admRvList"></div>
     </div>
 
     <!-- ORDERS -->
@@ -1686,6 +1705,7 @@
 <script src="js/02-helpers.js"></script>
 <script src="js/03-auth.js"></script>
 <script src="js/04-shop.js"></script>
+<script src="js/37-reviews.js"></script>
 <script src="js/05-print-pdf.js"></script>
 <script src="js/06-dashboard.js"></script>
 <script src="js/07-products.js"></script>

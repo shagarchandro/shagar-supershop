@@ -171,7 +171,7 @@ function staffRoleLabel(role){
 const ROLE_PERMISSIONS={
   // Manager: সব কিছু দেখতে ও করতে পারবে, শুধু মালিকানা-পর্যায়ের settings পরিবর্তন করতে পারবে না
   manager:{
-    pages:['dashboard','products','categories','orders','pos','sales','customers','due','expenses','activity'],
+    pages:['dashboard','products','categories','orders','reviews','pos','sales','customers','due','expenses','activity'],
     hideSidebarPages:['settings'],
     posAdvanced:'all',       // Cash Float, Undo, Flash Sale, GRN, Day Close সব পারবে
     mobileNav:['dashboard','sales','products','search'],
@@ -189,7 +189,7 @@ const ROLE_PERMISSIONS={
   // Cashier: দৈনিক বিক্রয় কাজ — POS, অর্ডার, বিক্রয়, বাকি আদায়। স্টক/মূল্য/ব্যবসায়িক তথ্য পরিবর্তন করতে পারবে না
   cashier:{
     pages:['pos','orders','sales','due'],
-    hideSidebarPages:['products','categories','customers','expenses','activity','settings','cashbook','ai'],
+    hideSidebarPages:['reviews','products','categories','customers','expenses','activity','settings','cashbook','ai'],
     posAdvanced:'limited',   // শুধু Day Close + Undo
     mobileNav:['sales','search'],
     canDelete:false,         // ডিলিট করতে পারবে না
@@ -206,7 +206,7 @@ const ROLE_PERMISSIONS={
   // POS Operator: শুধুমাত্র বিল বানানো — আর কিছুই না
   pos:{
     pages:['pos'],
-    hideSidebarPages:['dashboard','products','categories','orders','sales','customers','due','expenses','activity','settings','cashbook','appointments','ai'],
+    hideSidebarPages:['reviews','dashboard','products','categories','orders','sales','customers','due','expenses','activity','settings','cashbook','appointments','ai'],
     posAdvanced:'none',      // কোনো advanced বাটন নেই
     mobileNav:[],            // শুধু POS নিজেই
     canDelete:false,
@@ -347,7 +347,7 @@ function showPage(id,btn){
   $(`page-${id}`).classList.add('active');
   document.querySelectorAll('.sidebar-item').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
-  const renderers={dashboard:loadDash,products:renderProducts,categories:renderCats,orders:renderOrders,pos:renderPOS,sales:renderSales,customers:renderCustomers,due:renderDuePage,expenses:renderExp,activity:renderActivityLog,settings:loadSettings,cashbook:renderCashbook,appointments:renderAppointments,attendance:renderAttendance,payroll:renderPayroll,ai:()=>{loadAiKeyField();}};
+  const renderers={dashboard:loadDash,products:renderProducts,categories:renderCats,orders:renderOrders,reviews:renderAdminReviews,pos:renderPOS,sales:renderSales,customers:renderCustomers,due:renderDuePage,expenses:renderExp,activity:renderActivityLog,settings:loadSettings,cashbook:renderCashbook,appointments:renderAppointments,attendance:renderAttendance,payroll:renderPayroll,ai:()=>{loadAiKeyField();}};
   if(renderers[id]) renderers[id]();
   // Restore scroll position for this page
   restoreScrollPosition(id);

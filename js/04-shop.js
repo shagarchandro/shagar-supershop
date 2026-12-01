@@ -153,6 +153,7 @@ function renderHomeCats(){
   syncCatGrid();
 }
 function openHomeCat(id){
+  closeReviewsPage();
   $('shopSearch').value='';
   setShopCat(id);
   toggleStoreSide(false);
@@ -256,87 +257,6 @@ function shareProductWhatsApp(pid){
   const s=DB.settings;
   const msg=`🛍️ *${p.name}*\n\n💰 দাম: ${fmt(p.price)} / ${p.unit||'পিস'}\n${p.desc?`📝 ${p.desc}\n\n`:''}${p.stock>0?'✅ স্টকে আছে':'⛔ স্টক শেষ'}\n\n🏪 ${s.name||'SuperShop'}\n📞 ${s.phone||''}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
-}
-
-// ══════════════════════════════════════
-//  PRODUCT REVIEWS / RATING
-// ══════════════════════════════════════
-function _getProductRating(pid){
-  const list=(DB.reviews||[]).filter(r=>r.productId===pid);
-  if(!list.length) return {avg:0,count:0};
-  const avg=list.reduce((s,r)=>s+r.rating,0)/list.length;
-  return {avg,count:list.length};
-}
-function _starHtml(avg,size=13){
-  const full=Math.round(avg);
-  let s='';
-  for(let i=1;i<=5;i++) s+=`<span style="font-size:${size}px;color:${i<=full?'#ffd166':'var(--text3)'}">★</span>`;
-  return `<span style="white-space:nowrap">${s}</span>`;
-}
-function openProductReviews(pid){
-  const p=DB.products.find(x=>x.id===pid);if(!p)return;
-  const list=(DB.reviews||[]).filter(r=>r.productId===pid).sort((a,b)=>b.date.localeCompare(a.date));
-  const rt=_getProductRating(pid);
-  const myReview=currentCust?list.find(r=>r.custId===currentCust.id):null;
-  const formHtml=currentCust?`
-    <div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px">
-      <div style="font-size:12px;font-weight:600;margin-bottom:8px">${myReview?'✏️ আপনার রিভিউ সম্পাদনা করুন':'⭐ রিভিউ লিখুন'}</div>
-      <div id="reviewStarInput" style="font-size:24px;letter-spacing:4px;margin-bottom:8px;cursor:pointer">${[1,2,3,4,5].map(i=>`<span onclick="_setReviewStar(${i})" data-i="${i}" style="color:${myReview&&i<=myReview.rating?'#ffd166':'var(--text3)'}">★</span>`).join('')}</div>
-      <textarea id="reviewComment" placeholder="আপনার অভিজ্ঞতা লিখুন (ঐচ্ছিক)" style="width:100%;min-height:60px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px;font-family:inherit;font-size:12px">${myReview?.comment||''}</textarea>
-      <button class="btn btn-primary btn-sm btn-full" style="margin-top:8px" onclick="submitReview('${pid}')">💾 রিভিউ জমা দিন</button>
-    </div>`
-    :`<div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;text-align:center;font-size:12px;color:var(--text2)">
-      রিভিউ দিতে হলে <a href="#" onclick="closeModal();showCustAuth('login');return false" style="color:var(--accent)">লগইন করুন</a>
-    </div>`;
-  window._reviewStarSelected=myReview?.rating||0;
-  const reviewsHtml=list.length?list.map(r=>`
-    <div style="border-bottom:1px solid var(--border);padding:10px 0">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <b style="font-size:13px">${r.custName}</b>
-        <span style="font-size:10px;color:var(--text2)">${new Date(r.date).toLocaleDateString('bn-BD')}</span>
-      </div>
-      <div style="margin:3px 0">${_starHtml(r.rating,13)}</div>
-      ${r.comment?`<p style="font-size:12px;color:var(--text2);margin-top:3px">${r.comment}</p>`:''}
-    </div>`).join(''):'<p style="text-align:center;color:var(--text2);font-size:12px;padding:16px">এখনো কোনো রিভিউ নেই। প্রথম রিভিউ আপনিই দিন!</p>';
-  openModal(`⭐ ${p.name} — রিভিউ`,`
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <div style="font-size:28px;font-weight:800">${rt.avg.toFixed(1)}</div>
-      <div>${_starHtml(rt.avg,16)}<div style="font-size:11px;color:var(--text2)">${rt.count} টি রিভিউ</div></div>
-    </div>
-    ${formHtml}
-    <div>${reviewsHtml}</div>
-  `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>`);
-}
-function _setReviewStar(i){
-  window._reviewStarSelected=i;
-  document.querySelectorAll('#reviewStarInput span').forEach(el=>{
-    el.style.color=(+el.dataset.i<=i)?'#ffd166':'var(--text3)';
-  });
-}
-function submitReview(pid){
-  if(!currentCust){toast('রিভিউ দিতে লগইন করুন','warn');return;}
-  const rating=window._reviewStarSelected||0;
-  if(!rating){toast('স্টার রেটিং দিন','warn');return;}
-  const comment=($('reviewComment')||{value:''}).value.trim();
-  if(!DB.reviews) DB.reviews=[];
-  const existing=DB.reviews.find(r=>r.productId===pid&&r.custId===currentCust.id);
-  if(existing){
-    existing.rating=rating;existing.comment=comment;existing.date=new Date().toISOString();
-  }else{
-    DB.reviews.push({id:`rv${uid()}`,productId:pid,custId:currentCust.id,custName:currentCust.name,rating,comment,date:new Date().toISOString()});
-  }
-  save(KEYS.reviews,DB.reviews);
-  toast('✅ রিভিউ জমা হয়েছে, ধন্যবাদ!','success');
-  closeModal();
-  renderShop();
-}
-function deleteReview(id){
-  confirm2('এই রিভিউটি মুছে ফেলবেন?',()=>{
-    DB.reviews=(DB.reviews||[]).filter(r=>r.id!==id);
-    save(KEYS.reviews,DB.reviews);
-    toast('রিভিউ মুছে ফেলা হয়েছে','warn');
-    renderShop();
-  });
 }
 
 // ══════════════════════════════════════

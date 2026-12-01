@@ -1,0 +1,129 @@
+/* ══ রিভিউ: পপআপ, পেজ, হোম, অ্যাডমিন ══ */
+.rv,.adm-rv{--star:#f5a623;font-family:'Poppins','Hind Siliguri',system-ui,sans-serif}
+.rv [hidden],#homeReviews[hidden],#reviewSidebarBadge[hidden]{display:none!important}
+
+/* সারাংশ */
+.rv-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:18px 20px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.rv-score{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:112px}
+.rv-score b{font-size:46px;line-height:1.1;font-weight:700}
+.rv-score small{font-size:12px;color:var(--text2)}
+.rv-bars{display:flex;flex-direction:column;min-width:0}
+.rv-bars button{display:grid;grid-template-columns:34px minmax(0,1fr) 30px;gap:10px;align-items:center;min-height:28px;padding:2px 8px;border:0;border-radius:8px;background:none;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.rv-bars button:hover:not(:disabled),.rv-bars button[aria-pressed=true]{background:color-mix(in srgb,var(--star) 18%,transparent)}
+.rv-bars button:disabled{cursor:default;opacity:.55}
+.rv-bars i{height:8px;border-radius:99px;background:color-mix(in srgb,var(--text) 12%,transparent);overflow:hidden}
+.rv-bars u{display:block;height:100%;border-radius:99px;background:var(--star)}
+.rv-bars em{font-style:normal;text-align:right;color:var(--text2)}
+.rv-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0 10px;font-size:13px;font-weight:600}
+.rv-tools button{margin-left:6px;min-height:30px;padding:0 10px;border:1px solid var(--border);border-radius:99px;background:none;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.rv-tools select{width:auto;min-height:38px;padding:0 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:12px}
+
+/* রিভিউ কার্ড */
+.rv-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--card);text-align:left}
+.rv-card.mine{border-color:var(--leaf,var(--accent));box-shadow:inset 4px 0 0 var(--leaf,var(--accent))}
+.rv-card header{display:flex;align-items:center;gap:10px;min-width:0}
+.rv-avatar{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:18px;font-weight:700;color:#14261c;background:color-mix(in srgb,var(--tint) 32%,#fff)}
+.rv-who{min-width:0}
+.rv-who b{display:block;font-size:14px;overflow-wrap:anywhere}
+.rv-who em{font-style:normal;font-weight:500;font-size:12px;color:var(--text2)}
+.rv-who small{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:11px;color:var(--text2)}
+.rv-bought{padding:1px 8px;border-radius:99px;font-weight:600;color:var(--leaf-dark,#0a7d43);background:#dff3e7}
+body:not(.light-theme) .rv-bought{color:#9ae6bb;background:#123d27}
+.rv-rate{display:flex;align-items:center;gap:8px}
+.rv-rate>span:last-child{font-size:12px;font-weight:600;color:var(--text2)}
+.rv-text,.rv-reply p,.adm-rv p{white-space:pre-line;overflow-wrap:anywhere}
+.rv-text{font-size:14px;line-height:1.65}
+.rv-reply{padding:10px 12px;border-radius:4px 12px 12px 12px;background:color-mix(in srgb,var(--leaf,var(--accent)) 11%,transparent)}
+.rv-reply b{font-size:12px}
+.rv-reply p{margin-top:3px;font-size:13px;line-height:1.6}
+.rv-note{font-size:12px;color:var(--warning,#d97706)}
+.rv-product{display:flex;align-items:center;gap:10px;margin-top:auto;padding:8px 10px;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card2);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.rv-product:hover{border-color:var(--leaf,var(--accent))}
+.rv-product span{flex:0 0 36px;height:36px;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#fff;font-size:21px}
+.rv-product img{width:100%;height:100%;object-fit:cover}
+.rv-product b{flex:1;min-width:0;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rv-product i{font-style:normal;font-size:11px;font-weight:600;color:var(--leaf,var(--accent));white-space:nowrap}
+.rv-del{align-self:flex-start;min-height:30px;padding:0;border:0;background:none;color:var(--price,var(--danger));font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+.rv-empty{padding:22px 12px;text-align:center;font-size:13px;color:var(--text2)}
+.rv-empty.big{border:1px dashed var(--border);border-radius:16px;padding:48px 16px;font-size:15px;line-height:1.8}
+.rv-empty.big span{display:block;font-size:44px}
+.rv-hint{display:block;margin-top:6px;font-size:11px;color:var(--text2)}
+
+/* পপআপ */
+#modalBox.rv-modal{max-width:560px}
+#modalBox.rv-modal .modal-header h3{min-width:0;overflow-wrap:anywhere}
+.rv-pop .rv-card{margin-bottom:10px}
+.rv-pop .rv-summary{padding:14px;gap:14px}
+.rv-form,.rv-login{margin-top:14px;padding:14px;border-radius:16px;background:var(--card2);border:1px solid var(--border);text-align:center}
+.rv-form h4{font-size:14px}
+#reviewStarInput{display:flex;justify-content:center;gap:2px;margin-top:4px}
+#reviewStarInput button{width:48px;height:48px;border:0;border-radius:12px;background:none;color:var(--text3);font-size:34px;line-height:1;cursor:pointer;transition:transform .12s}
+#reviewStarInput button:hover{transform:scale(1.15)}
+#reviewStarInput button.on{color:var(--star)}
+#reviewStarLabel{min-height:20px;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--text2)}
+.rv textarea,.rv-pick input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:14px;resize:vertical}
+.rv-form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.rv-form-foot small{font-size:11px;color:var(--text2)}
+.rv-login p{margin-bottom:10px;font-size:13px}
+#rvPickList{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:48vh;overflow-y:auto}
+#rvPickList button{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card2);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+#rvPickList button:hover{border-color:var(--leaf,var(--accent))}
+#rvPickList span{font-size:22px}
+#rvPickList b{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+#rvPickList small{font-size:11px;font-weight:600;color:var(--leaf,var(--accent))}
+.rv-answer blockquote{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:13px}
+.rv-answer blockquote p{margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}
+
+/* দোকানের রিভিউ পেজ ও হোম অংশ */
+#reviewsPage{display:none}
+#shopPanel.reviews-open #storeMain>:not(#reviewsPage){display:none!important}
+#shopPanel.reviews-open #reviewsPage{display:block;padding:20px 16px 40px;min-height:70vh}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.rv-head h1{font-size:28px;line-height:1.35}
+.rv-head p{font-size:13px;color:var(--text2)}
+.rv-back{min-height:32px;padding:0;border:0;background:none;color:var(--leaf,var(--accent));font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.rv-write{min-height:44px;padding:0 20px;border-radius:99px}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.rv-more{display:flex;margin:18px auto 0;min-height:42px;padding:0 26px;border-radius:99px;align-items:center}
+#shopPanel.browsing #homeReviews{display:none!important}
+#homeReviews{padding:8px 16px 24px}
+.rv-home-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.rv-home-head h2{font-size:20px}
+.rv-home-head p{font-size:13px;color:var(--text2)}
+.rv-home-head p b{color:var(--text)}
+#homeReviews .rv-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#footerRating button{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#footerRating button:hover{text-decoration:underline}
+#storeSide .side-actions button[aria-current=true]{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 2px var(--leaf)}
+
+/* অ্যাডমিন */
+#reviewSidebarBadge{margin-left:auto;padding:1px 7px;border-radius:99px;background:var(--danger);color:#fff;font-size:10px}
+#admRvStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#admRvStats div{padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+#admRvStats small{display:block;font-size:11px;color:var(--text2)}
+#admRvStats b{font-size:22px}
+#admRvFilters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#page-reviews .toolbar :is(input,select){background:var(--card);color:var(--text);border:1px solid var(--border)}
+#admRvList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px}
+.adm-rv{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+.adm-rv.low{border-left:4px solid var(--danger)}
+.adm-rv.off{border-style:dashed}
+.adm-rv header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+.adm-rv header b{display:block;font-size:14px;overflow-wrap:anywhere}
+.adm-rv header small{font-size:11px;color:var(--text2)}
+.adm-rv-rate{display:flex;align-items:center;gap:8px}
+.adm-rv-product{font-size:12px;font-weight:600;color:var(--text2);overflow-wrap:anywhere}
+.adm-rv>p{font-size:13px;line-height:1.6}
+.adm-rv i{color:var(--text2)}
+.adm-rv footer{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.adm-rv footer button{min-height:34px}
+.adm-rv-empty{grid-column:1/-1;padding:32px;text-align:center;color:var(--text2)}
+
+@media(max-width:600px){
+  .rv-summary{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rv-head h1{font-size:23px}
+  .rv-write{width:100%}
+  #shopPanel.reviews-open #reviewsPage,#homeReviews{padding-left:12px;padding-right:12px}
+  #admRvStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){#reviewStarInput button{transition:none}}

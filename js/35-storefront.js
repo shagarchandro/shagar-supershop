@@ -8,10 +8,12 @@ function toggleStoreSide(open){
 function goStoreHome(){
   if(document.body.classList.contains('admin-mode')) return;
   toggleStoreSide(false);
+  closeReviewsPage();
   resetShopFilters();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function onStoreSearch(){
+  closeReviewsPage();
   renderShop();
   if(window.scrollY>60) window.scrollTo({top:0});
 }
@@ -23,16 +25,18 @@ function renderStoreChrome(q,cat){
   $('listTitle').textContent=q?`“${$('shopSearch').value}” খোঁজার ফল`:cat===OFFERS?'ছাড়ের পণ্য':active?active.name:'সব পণ্য';
   renderStoreSide(cat);
   syncCatGrid();
+  renderReviewViews();
 }
 function renderStoreSide(cat){
   const box=$('storeSide'),pos=box.scrollTop;
   const items=shopProducts();
-  const row=(id,icon,name,n)=>`<li><button type="button" data-cat="${_esc(id)}" ${id===cat?'aria-current="true"':''} onclick="openHomeCat(this.dataset.cat)">
+  const row=(id,icon,name,n)=>`<li><button type="button" data-cat="${_esc(id)}" ${id===cat&&!_rvIsOpen()?'aria-current="true"':''} onclick="openHomeCat(this.dataset.cat)">
     <span class="side-icon" style="--tint:${_tint(id)}" aria-hidden="true">${_esc(icon)}</span><span class="side-name">${_esc(name)}</span><small>${n}</small></button></li>`;
   const offers=items.filter(_off).length;
   box.innerHTML=`<div class="side-actions">
       ${offers?`<button type="button" data-cat="${OFFERS}" onclick="openHomeCat(this.dataset.cat)">🏷️ ছাড়ের পণ্য (${offers})</button>`:''}
       <button type="button" onclick="openStoreWishlist()">❤️ আমার উইশলিস্ট</button>
+      <button type="button" ${_rvIsOpen()?'aria-current="true"':''} onclick="openReviewsPage()">⭐ ক্রেতার রিভিউ</button>
     </div>
     <ul>${row('','🛍️','সব পণ্য',items.length)}${shopCats().map(c=>row(c.id,c.icon||'🏷️',c.name,items.filter(p=>p.cat===c.id).length)).join('')}</ul>`;
   box.scrollTop=pos;

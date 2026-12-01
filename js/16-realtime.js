@@ -25,6 +25,7 @@ function realtimeTick(){
     settings:_loadIfChanged(KEYS.settings,'settings'),
     voidPin:_loadIfChanged(KEYS.voidPin,'voidPin'),
     loyalty:_loadIfChanged(KEYS.loyalty,'loyalty'),
+    reviews:_loadIfChanged(KEYS.reviews,'reviews'),
   };
   // Only rebuild category tabs when categories actually change
   if(changed.cats){
@@ -33,9 +34,9 @@ function realtimeTick(){
   const rtP=$('rtProductCount'),rtC=$('rtCustCount');
   if(rtP) rtP.textContent=DB.products.filter(p=>p.stock>0).length;
   if(rtC) rtC.textContent=DB.custUsers.length;
-  if(isAdmin) updateDueSidebarBadge();
+  if(isAdmin){updateDueSidebarBadge();updateReviewBadge();}
   if($('shopPanel')?.classList.contains('active')){
-    if(changed.products||changed.cats) renderShop();
+    if(changed.products||changed.cats||changed.reviews) renderShop();
     renderFlashSaleBar();
   }
   if(isAdmin){
@@ -46,7 +47,7 @@ function realtimeTick(){
     const deps={
       dashboard:['sales','orders','products','expenses'],
       products:['products','cats'],categories:['cats'],
-      orders:['orders'],pos:['products','cats','settings'],
+      orders:['orders'],reviews:['reviews','products'],pos:['products','cats','settings'],
       sales:['sales'],customers:['sales','orders','custUsers','loyalty'],
       due:['sales'],expenses:['expenses'],activity:['actLog'],
       settings:['settings','staff'],
@@ -54,7 +55,7 @@ function realtimeTick(){
     if(!(deps[pid]||[]).some(k=>changed[k])) return;
     const map={
       dashboard:loadDash,products:renderProducts,categories:renderCats,
-      orders:renderOrders,
+      orders:renderOrders,reviews:renderAdminReviews,
       pos:()=>{
         // Smart POS update — only refresh product cards, preserve bill/customer/note/discount
         updatePOSHeader();

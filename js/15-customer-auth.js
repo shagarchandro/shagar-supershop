@@ -95,7 +95,7 @@ function refreshFooterAuthLinks(){
   const authLinks=currentCust
     ?item('showMyOrders()','আমার অর্ডার')+item('openWishlist()','উইশলিস্ট')+item('doCustLogout()','লগআউট')
     :item("showCustAuth('login')",'লগইন')+item("showCustAuth('reg')",'রেজিস্টার')+item('openWishlist()','উইশলিস্ট');
-  fq.innerHTML=item("window.scrollTo({top:0,behavior:'smooth'})",'দোকান')+item('event.stopPropagation();toggleCart()','কার্ট')+authLinks+extras;
+  fq.innerHTML=item('goStoreHome()','দোকান')+item('openReviewsPage()','ক্রেতার রিভিউ')+item('event.stopPropagation();toggleCart()','কার্ট')+authLinks+extras;
 }
 function showCustMenu(){
   const dd=$('custDropdown');

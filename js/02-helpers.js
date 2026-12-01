@@ -94,7 +94,7 @@ function runPinConfirm(){
 }
 
 function openModal(title,body,footer=''){
-  $('modalBox').classList.remove('pv-modal');
+  $('modalBox').classList.remove('pv-modal','rv-modal');
   $('modalTitle').textContent=title;
   $('modalBody').innerHTML=body;
   $('modalFooter').innerHTML=footer;
