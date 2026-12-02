@@ -40,6 +40,8 @@
 <link rel="stylesheet" href="css/23-float-cart.css">
 <link rel="stylesheet" href="css/24-reviews.css">
 <link rel="stylesheet" href="css/25-admin.css">
+<link rel="stylesheet" href="css/26-dialogs.css">
+<link rel="stylesheet" href="css/27-notifications.css">
 </head>
 <body>
 
@@ -101,11 +103,17 @@
 <!-- SIDEBAR OVERLAY (mobile) -->
 
 <!-- NOTIFICATION PANEL -->
-<div id="notifPanel">
-  <div class="notif-header">🔔 নোটিফিকেশন
-    <button onclick="clearNotifs()" style="background:none;border:none;color:var(--danger);font-size:12px;cursor:pointer;font-family:inherit">সব মুছুন</button>
+<div id="notifPanel" role="dialog" aria-label="নোটিফিকেশন">
+  <div class="nf-head"><b>নোটিফিকেশন</b><span class="nf-chip" id="nfCount"></span>
+    <div class="nf-act"><button type="button" id="nfReadAll" onclick="markAllNotifsRead()">সব পড়া হয়েছে</button><button type="button" class="red" onclick="clearNotifs()">সব মুছুন</button></div>
   </div>
-  <div id="notifList"><div class="qs-empty">কোনো নোটিফিকেশন নেই</div></div>
+  <div class="nf-tabs" id="nfTabs">
+    <button type="button" class="on" data-f="all" onclick="setNotifFilter('all')">সব</button>
+    <button type="button" data-f="unread" onclick="setNotifFilter('unread')">অপঠিত</button>
+    <button type="button" data-f="sales" onclick="setNotifFilter('sales')">অর্ডার ও বিক্রয়</button>
+    <button type="button" data-f="alert" onclick="setNotifFilter('alert')">সতর্কতা</button>
+  </div>
+  <div id="notifList"></div>
 </div>
 
 <!-- QUICK SEARCH -->
@@ -1705,6 +1713,7 @@
 </footer>
 <button type="button" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যান" aria-label="উপরে যান" style="display:none">⌃</button>
 
+<script src="vendor/qrcode.js"></script>
 <script src="js/01-data-store.js"></script>
 <script src="js/02-helpers.js"></script>
 <script src="js/03-auth.js"></script>

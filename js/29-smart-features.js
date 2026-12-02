@@ -186,7 +186,7 @@ window.runPinConfirm=function(){
   if(isPinLocked()){
     const secs=getPinLockRemaining();
     const err=$('pinConfirmErr');
-    if(err){err.textContent=`🔒 ${Math.ceil(secs/60)} মিনিট ${secs%60} সেকেন্ড পরে আবার চেষ্টা করুন`;err.style.display='block';}
+    if(err){err.textContent=`${Math.ceil(secs/60)} মিনিট ${secs%60} সেকেন্ড পরে আবার চেষ্টা করুন`;err.style.display='block';}
     return;
   }
   const entered=($('pinConfirmInput')||{value:''}).value.trim();
@@ -195,11 +195,11 @@ window.runPinConfirm=function(){
     const err=$('pinConfirmErr');
     if(err){
       err.textContent=locked
-        ?`🔒 ৩বার ভুল! ৫ মিনিটের জন্য block হয়েছে`
-        :`❌ ভুল PIN — আরও ${3-_pinAttempts} বার চেষ্টার সুযোগ আছে`;
+        ?`৩ বার ভুল! ৫ মিনিটের জন্য block হয়েছে`
+        :`ভুল PIN — আরও ${3-_pinAttempts} বার চেষ্টার সুযোগ আছে`;
       err.style.display='block';
     }
-    const pi=$('pinConfirmInput');if(pi){pi.value='';pi.focus();}
+    const pi=$('pinConfirmInput');if(pi){pi.value='';pi.classList.remove('shake');void pi.offsetWidth;pi.classList.add('shake');pi.focus();}
     return;
   }
   resetPinAttempts();

@@ -2,12 +2,30 @@
 //  DATA STORE
 // ══════════════════════════════════════
 const KEYS = {products:'ss_products',cats:'ss_cats',orders:'ss_orders',sales:'ss_sales',expenses:'ss_expenses',settings:'ss_settings',adminPass:'ss_adminpass',custUsers:'ss_custusers',adminEmail:'ss_admin_email',adminUser:'ss_admin_user',actLog:'ss_activity_log',invSeq:'ss_inv_seq',staff:'ss_staff',voidPin:'ss_void_pin',loyalty:'ss_loyalty',attendance:'ss_attendance',reviews:'ss_reviews',payroll:'ss_payroll',wishlist:'ss_wishlist',leaves:'ss_leaves',supPayments:'ss_sup_payments'};
+function _storageFullWarn(){
+  if(!document.body||document.getElementById('storageWarn')){
+    if(!document.body) alert('ডেটা সেভ হয়নি! ব্রাউজারের স্টোরেজ ভরে গেছে। এখনই Backup ডাউনলোড করুন।');
+    return;
+  }
+  const el=document.createElement('div');
+  el.id='storageWarn';el.className='cf-fatal';el.setAttribute('role','alertdialog');el.setAttribute('aria-modal','true');
+  el.innerHTML=`<div class="cf-card"><div class="cf-ic" style="--tc:var(--danger)" aria-hidden="true">💾</div>
+    <div class="cf-title">ডেটা সেভ হয়নি!</div>
+    <div class="cf-text">ব্রাউজারের স্টোরেজ ভরে গেছে বা বন্ধ আছে। এখনই Backup নামিয়ে রাখুন এবং বড় ছবি মুছে জায়গা খালি করুন।</div>
+    <div class="cf-btns"><button class="btn btn-danger" data-a="bk">Backup নামান</button><button class="btn btn-ghost" data-a="ok">বুঝেছি</button></div></div>`;
+  el.addEventListener('click',e=>{
+    const a=e.target.dataset&&e.target.dataset.a;
+    if(a==='bk'&&typeof exportAllData==='function') exportAllData();
+    if(a) el.remove();
+  });
+  document.body.appendChild(el);
+}
 const load = k => JSON.parse(localStorage.getItem(k)||'null');
 const save = (k,v) => {
   try{ localStorage.setItem(k,JSON.stringify(v)); }
   catch(e){
     // স্টোরেজ ভরে গেলে চুপচাপ ব্যর্থ না হয়ে ব্যবহারকারীকে জানানো
-    alert('⚠️ ডেটা সেভ হয়নি! ব্রাউজারের স্টোরেজ ভরে গেছে বা বন্ধ আছে। এখনই Backup ডাউনলোড করুন এবং বড় ছবি মুছুন।');
+    _storageFullWarn();
     throw e;
   }
 };

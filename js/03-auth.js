@@ -301,9 +301,22 @@ function canDo(action){
 function logoutAdmin(){
   const name=currentStaff?currentStaff.name:(DB.adminUser||'Admin');
   const role=currentStaff?staffRoleLabel(currentStaff.role):'Owner';
-  confirm2(`👋 ${name} (${role})\n\nলগআউট করবেন?`,()=>{
-    _doLogout();
-  });
+  const billN=typeof posBill!=='undefined'?posBill.length:0;
+  const heldN=typeof _heldBills!=='undefined'?_heldBills.length:0;
+  const notes=(billN?`<div class="cf-note red"><b>⚠️</b><span>POS-এ ${billN}টি পণ্যের একটি অসম্পূর্ণ বিল আছে। আগে বিলটি সম্পন্ন করুন বা হোল্ড করুন।</span></div>`:'')
+    +(heldN?`<div class="cf-note"><b>⏸️</b><span>${heldN}টি হোল্ড করা বিল আছে। এগুলো নিরাপদে সংরক্ষিত থাকবে।</span></div>`:'');
+  window._confirmCb=_doLogout;
+  openModal('লগআউট',
+    `<div class="cf-warn"><div class="cf-ic" aria-hidden="true">🚪</div>
+     <div class="cf-title">লগআউট করবেন?</div>
+     <div class="cf-text">লগআউটের পর আবার পাসওয়ার্ড দিয়ে ঢুকতে হবে।</div>
+     <div class="cf-me"><i>${_esc(Array.from(String(name).trim())[0]||'A')}</i><div><b>${_esc(name)}</b><span>${_esc(role)}</span></div></div>
+     ${notes}</div>`,
+    `<button class="btn btn-danger" id="cfOk" onclick="runConfirm()">লগআউট</button>
+     <button class="btn btn-ghost" id="cfNo" onclick="closeModal()">থেকে যান</button>`);
+  $('modalBox').classList.add('cf-modal');
+  $('modalBox').setAttribute('role','alertdialog');
+  setTimeout(()=>{const b=$('cfNo');if(b) b.focus();},60);
 }
 function _doLogout(){
   const name=currentStaff?currentStaff.name:(DB.adminUser||'Admin');

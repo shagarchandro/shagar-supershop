@@ -58,23 +58,52 @@ let _lastActivity=Date.now();
 function resetActivityTimer(){
   _lastActivity=Date.now();
 }
+let _idleWarnEl=null,_idleWarnTick=null;
+function _closeIdleWarn(){
+  clearInterval(_idleWarnTick);_idleWarnTick=null;
+  if(_idleWarnEl){_idleWarnEl.remove();_idleWarnEl=null;}
+}
+function _idleLogoutNow(mins){
+  clearInterval(_autoLogoutTimer);_autoLogoutTimer=null;
+  _closeIdleWarn();
+  logActivity('🔒','Auto-Logout',`${mins} মিনিট নিষ্ক্রিয়`);
+  _doLogout();
+  toast('নিষ্ক্রিয় থাকায় নিরাপত্তার জন্য লগআউট হয়েছে','warn');
+}
+// লগআউটের ১ মিনিট আগে গণনাসহ সতর্কতা; যেকোনো ক্লিক/কিবোর্ড চাপলে সেশন চালু থাকে
+function _showIdleWarn(mins){
+  if(_idleWarnEl) return;
+  const el=document.createElement('div');
+  el.className='cf-fatal';el.setAttribute('role','alertdialog');el.setAttribute('aria-modal','true');
+  el.innerHTML=`<div class="cf-card cf-warn"><div class="cf-ic" aria-hidden="true">⏳</div>
+    <div class="cf-title">আপনি কি এখনো আছেন?</div>
+    <div class="cf-text">কিছুক্ষণ কোনো কাজ হয়নি। নিরাপত্তার জন্য কিছুক্ষণের মধ্যে লগআউট হবে।</div>
+    <div class="cf-count" id="idleCount"></div>
+    <div class="cf-btns"><button class="btn btn-primary" id="idleStay">লগইন থাকুন</button><button class="btn btn-ghost" id="idleOut">এখনই লগআউট</button></div></div>`;
+  document.body.appendChild(el);_idleWarnEl=el;
+  const count=el.querySelector('#idleCount');
+  const update=()=>{
+    const left=Math.ceil(mins*60-(Date.now()-_lastActivity)/1000);
+    if(!isAdmin||left>60){_closeIdleWarn();return;}
+    if(left<=0){_idleLogoutNow(mins);return;}
+    count.dataset.n=left;count.style.setProperty('--p',left/60);
+  };
+  el.querySelector('#idleStay').onclick=()=>{resetActivityTimer();_closeIdleWarn();toast('সেশন চালু থাকছে','info');};
+  el.querySelector('#idleOut').onclick=()=>{_closeIdleWarn();_doLogout();};
+  _idleWarnTick=setInterval(update,1000);update();
+  el.querySelector('#idleStay').focus();
+}
 function startAutoLogoutTimer(){
   const mins=DB.settings.autoLogoutMinutes||0;
   if(!mins||!isAdmin) return;
   if(_autoLogoutTimer) clearInterval(_autoLogoutTimer);
   _autoLogoutTimer=setInterval(()=>{
     const idle=(Date.now()-_lastActivity)/1000/60;
-    const remaining=mins-idle;
-    if(remaining<=1&&remaining>0) toast(`⚠️ ${Math.ceil(remaining*60)} সেকেন্ডে স্বয়ংক্রিয় logout হবে`,'warn');
-    if(idle>=mins){
-      clearInterval(_autoLogoutTimer);_autoLogoutTimer=null;
-      toast('🔒 নিষ্ক্রিয়তার কারণে logout হয়েছে','warn');
-      logActivity('🔒','Auto-Logout',`${mins} মিনিট নিষ্ক্রিয়`);
-      setTimeout(()=>_doLogout(),1000);
-    }
+    if(idle>=mins){_idleLogoutNow(mins);return;}
+    if(mins-idle<=1) _showIdleWarn(mins);
   },30000);
 }
-function stopAutoLogoutTimer(){clearInterval(_autoLogoutTimer);_autoLogoutTimer=null;}
+function stopAutoLogoutTimer(){clearInterval(_autoLogoutTimer);_autoLogoutTimer=null;_closeIdleWarn();}
 // Track user activity
 ['mousedown','keydown','touchstart','scroll'].forEach(ev=>{
   document.addEventListener(ev,resetActivityTimer,{passive:true});

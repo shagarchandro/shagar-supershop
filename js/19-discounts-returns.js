@@ -233,7 +233,14 @@ function showHeldBills(){
 
 function recallBill(idx){
   const h=_heldBills[idx];if(!h)return;
-  if(posBill.length>0&&!confirm('বর্তমান বিল সরিয়ে হোল্ড বিল চালু করবেন?'))return;
+  if(posBill.length>0){
+    confirm2('বর্তমান বিল সরিয়ে হোল্ড বিল চালু করবেন?\n\nবর্তমান বিলের পণ্যগুলো বাদ যাবে।',()=>_recallBillApply(idx),'হ্যাঁ, চালু করুন','btn-primary',{icon:'▶️'});
+    return;
+  }
+  _recallBillApply(idx);
+}
+function _recallBillApply(idx){
+  const h=_heldBills[idx];if(!h)return;
   posBill=[...h.items];
   if($('posCust')) $('posCust').value=h.cust||'';
   if($('posCustPhone')) $('posCustPhone').value=h.phone||'';

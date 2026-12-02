@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if(e.key==='F4'&&isAdmin){if($('page-pos')&&$('page-pos').classList.contains('active')){e.preventDefault();holdBill();}}
     if(mod&&e.key==='r'){e.preventDefault();realtimeTick();toast('🔄 রিফ্রেশ হয়েছে');}
     if(mod&&e.key==='/'&&!e.shiftKey){e.preventDefault();$('shortcutPanel').classList.toggle('show');}
-    if(mod&&e.key==='l'&&isAdmin){e.preventDefault();if(confirm('লগআউট করবেন?'))logoutAdmin();}
+    if(mod&&e.key==='l'&&isAdmin){e.preventDefault();logoutAdmin();}
     if(e.key==='Escape'){
       closeLogin();closeModal();closeCustAuth();closeCustDropdown();closeSidebar();
       closeScanner();closeQuickSearch();

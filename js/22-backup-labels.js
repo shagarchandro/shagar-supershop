@@ -102,7 +102,9 @@ function exportAllData(){
 
 function importAllData(input){
   const file=input.files[0];if(!file)return;
-  if(!confirm('⚠️ রিস্টোর করলে বর্তমান সব ডেটা প্রতিস্থাপিত হবে। আপনি কি নিশ্চিত?')){input.value='';return;}
+  confirm2('রিস্টোর করলে বর্তমান সব ডেটা প্রতিস্থাপিত হবে।\n\nআগে বর্তমান ডেটার একটি ব্যাকআপ নামিয়ে রাখা ভালো।',()=>_importAllDataRun(input,file),'হ্যাঁ, রিস্টোর করুন','btn-danger',{danger:true,icon:'♻️',onCancel:()=>{input.value='';}});
+}
+function _importAllDataRun(input,file){
   const reader=new FileReader();
   reader.onload=e=>{
     try{

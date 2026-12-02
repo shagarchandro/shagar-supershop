@@ -42,50 +42,93 @@ function togglePass(id,btn){
   inp.focus();
 }
 
+const _TOAST_ICON={success:'✓',danger:'✕',warn:'!',info:'i'};
 function toast(msg,type='success'){
+  const area=$('toastArea');if(!area) return;
+  if(!_TOAST_ICON[type]) type='info';
+  let text=String(msg??'');
+  const plain=text.replace(/^[\p{Extended_Pictographic}️‍\s]+/u,'');
+  if(plain) text=plain;
+  [...area.children].forEach(t=>{if(t.dataset.m===text) t.remove();});
+  while(area.children.length>=4) area.firstElementChild.remove();
+  const warn=type==='danger'||type==='warn';
   const d=document.createElement('div');
-  d.className=`toast toast-${type}`;
-  d.textContent=msg;
-  $('toastArea').appendChild(d);
-  setTimeout(()=>d.remove(),3200);
+  d.className=`toast toast-${type}`;d.dataset.m=text;
+  d.setAttribute('role',warn?'alert':'status');
+  d.style.setProperty('--td',(warn?5200:3200)+'ms');
+  const ic=document.createElement('span');ic.className='t-ic';ic.textContent=_TOAST_ICON[type];
+  const m=document.createElement('span');m.className='t-msg';m.textContent=text;
+  const x=document.createElement('button');x.type='button';x.className='t-x';x.setAttribute('aria-label','বন্ধ করুন');x.textContent='✕';
+  const bar=document.createElement('i');bar.className='t-bar';
+  d.append(ic,m,x,bar);
+  const kill=()=>{if(!d.isConnected||d.classList.contains('out')) return;d.classList.add('out');setTimeout(()=>d.remove(),200);};
+  x.onclick=kill;
+  bar.addEventListener('animationend',kill);
+  area.appendChild(d);
 }
+
+// ── নিশ্চিতকরণ ডায়ালগ ──
+// confirm2(বার্তা, কাজ, বোতামের লেখা?, বোতামের ক্লাস?, {danger,icon,onCancel}?)
+// বার্তার প্রথম লাইন শিরোনাম, বাকিটা ছোট লেখা। মুছে ফেলার কাজ হলে বোতাম লাল হয়।
 let _confirmCb=null;
-function confirm2(msg,cb,okText='হ্যাঁ, মুছুন',okClass='btn-danger'){
+function _cfParts(msg){
+  const lines=String(msg??'').replace(/^[\p{Extended_Pictographic}️‍\s]+/u,'').split('\n');
+  return {head:lines.shift().trim(),rest:lines.join('\n').trim()};
+}
+function confirm2(msg,cb,okText,okClass,opts){
+  opts=opts||{};
+  const risky=/মুছ|ডিলিট|Undo|স্থায়ীভাবে/.test(String(msg));
+  if(!okClass) okClass=risky?'btn-danger':'btn-primary';
+  if(!okText) okText=risky?'হ্যাঁ, মুছুন':'হ্যাঁ, নিশ্চিত';
+  const danger=opts.danger!==undefined?opts.danger:okClass==='btn-danger';
+  const {head,rest}=_cfParts(msg);
+  const detail=rest||(danger&&/মুছ|ডিলিট/.test(head)?'এই কাজ ফিরিয়ে আনা যাবে না।':'');
+  const icon=opts.icon||(/Undo/.test(head)?'↩️':danger?'🗑️':'❓');
   window._confirmCb=cb;
-  openModal('⚠️ নিশ্চিত করুন',
-    `<p style="font-size:14px;color:var(--text2);line-height:1.7;white-space:pre-line">${msg}</p>`,
-    `<button class="btn btn-ghost" onclick="closeModal()">না, বাতিল</button>
-     <button class="btn ${okClass}" onclick="runConfirm()">${okText}</button>`);
+  openModal('নিশ্চিত করুন',
+    `<div class="${danger?'cf-danger':'cf-warn'}"><div class="cf-ic" aria-hidden="true">${icon}</div>
+     <div class="cf-title">${_esc(head)}</div>${detail?`<div class="cf-text">${_esc(detail)}</div>`:''}</div>`,
+    `<button class="btn ${okClass}" id="cfOk" onclick="runConfirm()">${_esc(okText)}</button>
+     <button class="btn btn-ghost" id="cfNo" onclick="closeModal()">না, বাতিল</button>`);
+  $('modalBox').classList.add('cf-modal');
+  $('modalBox').setAttribute('role','alertdialog');
+  window._confirmCancel=opts.onCancel||null;
+  setTimeout(()=>{const b=$(danger?'cfNo':'cfOk');if(b) b.focus();},60);
 }
 function runConfirm(){
+  window._confirmCancel=null;
   closeModal();
-  if(typeof window._confirmCb==='function'){window._confirmCb();window._confirmCb=null;}
+  const cb=window._confirmCb;window._confirmCb=null;
+  if(typeof cb==='function') cb();
 }
 
 // ── PIN-প্রোটেক্টেড ডিলিট/ভয়েড নিশ্চিতকরণ ──
 // যদি Settings-এ PIN সেট করা থাকে, ডিলিট/ভয়েডের আগে PIN চাইবে
 function confirmWithPin(msg,cb){
   if(!DB.voidPin){
-    // PIN সেট না থাকলে সাধারণ confirm দেখাও
     confirm2(msg,cb);
     return;
   }
+  const {head,rest}=_cfParts(msg);
   window._pinConfirmCb=cb;
-  openModal('🔐 PIN দিয়ে নিশ্চিত করুন',
-    `<p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:14px">${msg}</p>
-     <div class="form-group"><label>নিরাপত্তা PIN লিখুন</label>
-       <input id="pinConfirmInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px" autofocus onkeydown="if(event.key==='Enter')runPinConfirm()">
-     </div>
-     <div id="pinConfirmErr" style="display:none;color:var(--danger);font-size:12px;margin-top:-6px">❌ ভুল PIN, আবার চেষ্টা করুন</div>`,
-    `<button class="btn btn-ghost" onclick="closeModal()">না, বাতিল</button>
-     <button class="btn btn-danger" onclick="runPinConfirm()">✅ নিশ্চিত করুন</button>`);
-  setTimeout(()=>{const pi=$('pinConfirmInput');if(pi)pi.focus();},200);
+  openModal('PIN দিয়ে নিশ্চিত করুন',
+    `<div class="cf-danger"><div class="cf-ic" aria-hidden="true">🔐</div>
+     <div class="cf-title">${_esc(head)}</div>
+     <div class="cf-text">${_esc(rest||'চালিয়ে যেতে নিরাপত্তা PIN লিখুন।')}</div>
+     <input id="pinConfirmInput" class="cf-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" aria-label="নিরাপত্তা PIN" onkeydown="if(event.key==='Enter')runPinConfirm()">
+     <div id="pinConfirmErr" class="cf-err" role="alert">ভুল PIN, আবার চেষ্টা করুন</div></div>`,
+    `<button class="btn btn-danger" onclick="runPinConfirm()">নিশ্চিত করুন</button>
+     <button class="btn btn-ghost" onclick="closeModal()">না, বাতিল</button>`);
+  $('modalBox').classList.add('cf-modal');
+  $('modalBox').setAttribute('role','alertdialog');
+  setTimeout(()=>{const pi=$('pinConfirmInput');if(pi) pi.focus();},120);
 }
 function runPinConfirm(){
   const entered=($('pinConfirmInput')||{value:''}).value.trim();
   if(entered!==DB.voidPin){
     const err=$('pinConfirmErr');if(err) err.style.display='block';
-    const pi=$('pinConfirmInput');if(pi){pi.value='';pi.focus();}
+    const pi=$('pinConfirmInput');
+    if(pi){pi.value='';pi.classList.remove('shake');void pi.offsetWidth;pi.classList.add('shake');pi.focus();}
     return;
   }
   closeModal();
@@ -94,13 +137,19 @@ function runPinConfirm(){
 }
 
 function openModal(title,body,footer=''){
-  $('modalBox').classList.remove('pv-modal','rv-modal');
+  window._confirmCancel=null;
+  $('modalBox').classList.remove('pv-modal','rv-modal','cf-modal');
+  $('modalBox').setAttribute('role','dialog');
   $('modalTitle').textContent=title;
   $('modalBody').innerHTML=body;
   $('modalFooter').innerHTML=footer;
   $('modalOverlay').classList.add('show');
 }
-function closeModal(){$('modalOverlay').classList.remove('show')}
+function closeModal(){
+  const cancel=window._confirmCancel;window._confirmCancel=null;
+  $('modalOverlay').classList.remove('show');
+  if(typeof cancel==='function') cancel();
+}
 
 
 // ক্রেতার দোকানে কী দেখা যাবে (লুকানো ক্যাটাগরি ও আর্কাইভ করা পণ্য বাদ)
