@@ -38,7 +38,7 @@ function _xpTypes(rows){
 function _csvCell(v){
   if(v===null||v===undefined) return '';
   if(typeof v==='number') return Number.isFinite(v)?String(v):'';
-  let s=String(v);
+  let s=i18nStr(String(v));
   // =, +, -, @ দিয়ে শুরু হওয়া লেখা Excel-এ ফর্মুলা হয়ে যেতে পারে (ক্রেতার নামে দূষিত লেখা থাকতে পারে)
   if(/^[=+\-@\t\r]/.test(s)&&!/^[+-]?[\d\s().-]+$/.test(s)) s="'"+s;
   return /[",\r\n]/.test(s)||/^\s|\s$/.test(s)?`"${s.replace(/"/g,'""')}"`:s;
@@ -125,7 +125,7 @@ function _xlSheet(sh,sheetIdx){
   const cell=(r,c,style,val,type)=>{
     const ref=_xlCol(c)+r;
     if(val===''||val===null||val===undefined) return `<c r="${ref}" s="${style}"/>`;
-    if(type==='text') return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${_xlEsc(val)}</t></is></c>`;
+    if(type==='text') return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${_xlEsc(i18nStr(String(val)))}</t></is></c>`;
     if(type==='date') return `<c r="${ref}" s="${style}"><v>${_xlSerial(val)}</v></c>`;
     return `<c r="${ref}" s="${style}"><v>${+val}</v></c>`;
   };

@@ -87,6 +87,7 @@
       <button id="notifBtn" onclick="toggleNotif()" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px 8px;color:var(--text2)">🔔</button>
       <span class="notif-dot" id="notifDot"></span>
     </div>
+    <button id="langBtn" class="lang-toggle" data-no-i18n onclick="toggleLang()" title="Language / ভাষা" aria-label="Language / ভাষা">EN</button>
     <button id="themeBtn" onclick="toggleTheme()" title="থিম পরিবর্তন">🌙</button>
     <button id="soundBtn" onclick="toggleSound()" title="সাউন্ড অন/অফ" style="background:none;border:none;font-size:18px;cursor:pointer;padding:4px 8px;color:var(--text2)">🔊</button>
     <span id="netStatusChip" class="net-status online" title="ইন্টারনেট সংযোগ">অনলাইন</span>
@@ -171,6 +172,7 @@
 <!-- LOGIN OVERLAY -->
 <div id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-box">
+    <button type="button" class="login-lang lang-toggle" data-no-i18n onclick="toggleLang()" aria-label="Language / ভাষা">EN</button>
     <button type="button" class="login-close" onclick="closeLogin()" aria-label="বন্ধ করে দোকানে ফিরুন">✕</button>
 
     <div class="login-brand">
@@ -1713,6 +1715,8 @@
 <button type="button" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যান" aria-label="উপরে যান" style="display:none">⌃</button>
 
 <script src="vendor/qrcode.js"></script>
+<script>try{if(localStorage.getItem('ss_lang')==='en')document.write('<script src="js/41-i18n-en.js"><\/script>')}catch(e){}</script>
+<script src="js/40-i18n.js"></script>
 <script src="js/01-data-store.js"></script>
 <script src="js/02-helpers.js"></script>
 <script src="js/03-auth.js"></script>

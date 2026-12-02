@@ -103,5 +103,7 @@ js/
   37-reviews.js             # ক্রেতার রিভিউ ও অ্যাডমিন রিভিউ পেজ
   38-admin-icons.js         # অ্যাডমিন প্যানেলের SVG আইকন (Lucide, ISC)
   39-export.js              # Excel (.xlsx) ও CSV এক্সপোর্ট ইঞ্জিন (লাইব্রেরি ছাড়া)
+  40-i18n.js                # বাংলা ⇄ English ভাষা ইঞ্জিন
+  41-i18n-en.js             # ইংরেজি অভিধান (শুধু English মোডে লোড হয়)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

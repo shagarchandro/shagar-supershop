@@ -87,6 +87,7 @@ function _bnInt(n){
   return parts.join(' ');
 }
 function takaInWords(amount){
+  if(window.LANG==='en') return takaInWordsEn(amount);
   const paisa=Math.round(Math.abs(+amount||0)*100);
   const taka=Math.floor(paisa/100),rest=paisa%100;
   return `${_bnInt(taka)} টাকা${rest?` ${_BN_NUM[rest]} পয়সা`:''} মাত্র`;
@@ -104,6 +105,10 @@ function _invQr(text){
   try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createDataURL(4,0);}catch(e){return '';}
 }
 function buildInvoiceHTML(sale){
+  const html=_buildInvoiceHTMLRaw(sale);
+  return html&&i18nHtml(html);
+}
+function _buildInvoiceHTMLRaw(sale){
   if(!sale) return null;
   const s=DB.settings;
   const cur=s.currency||'৳';
@@ -126,7 +131,7 @@ function buildInvoiceHTML(sale){
   const history=(sale.dueHistory||[]).filter(h=>+h.amount>0);
   const qr=_invQr(`INV:${sale.id}|TOTAL:${total.toFixed(2)}|DATE:${valid?localDate(when):''}`);
   const row=(label,value,cls='')=>`<div class="tot ${cls}"><span>${label}</span><b>${value}</b></div>`;
-  const line=(label,value)=>value?`<p><span>${label}</span> ${_esc(value)}</p>`:'';
+  const line=(label,value)=>value?`<p><span>${label}</span> <span data-no-i18n>${_esc(value)}</span></p>`:'';
   const initial=Array.from((s.name||'S').trim())[0]||'S';
   return `<!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -227,7 +232,7 @@ footer small{display:block;font-size:10px;color:#8aa093}
   </div>
 </header>
 <div class="parties keep">
-  <div class="box"><h3>ক্রেতা</h3><strong>${_esc(sale.custName||'সাধারণ কাস্টমার')}</strong>
+  <div class="box"><h3>ক্রেতা</h3><strong${sale.custName&&sale.custName!=='সাধারণ কাস্টমার'?' data-no-i18n':''}>${_esc(sale.custName||'সাধারণ কাস্টমার')}</strong>
     ${sale.custPhone?`<p>ফোন: ${_esc(sale.custPhone)}</p>`:''}${sale.custAddr?`<p>${_esc(sale.custAddr)}</p>`:''}</div>
   <div class="box"><h3>পেমেন্ট</h3><strong>${_esc(payName)}</strong>
     <p>${sale.type==='online'?'অনলাইন অর্ডার':'দোকান থেকে বিক্রয়'}</p>${sale.staffName?`<p>বিক্রেতা: ${_esc(sale.staffName)}</p>`:''}</div>
@@ -349,6 +354,7 @@ function _pageBreaks(height,pageH,blocks,top,bottom){
 }
 async function exportHtmlToPDF(html,filename,opts){
   opts=opts||{};
+  html=i18nHtml(html);
   const landscape=!!opts.landscape;
   toast('📄 PDF তৈরি হচ্ছে, একটু অপেক্ষা করুন...','info');
   let frame=null;
