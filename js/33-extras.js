@@ -132,7 +132,7 @@ function showCategoryMarginChart(){
         </div>
       </div>`).join('')}
   `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>
-     <button class="btn btn-info" onclick="exportCatMarginCSV()">📥 CSV</button>`);
+     <button class="btn btn-info" onclick="exportCatMarginCSV()">📥 এক্সপোর্ট</button>`);
   logActivity('📊','ক্যাটাগরি মার্জিন চার্ট দেখা হয়েছে');
 }
 function exportCatMarginCSV(){
@@ -150,8 +150,7 @@ function exportCatMarginCSV(){
     rows.push([name,d.rev.toFixed(2),d.cogs.toFixed(2),profit.toFixed(2),margin,d.qty]);
   });
   if(!Object.keys(catData).length){toast('কোনো বিক্রয় ডেটা নেই','warn');return;}
-  _downloadCSV(rows,`CategoryMargin-${today()}.csv`);
-  toast('📥 ক্যাটাগরি মার্জিন CSV ডাউনলোড হচ্ছে');
+  _exportRows(rows,{file:`CategoryMargin-${today()}`,title:'ক্যাটাগরি অনুযায়ী মার্জিন',sum:['বিক্রয়','খরচ','মুনাফা','পরিমাণ']});
 }
 
 // ══════════════════════════════════════

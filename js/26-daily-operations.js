@@ -61,7 +61,7 @@ function showDayClose(){
     </div>
   `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>
      <button class="btn btn-success" onclick="closeModal();printDayClose()">🖨️ প্রিন্ট</button>
-     <button class="btn btn-info" onclick="closeModal();exportDayCloseCSV()">📥 CSV</button>`);
+     <button class="btn btn-info" onclick="closeModal();exportDayCloseCSV()">📥 এক্সপোর্ট</button>`);
   logActivity('📊','দিন বন্ধ রিপোর্ট দেখা হয়েছে',`মোট: ${fmt(totalRev)}`);
 }
 
@@ -91,9 +91,8 @@ function exportDayCloseCSV(){
   const todaySales=DB.sales.filter(s=>localDate(s.time)===todayStr);
   if(!todaySales.length){toast('আজ কোনো বিক্রয় নেই','warn');return;}
   const rows=[['ID','কাস্টমার','পেমেন্ট','মোট','সময়']];
-  todaySales.forEach(s=>rows.push([s.id,s.custName||'সাধারণ',s.payment||'',s.total.toFixed(2),s.time]));
-  _downloadCSV(rows,`DayClose-${todayStr}.csv`);
-  toast('📥 ডে-ক্লোজ CSV ডাউনলোড হচ্ছে');
+  todaySales.forEach(s=>rows.push([s.id,s.custName||'সাধারণ',s.payment||'',(+s.total||0).toFixed(2),new Date(s.time).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})]));
+  _exportRows(rows,{file:`DayClose-${todayStr}`,title:`দিন বন্ধ — ${todayStr}`,sum:['মোট']});
 }
 
 // ══════════════════════════════════════

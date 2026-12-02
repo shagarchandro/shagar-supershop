@@ -54,16 +54,9 @@ function exportExpensesCSV(){
     (!cat||e.cat===cat)&&(!from||e.date>=from)&&(!to||e.date<=to)
   );
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
-  const rows=[['শিরোনাম','ক্যাটাগরি','পরিমাণ','তারিখ','নোট']];
-  list.forEach(e=>rows.push([e.title,e.cat,e.amount.toFixed(2),e.date,e.note||'']));
-  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`Expenses-${today()}.csv`;
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  toast('📥 CSV ডাউনলোড হচ্ছে...','success');
+  const rows=[['তারিখ','শিরোনাম','ক্যাটাগরি','পরিমাণ','নোট']];
+  list.forEach(e=>rows.push([e.date,e.title,e.cat,(+e.amount||0).toFixed(2),e.note||'']));
+  _exportRows(rows,{file:`Expenses-${today()}`,title:'খরচের তালিকা',sum:['পরিমাণ']});
 }
 function openExpModal(id){
   const e=id?DB.expenses.find(x=>x.id===id):{};

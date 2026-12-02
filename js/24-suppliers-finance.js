@@ -237,7 +237,7 @@ function showProfitLoss(){
     </table>
     </div>
   `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>
-     <button class="btn btn-info" onclick="exportPLCSV()">📥 CSV ডাউনলোড</button>`);
+     <button class="btn btn-info" onclick="exportPLCSV()">📥 এক্সপোর্ট</button>`);
   logActivity('📊','P&L স্টেটমেন্ট দেখা হয়েছে');
 }
 function exportPLCSV(){
@@ -257,8 +257,7 @@ function exportPLCSV(){
     }));
     rows.push([label,rev.toFixed(2),cogs.toFixed(2),(rev-cogs).toFixed(2),exp.toFixed(2),(rev-cogs-exp).toFixed(2)]);
   }
-  _downloadCSV(rows,`ProfitLoss-${today()}.csv`);
-  toast('📥 P&L রিপোর্ট ডাউনলোড হচ্ছে');
+  _exportRows(rows,{file:`ProfitLoss-${today()}`,title:'লাভ-ক্ষতির হিসাব (শেষ ৬ মাস)',sum:['বিক্রয়','ক্রয়খরচ','গ্রস মুনাফা','পরিচালন খরচ','নিট মুনাফা']});
 }
 
 // ══════════════════════════════════════

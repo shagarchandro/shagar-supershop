@@ -369,15 +369,8 @@ function renderAttendance(){
 }
 function exportAttendanceCSV(){
   if(!DB.attendance||!DB.attendance.length){toast('কোনো ডেটা নেই','warn');return;}
-  const rows=[['স্টাফ','তারিখ','চেক-ইন','চেক-আউট','মোট সময়']];
-  DB.attendance.forEach(a=>rows.push([a.staffName,a.date,_attFmtTime(a.checkIn),a.checkOut?_attFmtTime(a.checkOut):'চলমান',_attFmtDur(a.checkIn,a.checkOut)]));
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='Attendance-'+_attTodayKey()+'.csv';
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  toast('📥 CSV ডাউনলোড হচ্ছে...','success');
+  const rows=[['তারিখ','স্টাফ','চেক-ইন','চেক-আউট','মোট সময়']];
+  DB.attendance.forEach(a=>rows.push([a.date,a.staffName,_attFmtTime(a.checkIn),a.checkOut?_attFmtTime(a.checkOut):'চলমান',_attFmtDur(a.checkIn,a.checkOut)]));
+  _exportRows(rows,{file:'Attendance-'+_attTodayKey(),title:'হাজিরা রিপোর্ট'});
 }
 

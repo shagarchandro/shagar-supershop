@@ -124,7 +124,7 @@ function showInventoryValuation(){
     <div class="section-title" style="margin-bottom:8px">ক্যাটাগরি অনুযায়ী মূল্য</div>
     ${catRows||'<div style="text-align:center;color:var(--text2);padding:12px">কোনো পণ্য নেই</div>'}
   `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>
-     <button class="btn btn-info" onclick="exportInventoryValuationCSV()">📥 CSV ডাউনলোড</button>`);
+     <button class="btn btn-info" onclick="exportInventoryValuationCSV()">📥 এক্সপোর্ট</button>`);
   logActivity('📊','ইনভেন্টরি ভ্যালুয়েশন দেখা হয়েছে',`মোট মূল্য: ${fmt(totalSaleVal)}`);
 }
 
@@ -133,10 +133,9 @@ function exportInventoryValuationCSV(){
   const rows=[['পণ্য','ক্যাটাগরি','স্টক','ক্রয়দাম','বিক্রয়দাম','মোট ক্রয়মূল্য','মোট বিক্রয়মূল্য']];
   DB.products.forEach(p=>{
     const cat=DB.cats.find(c=>c.id===p.cat)?.name||'';
-    rows.push([p.name,cat,p.stock||0,p.cost||0,p.price||0,((p.stock||0)*(p.cost||0)).toFixed(2),((p.stock||0)*(p.price||0)).toFixed(2)]);
+    rows.push([p.name,cat,p.stock||0,(+p.cost||0).toFixed(2),(+p.price||0).toFixed(2),((p.stock||0)*(p.cost||0)).toFixed(2),((p.stock||0)*(p.price||0)).toFixed(2)]);
   });
-  _downloadCSV(rows,`Inventory-Valuation-${today()}.csv`);
-  toast('📥 রিপোর্ট ডাউনলোড হচ্ছে');
+  _exportRows(rows,{file:`Inventory-Valuation-${today()}`,title:'ইনভেন্টরি ভ্যালুয়েশন',sum:['স্টক','মোট ক্রয়মূল্য','মোট বিক্রয়মূল্য']});
 }
 
 // ══════════════════════════════════════

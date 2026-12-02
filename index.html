@@ -13,7 +13,6 @@
 <title>SuperShop — Management System</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.19.1/umd/index.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 <link rel="stylesheet" href="css/01-base.css">
 <link rel="stylesheet" href="css/02-components.css">
@@ -669,7 +668,7 @@
         <button class="btn btn-ghost btn-sm" onclick="printProductCatalog()" title="সব পণ্যের printable তালিকা">📋 ক্যাটালগ</button>
         <button class="btn btn-ghost btn-sm" onclick="openBatchPriceModal()" title="সব পণ্যের দাম একসাথে আপডেট">📦 Batch দাম</button>
         <button class="btn btn-ghost btn-sm" onclick="bulkImportCSV()" title="CSV থেকে পণ্য আমদানি">📥 CSV আমদানি</button>
-        <button class="btn btn-ghost btn-sm" onclick="exportProductsCSV()" title="CSV রপ্তানি">📤 রপ্তানি</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportProductsCSV()" title="এক্সপোর্ট">📤 রপ্তানি</button>
         <button class="btn btn-primary" onclick="openProductModal()">➕ নতুন পণ্য</button>
       </div>
       <div id="prodBulkBar" style="display:none;align-items:center;gap:10px;background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.25);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;flex-wrap:wrap">
@@ -737,7 +736,7 @@
         <input type="date" id="ordFrom" onchange="renderOrders()" title="শুরুর তারিখ">
         <input type="date" id="ordTo" onchange="renderOrders()" title="শেষ তারিখ">
         <div class="spacer"></div>
-        <button class="btn btn-success btn-sm" onclick="exportOrdersCSV()">📥 CSV এক্সপোর্ট</button>
+        <button class="btn btn-success btn-sm" onclick="exportOrdersCSV()">📥 এক্সপোর্ট</button>
       </div>
       <div id="ordBulkBar" style="display:none;align-items:center;gap:10px;background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.25);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px">
         <span id="ordBulkCount">০টি অর্ডার সিলেক্ট করা</span>
@@ -1074,7 +1073,7 @@
         <select id="salesPayment" onchange="renderSales()"><option value="">সব পেমেন্ট</option><option>Cash</option><option>Card</option><option>Mobile Banking</option></select>
         <select id="salesBranch" onchange="renderSales()" style="display:none"><option value="">সব শাখা</option></select>
         <div class="spacer"></div>
-        <button class="btn btn-success" onclick="exportCSV()">📥 CSV ডাউনলোড</button>
+        <button class="btn btn-success" onclick="exportCSV()">📄 CSV ডাউনলোড</button>
         <button class="btn btn-success" onclick="exportSalesExcel()">📊 Excel ডাউনলোড</button>
         <button class="btn btn-danger" onclick="exportSalesPDF()">📕 PDF রিপোর্ট</button>
       </div>
@@ -1108,7 +1107,7 @@
         <button class="btn btn-ghost btn-sm" onclick="clearCustSpendFilter()" title="ফিল্টার মুছুন">✕</button>
         <div class="spacer"></div>
         <button class="btn btn-whatsapp btn-sm" onclick="openCustomerCampaignQueue()" title="ফিল্টার করা কাস্টমারদের একসাথে বার্তা পাঠান">📣 ক্যাম্পেইন কিউ</button>
-        <button class="btn btn-success btn-sm" onclick="exportCustomersCSV()" title="CSV ডাউনলোড">📥 CSV</button>
+        <button class="btn btn-success btn-sm" onclick="exportCustomersCSV()" title="এক্সপোর্ট">📥 এক্সপোর্ট</button>
         <button class="btn btn-ghost btn-sm" onclick="exportAllVCards()" title="সব কাস্টমার Contact ফাইল ডাউনলোড">📇 সব vCard</button>
         <div id="custStatsBadge" style="font-size:13px;color:var(--text2)"></div>
       </div>
@@ -1132,7 +1131,7 @@
           <option value="all">সব</option>
         </select>
         <button class="btn btn-whatsapp btn-sm" onclick="openDueReminderQueue()">📱 রিমাইন্ডার কিউ</button>
-        <button class="btn btn-success btn-sm" onclick="exportDueCSV()">📥 CSV</button>
+        <button class="btn btn-success btn-sm" onclick="exportDueCSV()">📥 এক্সপোর্ট</button>
       </div>
       <div class="table-wrap"><table>
         <thead><tr><th>বিল আইডি</th><th>কাস্টমার</th><th class="hide-xs">ফোন</th><th>মোট বিল</th><th class="hide-xs">জমা</th><th>বাকি</th><th>বয়স</th><th>একশন</th></tr></thead>
@@ -1153,7 +1152,7 @@
         <input type="date" id="expFrom" onchange="renderExp()" title="শুরুর তারিখ">
         <input type="date" id="expTo" onchange="renderExp()" title="শেষ তারিখ">
         <div class="spacer"></div>
-        <button class="btn btn-success btn-sm" onclick="exportExpensesCSV()">📥 CSV</button>
+        <button class="btn btn-success btn-sm" onclick="exportExpensesCSV()">📥 এক্সপোর্ট</button>
         <button class="btn btn-primary" onclick="openExpModal()">➕ খরচ যোগ</button>
       </div>
       <div class="stat-grid" id="expStats"></div>
@@ -1181,7 +1180,7 @@
         <div class="spacer"></div>
         <button class="btn btn-ghost btn-sm" onclick="openCashbookMonthlySummary()">📊 মাসিক সারাংশ</button>
         <button class="btn btn-primary" onclick="openCashbookEntryModal()">➕ এন্ট্রি যোগ করুন</button>
-        <button class="btn btn-ghost btn-sm" onclick="exportCashbookCSV()">📥 CSV</button>
+        <button class="btn btn-ghost btn-sm" onclick="exportCashbookCSV()">📥 এক্সপোর্ট</button>
       </div>
       <div class="table-wrap"><table>
         <thead><tr><th>সময়</th><th>বিবরণ</th><th>ধরন</th><th>পরিমাণ</th><th class="hide-xs">ব্যালেন্স</th><th>একশন</th></tr></thead>
@@ -1232,7 +1231,7 @@
         <select id="attStaffFilter" onchange="renderAttendance()"><option value="">সব স্টাফ</option></select>
         <div class="spacer"></div>
         <button class="btn btn-warn btn-sm" onclick="openManualAttendanceModal()">➕ ম্যানুয়াল এন্ট্রি</button>
-        <button class="btn btn-success btn-sm" onclick="exportAttendanceCSV()">📥 CSV ডাউনলোড</button>
+        <button class="btn btn-success btn-sm" onclick="exportAttendanceCSV()">📥 এক্সপোর্ট</button>
       </div>
       <div class="table-wrap"><table>
         <thead><tr><th>স্টাফ</th><th>তারিখ</th><th>চেক-ইন</th><th>চেক-আউট</th><th>মোট সময়</th><th class="hide-xs">নোট</th><th>একশন</th></tr></thead>
@@ -1288,7 +1287,7 @@
         <div class="spacer"></div>
         <button class="btn btn-warn btn-sm" onclick="openAdvanceModal()">💰 অগ্রিম বেতন দিন</button>
         <button class="btn btn-success btn-sm" onclick="bulkMarkPayrollPaid()">✅ সব বাকি পরিশোধ করুন</button>
-        <button class="btn btn-success btn-sm" onclick="exportPayrollCSV()">📥 CSV ডাউনলোড</button>
+        <button class="btn btn-success btn-sm" onclick="exportPayrollCSV()">📥 এক্সপোর্ট</button>
       </div>
       <div class="table-wrap"><table>
         <thead><tr><th>স্টাফ</th><th>মাস</th><th>বেতন</th><th>স্ট্যাটাস</th><th class="hide-xs">পরিশোধের তারিখ</th><th>একশন</th></tr></thead>
@@ -1752,6 +1751,7 @@
 <script src="js/36-demo-data.js"></script>
 <script src="js/34-app-start.js"></script>
 <script src="js/38-admin-icons.js"></script>
+<script src="js/39-export.js"></script>
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 

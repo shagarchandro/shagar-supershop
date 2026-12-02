@@ -304,14 +304,7 @@ function exportDueCSV(){
     const ageDays=Math.floor((Date.now()-new Date(s.time).getTime())/86400000);
     rows.push([s.id,s.custName,s.custPhone||'',s.total.toFixed(2),s.paidAmount.toFixed(2),s.dueAmount.toFixed(2),s.dueAmount>0?ageDays:'']);
   });
-  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`Due-${today()}.csv`;
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  toast('📥 CSV ডাউনলোড হচ্ছে...','success');
+  _exportRows(rows,{file:`Due-${today()}`,title:'বাকি তালিকা',sum:['মোট বিল','জমা','বাকি']});
 }
 
 function openCollectDueModal(saleId){
@@ -474,34 +467,30 @@ function _getFilteredSalesList(){
     (!branch||s.branchId===branch)
   );
 }
+function _salesExportRows(list){
+  const rows=[['বিল ID','তারিখ','সময়','কাস্টমার','ফোন','পেমেন্ট','ধরন','অবস্থা','সাবটোটাল','ছাড়','ট্যাক্স','মোট','জমা','বাকি','রিফান্ড','বিক্রেতা','শাখা']];
+  list.forEach(s=>{
+    const st=invoiceStatus(s),due=+s.dueAmount||0;
+    const paid=due>0?(+s.paidAmount||0):(st.tone==='ok'?(+s.total||0):0);
+    rows.push([s.id,localDate(s.time),new Date(s.time).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}),
+      s.custName||'সাধারণ কাস্টমার',s.custPhone||'',s.payment||'',s.type==='online'?'অনলাইন':'দোকান',st.text,
+      (+s.subtotal||0).toFixed(2),(+s.discount||0).toFixed(2),(+s.tax||0).toFixed(2),(+s.total||0).toFixed(2),
+      paid.toFixed(2),due.toFixed(2),(+s.refundAmount||0).toFixed(2),s.staffName||'',s.branchName||'']);
+  });
+  return rows;
+}
+function _salesExportOpts(list){
+  const by={};
+  list.forEach(s=>{const k=s.payment||'অজানা';const o=by[k]||(by[k]={n:0,t:0,d:0});o.n++;o.t+=+s.total||0;o.d+=+s.dueAmount||0;});
+  const pay=[['পেমেন্ট','বিল সংখ্যা','মোট','বাকি'],...Object.entries(by).sort((a,b)=>b[1].t-a[1].t).map(([k,o])=>[k,o.n,o.t.toFixed(2),o.d.toFixed(2)])];
+  return {file:`Sales-Report-${today()}`,title:'বিক্রয় রিপোর্ট',sheet:'বিক্রয়',sum:['সাবটোটাল','ছাড়','ট্যাক্স','মোট','জমা','বাকি','রিফান্ড'],
+    extra:[{name:'পেমেন্ট অনুযায়ী',title:'পেমেন্ট অনুযায়ী বিক্রয়',rows:pay,sum:['বিল সংখ্যা','মোট','বাকি']}]};
+}
 function exportCSV(){
   const list=_getFilteredSalesList();
-  if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
-  const rows=[['ID','কাস্টমার','পেমেন্ট','ধরন','মোট','তারিখ']];
-  list.forEach(s=>rows.push([s.id,s.custName||'সাধারণ',s.payment||'',s.type,s.total.toFixed(2),localDate(s.time)]));
-  _downloadCSV(rows,`sales_${today()}.csv`);
-  toast('CSV ডাউনলোড হচ্ছে 📥');
+  _exportRows(_salesExportRows(list),_salesExportOpts(list),'csv');
 }
 function exportSalesExcel(){
-  if(typeof XLSX==='undefined'){toast('Excel লাইব্রেরি লোড হয়নি, ইন্টারনেট চেক করুন','danger');return;}
   const list=_getFilteredSalesList();
-  if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
-  const rows=list.map(s=>({
-    'বিল ID':s.id,
-    'কাস্টমার':s.custName||'সাধারণ',
-    'ফোন':s.custPhone||'',
-    'পেমেন্ট':s.payment||'',
-    'ধরন':s.type,
-    'মোট':s.total,
-    'বাকি':s.dueAmount||0,
-    'তারিখ':localDate(s.time),
-    'সময়':new Date(s.time).toLocaleTimeString('bn-BD')
-  }));
-  const ws=XLSX.utils.json_to_sheet(rows);
-  ws['!cols']=[{wch:16},{wch:18},{wch:14},{wch:14},{wch:10},{wch:12},{wch:10},{wch:12},{wch:10}];
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,'বিক্রয় রিপোর্ট');
-  XLSX.writeFile(wb,`Sales-Report-${today()}.xlsx`);
-  toast('📊 Excel ডাউনলোড হচ্ছে...','success');
-  logActivity('📊','সেলস রিপোর্ট এক্সপোর্ট','Excel ফরম্যাটে ডাউনলোড করা হয়েছে');
+  _exportRows(_salesExportRows(list),_salesExportOpts(list),'xlsx');
 }

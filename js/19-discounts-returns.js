@@ -353,10 +353,9 @@ function exportProductsCSV(){
   const rows=[['নাম','ক্যাটাগরি','বিক্রয়দাম','ক্রয়দাম','স্টক','একক','বারকোড']];
   DB.products.forEach(p=>{
     const cat=DB.cats.find(c=>c.id===p.cat);
-    rows.push([p.name,cat?.name||'',p.price,p.cost||0,p.stock,p.unit||'পিস',p.barcode||'']);
+    rows.push([p.name,cat?.name||'',(+p.price||0).toFixed(2),(+p.cost||0).toFixed(2),p.stock,p.unit||'পিস',p.barcode||'']);
   });
-  _downloadCSV(rows,`Products-${today()}.csv`);
-  toast('📤 CSV ডাউনলোড হচ্ছে');
+  _exportRows(rows,{file:`Products-${today()}`,title:'পণ্য তালিকা'});
 }
 
 // ══════════════════════════════════════

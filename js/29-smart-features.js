@@ -43,15 +43,8 @@ function exportCustomersCSV(){
   const list=window._custList||[];
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
   const rows=[['নাম','ফোন','ইমেইল','মোট অর্ডার','মোট খরচ','টায়ার','শেষ অর্ডার']];
-  list.forEach(c=>rows.push([c.name,c.phone||'',c.email||'',c.orders,c.spent.toFixed(2),getCustomerTier(c.spent).name,c.last?localDate(c.last):'']));
-  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`Customers-${today()}.csv`;
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  toast('📥 CSV ডাউনলোড হচ্ছে...','success');
+  list.forEach(c=>rows.push([c.name,c.phone||'',c.email||'',c.orders,(+c.spent||0).toFixed(2),getCustomerTier(c.spent).name,c.last?localDate(c.last):'']));
+  _exportRows(rows,{file:`Customers-${today()}`,title:'কাস্টমার তালিকা',sum:['মোট অর্ডার','মোট খরচ']});
 }
 function exportAllVCards(){
   const list=(window._custList||[]).filter(c=>c.phone);

@@ -144,12 +144,12 @@ function exportCashbookCSV(){
     type:'in',amount:s.paidAmount||s.total,desc:`POS — ${s.id}`,time:s.time
   }));
   const all=[...posEntries,...entries].sort((a,b)=>new Date(a.time)-new Date(b.time));
-  const rows=[['সময়','বিবরণ','ধরন','পরিমাণ'],...all.map(e=>[
-    new Date(e.time).toLocaleTimeString('bn-BD'),e.desc,e.type==='in'?'আয়':'ব্যয়',e.amount
-  ])];
   if(!all.length){toast('এই তারিখে কোনো লেনদেন নেই','warn');return;}
-  _downloadCSV(rows,`Cashbook-${dateFilter}.csv`);
-  toast('📥 ক্যাশবুক CSV ডাউনলোড হচ্ছে');
+  const rows=[['সময়','বিবরণ','আয়','ব্যয়'],...all.map(e=>[
+    new Date(e.time).toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'}),e.desc,
+    e.type==='in'?(+e.amount||0).toFixed(2):'',e.type==='in'?'':(+e.amount||0).toFixed(2)
+  ])];
+  _exportRows(rows,{file:`Cashbook-${dateFilter}`,title:`ক্যাশবুক — ${dateFilter}`,sum:['আয়','ব্যয়']});
 }
 
 // ══════════════════════════════════════

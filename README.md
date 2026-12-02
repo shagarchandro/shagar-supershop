@@ -102,5 +102,6 @@ js/
   36-demo-data.js           # ডেমো ক্যাটাগরি ও পণ্য
   37-reviews.js             # ক্রেতার রিভিউ ও অ্যাডমিন রিভিউ পেজ
   38-admin-icons.js         # অ্যাডমিন প্যানেলের SVG আইকন (Lucide, ISC)
+  39-export.js              # Excel (.xlsx) ও CSV এক্সপোর্ট ইঞ্জিন (লাইব্রেরি ছাড়া)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

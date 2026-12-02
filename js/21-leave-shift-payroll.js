@@ -542,14 +542,7 @@ function exportPayrollCSV(){
   const list=DB.payroll.filter(p=>p.month===month);
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
   const rows=[['স্টাফ','মাস','বেতন','স্ট্যাটাস','পরিশোধের তারিখ']];
-  list.forEach(p=>rows.push([p.staffName,p.month,p.amount,p.status==='paid'?'পরিশোধিত':'বাকি',p.paidDate?new Date(p.paidDate).toLocaleDateString('bn-BD'):'']));
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`Payroll-${month}.csv`;
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  toast('📥 CSV ডাউনলোড হচ্ছে...','success');
+  list.forEach(p=>rows.push([p.staffName,p.month,(+p.amount||0).toFixed(2),p.status==='paid'?'পরিশোধিত':'বাকি',p.paidDate?localDate(p.paidDate):'']));
+  _exportRows(rows,{file:`Payroll-${month}`,title:`বেতন তালিকা — ${month}`,sum:['বেতন']});
 }
 

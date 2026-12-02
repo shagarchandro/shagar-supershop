@@ -105,21 +105,6 @@ function applyBulkOrderStatus(){
     renderOrders();realtimeUpdate();
   });
 }
-// ══════════════════════════════════════
-//  📥 SHARED CSV DOWNLOAD HELPER
-//  Ensures proper UTF-8 BOM (Bangla shows correctly in Excel) + correct
-//  field escaping (commas/quotes in names won't break columns) + no data-URI
-//  length limits (uses Blob so large exports never get truncated).
-// ══════════════════════════════════════
-function _downloadCSV(rows,filename){
-  const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=filename;
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{try{document.body.removeChild(a);}catch(e){}URL.revokeObjectURL(url);},1500);
-}
 function exportOrdersCSV(){
   const q=($('ordSearch')||{value:''}).value.toLowerCase();
   const st=($('ordStatus')||{value:''}).value;
@@ -130,16 +115,9 @@ function exportOrdersCSV(){
     (!st||o.status===st)&&(!from||localDate(o.time)>=from)&&(!to||localDate(o.time)<=to)
   );
   if(!list.length){toast('কোনো ডেটা নেই','warn');return;}
-  const rows=[['অর্ডার ID','কাস্টমার','ফোন','মোট','স্ট্যাটাস','তারিখ']];
-  list.forEach(o=>rows.push([o.id,o.custName,o.custPhone||'',o.total.toFixed(2),o.status,localDate(o.time)]));
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=`Orders-${today()}.csv`;
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{document.body.removeChild(a);URL.revokeObjectURL(url);},1000);
-  toast('📥 CSV ডাউনলোড হচ্ছে...','success');
+  const rows=[['অর্ডার ID','তারিখ','কাস্টমার','ফোন','পণ্য সংখ্যা','পেমেন্ট','স্ট্যাটাস','মোট']];
+  list.forEach(o=>rows.push([o.id,localDate(o.time),o.custName,o.custPhone||'',(o.items||[]).length,o.payment||'',o.status,(+o.total||0).toFixed(2)]));
+  _exportRows(rows,{file:`Orders-${today()}`,title:'অর্ডার তালিকা',sum:['মোট']});
 }
 
 function deleteOrder(id){
