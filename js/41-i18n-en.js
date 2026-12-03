@@ -2505,4 +2505,7 @@ window.I18N_EN={"অগ্রিম দেওয়া হয়েছে":"Adva
 "আপনার অর্ডার ডেলিভারির পথে আছে":"Your order is on the way",
 "অর্ডার পৌঁছে গেছে, ধন্যবাদ!":"Order delivered, thank you!",
 "আপনার সাম্প্রতিক অর্ডার":"Your recent orders",
-"অর্ডার নিয়ে সাহায্য লাগবে?":"Need help with your order?"};
+"অর্ডার নিয়ে সাহায্য লাগবে?":"Need help with your order?",
+"সাম্প্রতিক সার্চ":"Recent searches",
+"জনপ্রিয় ক্যাটাগরি":"Popular categories",
+"আপনি সম্প্রতি দেখেছেন":"Recently viewed"};

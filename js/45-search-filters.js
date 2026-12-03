@@ -302,6 +302,78 @@ function pvThumb(btn){
 document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG') e.target.classList.add('x');},true);
 document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG') e.target.classList.add('x');},true);
 
+// ── v28: সাম্প্রতিক সার্চ, দামের প্রিসেট, ফলাফলের সংখ্যা, সাম্প্রতিক দেখা পণ্য ──
+function _lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'[]')||[];}catch(e){return [];}}
+function _lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+(function(){
+  const rq=()=>_lsGet('ss_recent_q');
+  const oss=window.onStoreSearch;
+  window.onStoreSearch=function(){
+    const q=(($('shopSearch')||{}).value||'').trim();
+    if(q.length>=2) _lsSet('ss_recent_q',[q,...rq().filter(x=>x!==q)].slice(0,6));
+    return oss.apply(this,arguments);
+  };
+  const ss=window.showSuggestions;
+  window.showSuggestions=function(){
+    const q=(($('shopSearch')||{}).value||'').trim(),box=$('sugBox');
+    if(q.length>=2||!box) return ss.apply(this,arguments);
+    const rec=rq(),cats=(window.shopCats?shopCats():[]).slice(0,6);
+    if(!rec.length&&!cats.length){hideSuggestions();return;}
+    _sugItems=[];_sugIdx=-1;
+    box.innerHTML=(rec.length?`<div class="sug-hint">সাম্প্রতিক সার্চ <button type="button" class="sug-clear" onclick="_lsSet('ss_recent_q',[]);hideSuggestions()">মুছুন</button></div><div class="sug-chips">${rec.map(x=>`<button type="button" data-q="${_esc(x)}">🕘 ${_esc(x)}</button>`).join('')}</div>`:'')+
+      (cats.length?`<div class="sug-hint">জনপ্রিয় ক্যাটাগরি</div><div class="sug-chips">${cats.map(c=>`<button type="button" data-c="${_esc(c.id)}">${_esc(c.icon||'🏷️')} ${_esc(c.name)}</button>`).join('')}</div>`:'');
+    box.hidden=false;$('shopSearch').setAttribute('aria-expanded','true');_placeSug();
+    box.querySelectorAll('button[data-q]').forEach(b=>b.onclick=()=>{$('shopSearch').value=b.dataset.q;hideSuggestions();onStoreSearch();});
+    box.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hideSuggestions();openHomeCat(b.dataset.c);});
+  };
+  // ফিল্টার: দামের প্রিসেট ও লাইভ সংখ্যা
+  const ofm=window.openFilterModal;
+  window.openFilterModal=function(){
+    const r=ofm.apply(this,arguments);
+    try{
+      const fp=document.querySelector('#modalBody .flt-price');
+      if(fp){
+        const P=[[0,100],[100,500],[500,2000],[2000,'']];
+        fp.insertAdjacentHTML('beforebegin',`<div class="flt-presets">${P.map(([a,b])=>`<button type="button" data-a="${a}" data-b="${b}">${b===''?`${_money(a)}+`:`${_money(a)} – ${_money(b)}`}</button>`).join('')}</div>`);
+        document.querySelectorAll('.flt-presets button').forEach(bt=>bt.onclick=()=>{$('fl_min').value=bt.dataset.a;$('fl_max').value=bt.dataset.b;fltCount();});
+      }
+      document.querySelector('#modalBody .flt').addEventListener('input',fltCount);
+      document.querySelector('#modalBody .flt').addEventListener('change',fltCount);
+      fltCount();
+    }catch(e){console.error(e);}
+    return r;
+  };
+  // সাম্প্রতিক দেখা পণ্য
+  const opq=window.openProductQuickView;
+  window.openProductQuickView=function(pid){
+    const before=_lsGet('ss_recent_view').filter(x=>x!==pid&&DB.products.some(p=>p.id===x&&shopVisible(p))).slice(0,6);
+    const r=opq.apply(this,arguments);
+    try{
+      const p=DB.products.find(x=>x.id===pid);
+      if(!shopVisible(p)) return r;
+      _lsSet('ss_recent_view',[pid,...before].slice(0,8));
+      const shown=new Set([...document.querySelectorAll('#modalBody .pv-related button[data-id]')].map(b=>b.dataset.id));
+      const rv=before.filter(x=>!shown.has(x)).slice(0,4);
+      if(rv.length){
+        const pic=x=>x.img?`<img src="${_esc(x.img)}" alt="" loading="lazy">`:`<span>${_esc(x.icon||'📦')}</span>`;
+        $('modalBody').insertAdjacentHTML('beforeend',`<section class="pv-related pv-recent"><h4>আপনি সম্প্রতি দেখেছেন</h4><div>${rv.map(id=>DB.products.find(x=>x.id===id)).map(x=>`<button type="button" style="--tint:${_tint(x.cat)}" data-id="${_esc(x.id)}" onclick="openProductQuickView(this.dataset.id)"><i>${pic(x)}</i><span>${_esc(x.name)}</span><b>${_money(x.price)}</b></button>`).join('')}</div></section>`);
+      }
+    }catch(e){console.error(e);}
+    return r;
+  };
+})();
+function fltCount(){
+  const btn=document.querySelector('#modalFooter .btn-primary');if(!btn) return;
+  const v=id=>($(id)||{value:''}).value.trim();
+  const br=document.querySelector('input[name=fl_brand]:checked');
+  const saved={...shopFilters};
+  Object.assign(shopFilters,{min:v('fl_min'),max:v('fl_max'),brand:br?br.value:'',disc:!!($('fl_disc')||{}).checked,stock:!!($('fl_stock')||{}).checked,rating:!!($('fl_rating')||{}).checked});
+  if(shopFilters.min!==''&&shopFilters.max!==''&&+shopFilters.min>+shopFilters.max){const t=shopFilters.min;shopFilters.min=shopFilters.max;shopFilters.max=t;}
+  let n=0;try{n=shopProducts().filter(shopExtraFilter).length;}catch(e){}
+  Object.assign(shopFilters,saved);
+  btn.textContent=window.LANG==='en'?`Show ${n} products`:`${n}টি পণ্য দেখান`;
+}
+
 // ── শুরু ──
 buildSearchUi();buildFilterUi();
 document.addEventListener('DOMContentLoaded',()=>{setTimeout(openFromHash,400);});
