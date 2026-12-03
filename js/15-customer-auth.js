@@ -95,7 +95,7 @@ function refreshFooterAuthLinks(){
   const authLinks=currentCust
     ?item('showMyOrders()','আমার অর্ডার')+item('openWishlist()','উইশলিস্ট')+item('doCustLogout()','লগআউট')
     :item("showCustAuth('login')",'লগইন')+item("showCustAuth('reg')",'রেজিস্টার')+item('openWishlist()','উইশলিস্ট');
-  fq.innerHTML=item('goStoreHome()','দোকান')+item('openReviewsPage()','ক্রেতার রিভিউ')+item('event.stopPropagation();toggleCart()','কার্ট')+authLinks+extras;
+  fq.innerHTML=item('goStoreHome()','দোকান')+item('openReviewsPage()','ক্রেতার রিভিউ')+item('event.stopPropagation();toggleCart()','কার্ট')+item('openTrackOrder()','অর্ডার ট্র্যাক করুন')+authLinks+extras;
 }
 function showCustMenu(){
   const dd=$('custDropdown');
@@ -119,17 +119,6 @@ function doCustLogout(){currentCust=null;updateCustUI();closeCustDropdown();toas
 function showMyOrders(){
   const orders=currentCust?DB.orders.filter(o=>o.custPhone===currentCust.phone||o.custName===currentCust.name):[];
   const html=orders.length?orders.map(o=>{
-    const stage=o.courierStatus||'Pending';
-    const stageIdx=COURIER_STAGES.indexOf(stage);
-    const trackingHtml=o.status==='Cancelled'?`<div style="text-align:center;padding:8px;color:var(--danger);font-size:12px;font-weight:600">❌ অর্ডারটি বাতিল করা হয়েছে</div>`:`
-      <div class="courier-status-track" style="margin:10px 0">
-        ${COURIER_STAGES.map((s,i)=>`
-          <div class="cst-step ${i<stageIdx?'done':i===stageIdx?'active':''}">
-            <div class="cst-dot">${i<stageIdx?'✓':COURIER_ICONS[s]}</div>
-            <div class="cst-label">${s==='Pending'?'অপেক্ষমান':s==='Processing'?'প্রসেসিং':s==='Shipped'?'পাঠানো হয়েছে':'ডেলিভার্ড'}</div>
-          </div>`).join('')}
-      </div>
-      ${o.courierService?`<div style="font-size:11px;color:var(--text2);text-align:center;margin-bottom:6px">🚚 ${o.courierService}${o.courierTrackingNo?` • ট্র্যাকিং: <b style="color:var(--text)">${o.courierTrackingNo}</b>`:''}</div>`:''}`;
     return`
     <div class="order-history-item">
       <div class="oh-header">
@@ -137,7 +126,9 @@ function showMyOrders(){
         ${statusBadge(o.status)}
       </div>
       <div style="font-size:12px;color:var(--text2);margin-bottom:6px">${new Date(o.time).toLocaleString('bn-BD')} • ${o.items.length}টি পণ্য</div>
-      ${trackingHtml}
+      ${trackerHtml(o)}
+      ${o.address?`<div class="oh-meta"><span>📍</span><span data-no-i18n>${_esc(o.address)}</span></div>`:''}
+      ${o.slot||o.payMethod?`<div class="oh-meta"><span>🕐</span><span>${_esc(o.slot||'')}${o.slot&&o.payMethod?' · ':''}${o.payMethod?_esc(payLabel(o.payMethod)):''}</span></div>`:''}
       ${o.items.map(i=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid var(--border)"><span>${i.name} ×${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}
       <div class="oh-header" style="margin-top:8px;margin-bottom:0"><span style="font-size:12px;color:var(--text2)">মোট</span><span class="oh-total">${fmt(o.total)}</span></div>
       <div style="display:flex;gap:6px;margin-top:10px">

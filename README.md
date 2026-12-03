@@ -62,6 +62,10 @@ css/
   25-admin.css
   26-dialogs.css            # টোস্ট, কনফার্ম ও লগআউট ডায়ালগ
   27-notifications.css     # নোটিফিকেশন বেল ও প্যানেল
+  28-home-sections.css     # হোমের নতুন সেকশন
+  29-mobile-nav.css        # মোবাইলের নিচের নেভিগেশন
+  30-checkout.css          # চেকআউট ফর্ম ও অর্ডার ট্র্যাকার
+  31-search-filters.css    # সার্চ সাজেশন, ফিল্টার, ভ্যারিয়েন্ট, স্কেলেটন
   splash.css
 js/
   01-data-store.js
@@ -105,5 +109,9 @@ js/
   39-export.js              # Excel (.xlsx) ও CSV এক্সপোর্ট ইঞ্জিন (লাইব্রেরি ছাড়া)
   40-i18n.js                # বাংলা ⇄ English ভাষা ইঞ্জিন
   41-i18n-en.js             # ইংরেজি অভিধান (শুধু English মোডে লোড হয়)
+  42-home-sections.js       # হোমের নতুন সেকশন (ডিল, কম্বো, নতুন, FAQ ইত্যাদি)
+  43-mobile-nav.js          # মোবাইলের নিচের নেভিগেশন
+  44-checkout-tracking.js   # চেকআউট (ঠিকানা, সময়, পেমেন্ট) ও অর্ডার ট্র্যাকিং
+  45-search-filters.js      # সার্চ সাজেশন, ভয়েস, ফিল্টার, ভ্যারিয়েন্ট, শেয়ার লিংক
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

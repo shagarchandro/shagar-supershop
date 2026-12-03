@@ -1,0 +1,45 @@
+/* ══ চেকআউট ও ট্র্যাকিং ══ */
+.chk{display:flex;flex-direction:column;gap:8px}
+.chk[hidden]{display:none}
+.chk textarea,.chk input[type=text],.chk select{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:12px;font-family:inherit;font-size:13px}
+.chk textarea{resize:vertical;min-height:58px}
+.chk textarea.chk-bad{border-color:var(--danger,#d32f2f);box-shadow:0 0 0 3px rgba(211,47,47,.18)}
+.chk-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk-row label{display:grid;gap:4px;font-size:11.5px;color:var(--text2)}
+.chk select{height:44px}
+.chk-pay{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:0;padding:0;min-width:0}
+.chk-pay legend{margin-bottom:6px;padding:0;font-size:11.5px;color:var(--text2)}
+.chk-pm{position:relative;display:block;cursor:pointer}
+.chk-pm input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chk-pm span{display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;padding:8px 4px;border:1.5px solid var(--border);border-radius:12px;background:var(--card2);font-size:11.5px;font-weight:600;text-align:center;line-height:1.3}
+.chk-pm i{font-style:normal;font-size:18px}
+.chk-pm input:checked+span{border-color:var(--leaf,#0a7d43);background:color-mix(in srgb,var(--leaf,#0a7d43) 12%,var(--card2));color:var(--leaf,#0a7d43)}
+.chk-pm input:focus-visible+span{outline:3px solid var(--leaf,#0a7d43);outline-offset:1px}
+.chk-hint{margin:-2px 0 6px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--leaf,#0a7d43) 12%,transparent);color:var(--leaf,#0a7d43);font-size:12px;font-weight:600}
+.chk-hint[hidden]{display:none}
+#cartSidebar .cart-form{max-height:none}
+
+/* ট্র্যাকার */
+.trk{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:12px 0 4px;padding:0}
+.trk li{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 3px;text-align:center}
+.trk li::after{content:'';position:absolute;top:15px;left:calc(50% + 17px);right:calc(-50% + 17px);height:3px;border-radius:2px;background:var(--border)}
+.trk li:last-child::after{display:none}
+.trk li.done::after{background:var(--success,#0a7d43)}
+.trk-dot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--card2);font-size:14px;color:var(--text2);z-index:1}
+.trk li.done .trk-dot{background:var(--success,#0a7d43);border-color:var(--success,#0a7d43);color:#fff;font-weight:700}
+.trk li.active .trk-dot{border-color:var(--leaf,#0a7d43);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--leaf,#0a7d43) 22%,transparent);color:var(--text);animation:trkpulse 2s ease-in-out infinite}
+.trk li b{font-size:11.5px;line-height:1.3}
+.trk li:not(.done):not(.active) b{color:var(--text2);font-weight:500}
+.trk small{min-height:14px;font-size:10px;line-height:1.3;color:var(--text2)}
+.trk-note{margin-top:8px;font-size:12px;color:var(--text2)}
+.trk-cancel{padding:12px;border-radius:12px;background:rgba(211,47,47,.12);color:var(--danger,#d32f2f);font-size:13px;font-weight:600;text-align:center}
+.trk-card{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card2)}
+.trk-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.track-box{margin-top:12px;padding-top:6px;border-top:1px dashed var(--border)}
+@keyframes trkpulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--leaf,#0a7d43) 8%,transparent)}}
+@media(prefers-reduced-motion:reduce){.trk li.active .trk-dot{animation:none}}
+@media(max-width:380px){.chk-pay{grid-template-columns:1fr}.chk-pm span{flex-direction:row;justify-content:flex-start;padding:10px 12px}}
+.oh-meta{display:flex;gap:8px;margin:2px 0 6px;font-size:12px;color:var(--text2)}
+/* কার্টের ফুটার লম্বা হলে নিজে স্ক্রল করবে, পণ্যের তালিকা চাপা পড়বে না */
+#cartSidebar .cart-items{min-height:104px}
+#cartSidebar .cart-footer{max-height:64dvh;overflow-y:auto;overscroll-behavior:contain}

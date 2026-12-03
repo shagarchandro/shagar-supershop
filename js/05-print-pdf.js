@@ -31,6 +31,7 @@ function buildReceipt(sale){
   <div class="print-row"><span>সাবটোটাল</span><span>${fmt(sale.subtotal)}</span></div>
   ${sale.discount&&sale.discount>0?`<div class="print-row"><span>ছাড়</span><span>- ${fmt(sale.discount)}</span></div>`:''}
   <div class="print-row"><span>ট্যাক্স (${taxRate()}%)</span><span>${fmt(sale.tax)}</span></div>
+  ${sale.deliveryCharge!=null?`<div class="print-row"><span>ডেলিভারি চার্জ</span><span>${sale.deliveryCharge?fmt(sale.deliveryCharge):'ফ্রি'}</span></div>`:''}
   <div class="print-row total-row bold"><span>সর্বমোট</span><span>${fmt(sale.total)}</span></div>
   ${sale.dueAmount>0?`
   <div class="print-row"><span>জমা দিয়েছেন</span><span>${fmt(sale.paidAmount)}</span></div>
@@ -117,10 +118,10 @@ function _buildInvoiceHTMLRaw(sale){
   const when=new Date(sale.time);
   const valid=!isNaN(when);
   const items=sale.items||[];
-  const subtotal=+sale.subtotal||0,discount=+sale.discount||0,tax=+sale.tax||0,total=+sale.total||0;
+  const subtotal=+sale.subtotal||0,discount=+sale.discount||0,tax=+sale.tax||0,total=+sale.total||0,delivery=+sale.deliveryCharge||0;
   // হার ও ধরন বিলের নিজের হিসাব থেকে, যাতে পরে সেটিংস বদলালেও পুরনো বিল ঠিক থাকে
-  const taxIncluded=tax>0&&Math.abs(subtotal-discount-total)<0.01;
-  const taxBase=taxIncluded?total-tax:subtotal-discount;
+  const taxIncluded=tax>0&&Math.abs(subtotal-discount-(total-delivery))<0.01;
+  const taxBase=taxIncluded?total-delivery-tax:subtotal-discount;
   const rate=taxBase>0?Math.round(tax/taxBase*10000)/100:0;
   const st=invoiceStatus(sale);
   const due=+sale.dueAmount||0;
@@ -249,13 +250,14 @@ footer small{display:block;font-size:10px;color:#8aa093}
     ${cur==='৳'?`<div class="words"><span>কথায়</span>${takaInWords(total)}</div>`:''}
     <div class="extra"><p><span>মোট পণ্য</span> ${items.length} ধরনের</p>
       ${split?`${sale.splitCash>0?line('নগদ',cur+(+sale.splitCash).toFixed(2)):''}${sale.splitMobile>0?line('মোবাইল ব্যাংকিং',cur+(+sale.splitMobile).toFixed(2)):''}`:''}
-      ${line('কুপন',sale.couponCode)}${line('নোট',sale.note)}</div>
+      ${line('কুপন',sale.couponCode)}${line('ডেলিভারির সময়',sale.slot)}${line('পেমেন্ট',sale.payMethod?payLabel(sale.payMethod):'')}${line('নোট',sale.note)}</div>
     ${due>0&&history.length?`<div class="extra"><h3>জমার হিসাব</h3>${history.slice(-5).map(h=>`<p><span>${new Date(h.time).toLocaleDateString('bn-BD')}</span> ${money(h.amount)}</p>`).join('')}</div>`:''}
   </div>
   <div class="totals">
     ${row('সাবটোটাল',money(subtotal))}
     ${discount>0?row('ছাড়','− '+money(discount)):''}
     ${row(`${taxIncluded?'ভ্যাট (দামের ভেতরে)':'ট্যাক্স'}${rate?` ${rate}%`:''}`,money(tax))}
+    ${sale.deliveryCharge!=null?row('ডেলিভারি চার্জ',delivery?money(delivery):'ফ্রি'):''}
     ${row('সর্বমোট',money(total),'grand')}
     ${paid!==null?row('পরিশোধ',money(paid),'paid'):''}
     ${due>0?row('বাকি',money(due),'due'):''}

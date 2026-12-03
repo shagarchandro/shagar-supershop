@@ -1,0 +1,26 @@
+/* ══ মোবাইলের নিচের নেভিগেশন ══ */
+#mobNav{display:none}
+@media(max-width:760px){
+  body:not(.admin-mode):has(#shopPanel.active) #mobNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:330;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--border);box-shadow:0 -6px 22px -10px rgba(0,0,0,.35)}
+  body:not(.admin-mode):has(#shopPanel.active){padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  #mobNav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 2px 4px;border:0;border-radius:14px;background:none;color:var(--text2);font:inherit;font-size:11px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #mobNav .mn-ic{position:relative;display:grid;place-items:center;width:48px;height:28px;border-radius:99px;transition:background .2s}
+  #mobNav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  #mobNav button.on{color:var(--leaf,#0a7d43)}
+  #mobNav button.on .mn-ic{background:color-mix(in srgb,var(--leaf,#0a7d43) 16%,transparent)}
+  #mobNav button.on svg{stroke-width:2.3}
+  #mobNav button:active .mn-ic{background:color-mix(in srgb,var(--leaf,#0a7d43) 22%,transparent)}
+  #mobNav button:focus-visible{outline:3px solid var(--leaf,#0a7d43);outline-offset:-3px}
+  #mobNav i[id]{position:absolute;top:-4px;right:2px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--card);border-radius:99px;background:var(--cta,#c64f08);color:#fff;font-size:10px;font-style:normal;font-weight:700;line-height:1}
+  #mobNav i[hidden]{display:none}
+  /* ভাসমান কার্ট: নিচের মেনুর উপরে */
+  body:not(.admin-mode):has(#shopPanel.active) #floatCart:not(.has-items){display:none}
+  body:not(.admin-mode):has(#shopPanel.active) #floatCart.has-items{bottom:calc(74px + env(safe-area-inset-bottom))}
+  body:not(.admin-mode):has(#shopPanel.active) #backToTopBtn{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:not(.admin-mode):has(#floatCart.has-items) #backToTopBtn{bottom:calc(148px + env(safe-area-inset-bottom))}
+}
+.mob-me p{margin-bottom:8px;font-size:13px;color:var(--text2)}
+.mob-me-row{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 4px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.mob-me-row i{margin-left:auto;font-style:normal;color:var(--text2)}
+.mob-me-row:last-child{border-bottom:0;color:var(--danger,#d32f2f)}
+@media print{#mobNav{display:none!important}}

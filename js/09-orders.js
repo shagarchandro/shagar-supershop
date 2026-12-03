@@ -143,6 +143,7 @@ function a4OrderById(id){const o=getOrderForPrint(id);if(o)printA4Invoice(o);}
 function updateOrderStatus(id,status){
   const o=DB.orders.find(x=>x.id===id);if(!o)return;
   o.status=status;
+  if(typeof syncCourierWithStatus==='function') syncCourierWithStatus(o);
   save(KEYS.orders,DB.orders);
   if(status==='Delivered'&&!DB.sales.find(s=>s.id===id)){
     DB.sales.push({...o,payment:'Online'});save(KEYS.sales,DB.sales);
@@ -169,11 +170,18 @@ function viewOrder(id){
     <div class="order-detail-row"><span>পেমেন্ট</span><span>${payBadge(o.payment)}</span></div>
     <div class="order-detail-row"><span>ধরন</span><span><span class="badge badge-${o.type==='online'?'info':'gray'}">${o.type==='online'?'🌐 Online':'🏪 Offline'}</span></span></div>
     <div class="order-detail-row"><span>সময়</span><span>${new Date(o.time).toLocaleString('bn-BD')}</span></div>
+    ${o.address?`<div class="order-detail-row"><span>ঠিকানা</span><span data-no-i18n>${_esc(o.address)}</span></div>`:''}
+    ${o.area?`<div class="order-detail-row"><span>এলাকা</span><span data-no-i18n>${_esc(o.area)}</span></div>`:''}
+    ${o.slot?`<div class="order-detail-row"><span>ডেলিভারির সময়</span><span>${_esc(o.slot)}</span></div>`:''}
+    ${o.payMethod?`<div class="order-detail-row"><span>পেমেন্ট পদ্ধতি</span><span>${_esc(payLabel(o.payMethod))}</span></div>`:''}
+    ${o.note?`<div class="order-detail-row"><span>নোট</span><span data-no-i18n>${_esc(o.note)}</span></div>`:''}
+    ${o.type==='online'?`<div class="track-box" style="border-top:0">${trackerHtml(o)}</div>`:''}
     <div style="margin:14px 0 8px;font-size:13px;color:var(--text2);font-weight:600;border-top:1px solid var(--border);padding-top:12px">🛍️ পণ্য তালিকা</div>
     ${o.items.map(i=>`<div class="order-detail-row"><span>${i.name} ×${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}
     <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
       <div class="order-detail-row"><span>সাবটোটাল</span><span>${fmt(o.subtotal)}</span></div>
       <div class="order-detail-row"><span>ট্যাক্স (${taxRate()}%)</span><span>${fmt(o.tax)}</span></div>
+      ${o.deliveryCharge!=null?`<div class="order-detail-row"><span>ডেলিভারি চার্জ</span><span>${o.deliveryCharge?fmt(o.deliveryCharge):'ফ্রি'}</span></div>`:''}
       <div class="order-detail-row" style="font-weight:700;font-size:15px;color:var(--success)"><span>মোট</span><span>${fmt(o.total)}</span></div>
     </div>
   `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>
@@ -212,6 +220,7 @@ function saveOrderEdit(id){
   o.custPhone=$('eo_phone').value.trim();
   o.status=$('eo_status').value;
   o.payment=$('eo_payment').value;
+  if(typeof syncCourierWithStatus==='function') syncCourierWithStatus(o);
   save(KEYS.orders,DB.orders);
   if(o.status==='Delivered'&&prevStatus!=='Delivered'&&!DB.sales.find(s=>s.id===id)){
     DB.sales.push({...o});save(KEYS.sales,DB.sales);

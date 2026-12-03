@@ -41,6 +41,10 @@
 <link rel="stylesheet" href="css/25-admin.css">
 <link rel="stylesheet" href="css/26-dialogs.css">
 <link rel="stylesheet" href="css/27-notifications.css">
+<link rel="stylesheet" href="css/28-home-sections.css">
+<link rel="stylesheet" href="css/29-mobile-nav.css">
+<link rel="stylesheet" href="css/30-checkout.css">
+<link rel="stylesheet" href="css/31-search-filters.css">
 </head>
 <body>
 
@@ -372,6 +376,7 @@
     </div>
   </section>
 
+  <div id="homeSections"></div>
   <div class="shop-controls">
     <div class="list-head">
       <h2><span id="listTitle">সব পণ্য</span> <small id="listCount"></small></h2>
@@ -388,7 +393,7 @@
     <div id="shopCatChips" class="cat-chips" role="group" aria-label="ক্যাটাগরি"></div>
   </div>
   <div id="shopCatDescBanner" style="display:none"></div>
-  <div class="product-grid" id="productGrid"></div>
+  <div class="product-grid" id="productGrid"><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div><div class="sk-card" aria-hidden="true"><i></i><b></b><b></b><span></span></div></div>
 
   <section id="homeReviews" aria-labelledby="homeReviewsTitle" hidden></section>
 
@@ -400,6 +405,7 @@
       <li><b>অর্ডার দিন</b><span>“অর্ডার দিন” চাপলেই অর্ডার জমা হবে।</span></li>
     </ol>
   </section>
+  <div id="homeBottom"></div>
   <section id="reviewsPage" aria-labelledby="reviewsTitle"></section>
   </div><!-- /storeMain -->
   </div><!-- /store-layout -->
@@ -1419,6 +1425,8 @@
           <div class="form-group"><label>📱 WhatsApp নম্বর</label><input id="setWhatsapp" placeholder="01700000000"></div>
           <div class="form-group"><label>🕐 ব্যবসার সময়</label><input id="setHours" placeholder="সকাল ৯টা — রাত ১০টা"></div>
         </div>
+        <div class="section-title" style="margin-top:20px">🛍️ স্টোর কনটেন্ট</div>
+        <button type="button" class="btn btn-ghost" onclick="openStoreContentModal()">সিজনাল ব্যানার, ডেলিভারি ও প্রশ্নোত্তর সম্পাদনা</button>
         <div class="section-title" style="margin-top:20px">🖼️ হোম পেজের ব্যানার</div>
         <div class="form-group"><label>ব্যানার ছবির লিংক (প্রতি লাইনে একটি)</label><textarea id="setBanners" rows="3" placeholder="https://example.com/banner1.jpg&#10;images/banner2.jpg"></textarea></div>
         <div style="font-size:11px;color:var(--text2);margin:-4px 0 4px">ℹ️ চওড়া ছবি দিন (প্রায় ১২০০×৫০০ পিক্সেল)। খালি রাখলে দোকানের নিজস্ব ব্যানার দেখাবে।</div>
@@ -1753,6 +1761,10 @@
 <script src="js/33-extras.js"></script>
 <script src="js/35-storefront.js"></script>
 <script src="js/36-demo-data.js"></script>
+<script src="js/42-home-sections.js"></script>
+<script src="js/43-mobile-nav.js"></script>
+<script src="js/44-checkout-tracking.js"></script>
+<script src="js/45-search-filters.js"></script>
 <script src="js/34-app-start.js"></script>
 <script src="js/38-admin-icons.js"></script>
 <script src="js/39-export.js"></script>

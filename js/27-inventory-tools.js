@@ -297,14 +297,14 @@ function openCourierModal(orderId){
       ${COURIER_STAGES.map((s,i)=>`
         <div class="cst-step ${i<stageIdx?'done':i===stageIdx?'active':''}">
           <div class="cst-dot">${i<stageIdx?'✓':COURIER_ICONS[s]}</div>
-          <div class="cst-label">${s==='Pending'?'অপেক্ষমান':s==='Processing'?'প্রসেসিং':s==='Shipped'?'পাঠানো হয়েছে':'ডেলিভার্ড'}</div>
+          <div class="cst-label">${COURIER_LABELS[s]}</div>
         </div>`).join('')}
     </div>
     <div class="form-group"><label>কুরিয়ার সার্ভিস</label><input id="cr_service" value="${o.courierService||''}" placeholder="যেমন: পাঠাও, সুন্দরবন, স্টিডফাস্ট"></div>
     <div class="form-group"><label>ট্র্যাকিং নম্বর</label><input id="cr_track" value="${o.courierTrackingNo||''}" placeholder="ট্র্যাকিং আইডি"></div>
     <div class="form-group"><label>স্ট্যাটাস আপডেট করুন</label>
       <select id="cr_status" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px;border-radius:8px;width:100%;font-family:inherit">
-        ${COURIER_STAGES.map(s=>`<option value="${s}" ${s===currentStage?'selected':''}>${COURIER_ICONS[s]} ${s==='Pending'?'অপেক্ষমান':s==='Processing'?'প্রসেসিং':s==='Shipped'?'পাঠানো হয়েছে':'ডেলিভার্ড'}</option>`).join('')}
+        ${COURIER_STAGES.map(s=>`<option value="${s}" ${s===currentStage?'selected':''}>${COURIER_ICONS[s]} ${COURIER_LABELS[s]}</option>`).join('')}
       </select>
     </div>
     <div class="form-group"><label>নোট</label><input id="cr_note" placeholder="ঐচ্ছিক মন্তব্য"></div>

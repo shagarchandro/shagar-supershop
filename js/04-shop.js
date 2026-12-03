@@ -45,7 +45,7 @@ function _offerCardHtml(p){
     </button>
     <div class="oc-body">
       <h3 title="${name}" data-id="${id}" onclick="openProductQuickView(this.dataset.id)">${name}</h3>
-      <div class="oc-unit">প্রতি ${_esc(p.unit||'পিস')}${isLowOrOutStock(p)?`<em>মাত্র ${p.stock}টি বাকি</em>`:''}</div>
+      <div class="oc-unit">প্রতি ${_esc(p.unit||'পিস')}${_scarce(p)?`<em>মাত্র ${p.stock}টি বাকি</em>`:''}</div>
       <div class="oc-price"><b>${_money(p.price)}</b> <s>${_money(p.mrp)}</s></div>
       <div class="oc-save">${_money(off)} সাশ্রয়</div>
       <div class="pc-actions" data-pid="${id}">${_cardActions(p)}</div>
@@ -67,21 +67,25 @@ function renderShopCatChips(active){
   if(on&&box.clientWidth) box.scrollLeft+=Math.max(0,on.getBoundingClientRect().right-box.getBoundingClientRect().right)
     +Math.min(0,on.getBoundingClientRect().left-box.getBoundingClientRect().left);
 }
-function _cardActions(p){
+function _cardActions(p,inModal){
   if(p.stock<1) return '<button type="button" class="pc-add" disabled>স্টক শেষ</button>';
-  const id=_esc(p.id),qty=cart.find(x=>x.productId===p.id)?.qty;
+  const id=_esc(p.id);
+  if(hasVariants(p)&&!inModal) return `<button type="button" class="pc-add pc-opt" data-id="${id}" onclick="openProductQuickView(this.dataset.id)">অপশন বাছুন</button>`;
+  const sel=hasVariants(p)?pvSelected(p.id):'';
+  const qty=hasVariants(p)?(sel?cart.find(x=>x.productId===p.id&&x.variant===sel)?.qty:0):_cartQty(p.id);
+  const vAttr=hasVariants(p)?` data-v="${_esc(sel)}"`:'';
   const main=qty?`<div class="pc-qty">
-      <button type="button" data-id="${id}" onclick="changeQty(this.dataset.id,-1)" aria-label="একটি কমান">−</button>
+      <button type="button" data-id="${id}"${vAttr} onclick="changeQty(this.dataset.id,-1,this.dataset.v)" aria-label="একটি কমান">−</button>
       <span><i>কার্টে </i>${qty}টি</span>
-      <button type="button" data-id="${id}" onclick="changeQty(this.dataset.id,1)" aria-label="একটি বাড়ান">+</button>
-    </div>`:`<button type="button" class="pc-add" data-id="${id}" onclick="addToCart(this.dataset.id)"><span aria-hidden="true">🛒</span> কার্টে যোগ</button>`;
-  return `${main}<button type="button" class="pc-buy" data-id="${id}" onclick="closeModal();buyNow(this.dataset.id)" aria-label="এখনই কিনুন" title="এখনই কিনুন"><i>এখনই </i>কিনুন</button>`;
+      <button type="button" data-id="${id}"${vAttr} onclick="changeQty(this.dataset.id,1,this.dataset.v)" aria-label="একটি বাড়ান">+</button>
+    </div>`:`<button type="button" class="pc-add" data-id="${id}"${vAttr} onclick="addToCart(this.dataset.id,false,this.dataset.v)"><span aria-hidden="true">🛒</span> কার্টে যোগ</button>`;
+  return `${main}<button type="button" class="pc-buy" data-id="${id}"${vAttr} onclick="buyNowFrom(this)" aria-label="এখনই কিনুন" title="এখনই কিনুন"><i>এখনই </i>কিনুন</button>`;
 }
 // কার্টের পরিমাণ বদলালে কার্ডের বাটনগুলো হালনাগাদ
 function syncCardActions(){
   document.querySelectorAll('#shopPanel .pc-actions[data-pid],#modalBox.pv-modal .pc-actions[data-pid]').forEach(box=>{
     const p=DB.products.find(x=>x.id===box.dataset.pid);if(!p)return;
-    const html=_cardActions(p);
+    const html=_cardActions(p,!!box.closest('#modalBox'));
     if(box._html===html) return;
     // কীবোর্ড ব্যবহারকারীর ফোকাস একই বাটনে রাখা
     const had=box.contains(document.activeElement)&&(document.activeElement.getAttribute('aria-label')||'');
@@ -91,7 +95,7 @@ function syncCardActions(){
 }
 function _productCardHtml(p){
   const inStock=p.stock>0;
-  const low=inStock&&isLowOrOutStock(p);
+  const low=inStock&&_scarce(p);
   const wished=wishlist.includes(p.id);
   const rt=_getProductRating(p.id);
   const off=inStock?_off(p):0,pct=off?Math.round(off/p.mrp*100):0;
@@ -191,13 +195,18 @@ function renderShop(){
     if(!shopVisible(p)) return false;
     const c=DB.cats.find(x=>x.id===p.cat)||{};
     const tagMatch=(p.tags||[]).some(t=>t.toLowerCase().includes(q));
-    return(!q||p.name.toLowerCase().includes(q)||c.name?.toLowerCase().includes(q)||tagMatch)&&(!cat||(cat===OFFERS?_off(p)>0:p.cat===cat));
+    const brandMatch=(p.brand||'').toLowerCase().includes(q);
+    return(!q||p.name.toLowerCase().includes(q)||c.name?.toLowerCase().includes(q)||tagMatch||brandMatch)&&(!cat||(cat===OFFERS?_off(p)>0:p.cat===cat))&&(!window.shopExtraFilter||shopExtraFilter(p));
   });
   const sort=($('shopSort')||{value:''}).value;
   if(sort==='low') products.sort((a,b)=>a.price-b.price);
   else if(sort==='high') products.sort((a,b)=>b.price-a.price);
   else if(sort==='name') products.sort((a,b)=>a.name.localeCompare(b.name,'bn'));
+  else if(sort&&window.shopExtraSort) shopExtraSort(products,sort);
   $('listCount').textContent=`${products.length}টি পণ্য`;
+  if(!products.length&&q&&!cat&&window.didYouMean&&didYouMean(q)){
+    const rtP0=$('rtProductCount');if(rtP0) rtP0.textContent=DB.products.filter(p=>p.stock>0).length;return;
+  }
   if(!products.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p><button type="button" class="btn btn-primary" onclick="resetShopFilters()">সব পণ্য দেখুন</button></div>';return;}
   grid.innerHTML=products.map(p=>_productCardHtml(p)).join('');
   // Update realtime bar
@@ -211,13 +220,13 @@ function renderShop(){
 function openProductQuickView(pid){
   const p=DB.products.find(x=>x.id===pid);if(!shopVisible(p))return;
   const c=DB.cats.find(x=>x.id===p.cat);
-  const inStock=p.stock>0,low=inStock&&isLowOrOutStock(p);
+  const inStock=p.stock>0,low=inStock&&_scarce(p);
   const rt=_getProductRating(p.id);
   const off=inStock?_off(p):0,pct=off?Math.round(off/p.mrp*100):0;
   const id=_esc(p.id),name=_esc(p.name),unit=_esc(p.unit||'পিস');
   const wished=wishlist.includes(p.id);
   const phone=(DB.settings.phone||'').trim();
-  const related=shopProducts().filter(x=>x.cat===p.cat&&x.id!==p.id&&x.stock>0).slice(0,4);
+  const related=_similar(p);
   const pic=x=>x.img?`<img src="${_esc(x.img)}" alt="" loading="lazy">`:`<span>${_esc(x.icon||'📦')}</span>`;
   openModal('পণ্যের বিস্তারিত',`
     <div class="pv" style="--tint:${_tint(p.cat)}">
@@ -234,12 +243,12 @@ function openProductQuickView(pid){
           <div class="pv-price"><b>${_money(p.price)}</b>${off?` <s>${_money(p.mrp)}</s>`:''} <small>/ ${unit}</small></div>
           ${off?`<div class="pv-save">আপনার সাশ্রয় ${_money(off)}</div>`:''}
         </div>
-        <div class="pv-stock ${!inStock?'out':low?'low':''}">${!inStock?'স্টক শেষ':low?`মাত্র ${p.stock} ${unit} বাকি`:`স্টকে আছে: ${p.stock} ${unit}`}</div>
+        <div class="pv-stock ${!inStock?'out':low?'low':''}">${!inStock?'স্টক শেষ':low?(window.LANG==='en'?`Only ${p.stock} ${unit} left`:`মাত্র ${p.stock} ${unit} বাকি`):`স্টকে আছে: ${p.stock} ${unit}`}</div>
         ${p.desc?`<p class="pv-desc">${_esc(p.desc)}</p>`:''}
         ${phone?`<a class="pv-call" href="tel:${_esc(phone.replace(/[^0-9+]/g,''))}"><span aria-hidden="true">📞</span><span>ফোনে অর্ডার করুন<b>${_esc(phone)}</b></span></a>`:''}
       </div>
     </div>
-    ${related.length?`<section class="pv-related"><h4>একই ক্যাটাগরির আরও পণ্য</h4><div>${related.map(x=>
+    ${related.length?`<section class="pv-related"><h4>এগুলোও দেখতে পারেন</h4><div>${related.map(x=>
       `<button type="button" style="--tint:${_tint(x.cat)}" data-id="${_esc(x.id)}" onclick="openProductQuickView(this.dataset.id)"><i>${pic(x)}</i><span>${_esc(x.name)}</span><b>${_money(x.price)}</b></button>`).join('')}</div></section>`:''}
   `,`<div class="pc-actions" data-pid="${id}">${_cardActions(p)}</div>
      <button type="button" class="pv-share" data-id="${id}" onclick="shareProductWhatsApp(this.dataset.id)" title="WhatsApp-এ শেয়ার করুন">📤 <span>শেয়ার</span></button>`);
@@ -256,7 +265,7 @@ function shareProductWhatsApp(pid){
   const p=DB.products.find(x=>x.id===pid);if(!p)return;
   const s=DB.settings;
   const msg=`🛍️ *${p.name}*\n\n💰 দাম: ${fmt(p.price)} / ${p.unit||'পিস'}\n${p.desc?`📝 ${p.desc}\n\n`:''}${p.stock>0?'✅ স্টকে আছে':'⛔ স্টক শেষ'}\n\n🏪 ${s.name||'SuperShop'}\n📞 ${s.phone||''}`;
-  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,'_blank');
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg+'\n🔗 '+productLink(p.id))}`,'_blank');
 }
 
 // ══════════════════════════════════════
@@ -299,16 +308,22 @@ function openWishlist(){
   openModal(`❤️ আমার উইশলিস্ট (${items.length})`, body, `<button class="btn btn-ghost" onclick="closeModal()">বন্ধ</button>`);
 }
 
-function addToCart(pid,silent){
+function _cartQty(pid){return cart.reduce((s,i)=>i.productId===pid?s+i.qty:s,0);}
+function addToCart(pid,silent,variant){
   const p=DB.products.find(x=>x.id===pid);
   if(!shopVisible(p)||p.stock<1){toast('স্টক নেই!','danger');return false;}
-  const existing=cart.find(x=>x.productId===pid);
-  if(existing){
-    if(existing.qty>=p.stock){toast('সর্বোচ্চ স্টক যোগ হয়েছে','warn');return false;}
-    existing.qty++;
-  }else{cart.push({productId:pid,name:p.name,price:p.price,qty:1,icon:p.icon||'📦'});}
+  const v=variant||'';
+  if(hasVariants(p)&&!v){
+    if(!$('modalBox').classList.contains('pv-modal')||!$('modalOverlay').classList.contains('show')) openProductQuickView(pid);
+    const box=$('pvVariants');if(box){box.classList.add('need');box.scrollIntoView({block:'center',behavior:'smooth'});}
+    toast('আগে অপশন বাছুন','warn');return false;
+  }
+  if(_cartQty(pid)>=p.stock){toast('সর্বোচ্চ স্টক যোগ হয়েছে','warn');return false;}
+  const existing=cart.find(x=>x.productId===pid&&(x.variant||'')===v);
+  if(existing) existing.qty++;
+  else cart.push({productId:pid,name:p.name,price:p.price,qty:1,icon:p.icon||'📦',...(v?{variant:v}:{})});
   updateCartUI();
-  if(!silent) toast(`"${p.name}" কার্টে যোগ হয়েছে ✅`);
+  if(!silent) toast(`"${p.name}${v?` (${v})`:''}" কার্টে যোগ হয়েছে ✅`);
   return true;
 }
 
@@ -332,31 +347,34 @@ function updateCartUI(){
     return`<div class="cart-item">
       ${thumb}
       <div class="cart-item-info">
-        <h4>${_esc(item.name)}</h4>
+        <h4>${_esc(item.name)}${item.variant?`<small class="cart-var">${_esc(item.variant)}</small>`:''}</h4>
         <p>${fmt(item.price)} × ${item.qty} = ${fmt(item.price*item.qty)}</p>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
         <div class="qty-ctrl">
-          <button onclick="changeQty('${item.productId}',-1)">-</button>
+          <button data-id="${_esc(item.productId)}" data-v="${_esc(item.variant||'')}" onclick="changeQty(this.dataset.id,-1,this.dataset.v)" aria-label="একটি কমান">-</button>
           <span>${item.qty}</span>
-          <button onclick="changeQty('${item.productId}',1)">+</button>
+          <button data-id="${_esc(item.productId)}" data-v="${_esc(item.variant||'')}" onclick="changeQty(this.dataset.id,1,this.dataset.v)" aria-label="একটি বাড়ান">+</button>
         </div>
-        <button style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:18px" onclick="removeFromCart('${item.productId}')">🗑️</button>
+        <button style="background:none;border:none;color:var(--danger);cursor:pointer;font-size:18px" data-id="${_esc(item.productId)}" data-v="${_esc(item.variant||'')}" onclick="removeFromCart(this.dataset.id,this.dataset.v)" aria-label="কার্ট থেকে সরান">🗑️</button>
       </div>
     </div>`;
   }).join('');
 }
 
-function changeQty(pid,d){
-  const item=cart.find(x=>x.productId===pid);
+function changeQty(pid,d,v){
+  v=v||'';
+  const item=cart.find(x=>x.productId===pid&&(x.variant||'')===v);
   const p=DB.products.find(x=>x.id===pid);
   if(!item)return;
   item.qty+=d;
-  if(item.qty<1)removeFromCart(pid);
-  else if(item.qty>p.stock){item.qty=p.stock;toast('সর্বোচ্চ স্টক','warn');}
+  if(item.qty<1)removeFromCart(pid,v);
+  else if(p&&_cartQty(pid)>p.stock){item.qty-=_cartQty(pid)-p.stock;toast('সর্বোচ্চ স্টক','warn');updateCartUI();}
+  else if(item.bundle&&item.qty>_bundleMax(item)){item.qty=_bundleMax(item);toast('সর্বোচ্চ স্টক','warn');}
   else updateCartUI();
 }
-function removeFromCart(pid){cart=cart.filter(x=>x.productId!==pid);updateCartUI();}
+function _bundleMax(item){return Math.min(...item.bundle.map(b=>{const p=DB.products.find(x=>x.id===b.id);return p?Math.floor(p.stock/b.qty):0;}));}
+function removeFromCart(pid,v){v=v||'';cart=cart.filter(x=>!(x.productId===pid&&(x.variant||'')===v));updateCartUI();}
 function toggleCart(){$('cartSidebar').classList.toggle('open')}
 
 function placeOrder(){
@@ -367,29 +385,39 @@ function placeOrder(){
     if(!currentCust){toast('লগইন করুন অথবা নাম ও ফোন দিন','warn');showCustAuth('login');return;}
     toast('নাম ও ফোন নম্বর দিন','warn');return;
   }
-  const items=cart.map(i=>({productId:i.productId,name:i.name,price:i.price,qty:i.qty}));
-  const order=_createOnlineOrder(items,name,phone);
-  cart=[];updateCartUI();
+  const extra=window.collectCheckout?collectCheckout():{};
+  if(!extra) return;
+  const items=cart.map(i=>({productId:i.productId,name:i.variant?`${i.name} (${i.variant})`:i.name,variant:i.variant||undefined,price:i.price,qty:i.qty,...(i.bundle?{bundle:i.bundle}:{})}));
+  const order=_createOnlineOrder(items,name,phone,extra);
+  if(currentCust&&extra.address&&!currentCust.addr){currentCust.addr=extra.address;const ci=DB.custUsers.findIndex(u=>u.id===currentCust.id);if(ci>=0){DB.custUsers[ci].addr=extra.address;save(KEYS.custUsers,DB.custUsers);}}
+  cart=[];if(window.resetCheckout) resetCheckout();updateCartUI();
   $('cartSidebar').classList.remove('open');
   $('custName').value='';$('custPhone').value='';
   showOrderSuccess(order);
 }
 // Shared order-creation core — used by both the cart checkout and direct "কিনুন" buy-now flow.
-function _createOnlineOrder(items,name,phone){
+function _createOnlineOrder(items,name,phone,extra){
   const sub=items.reduce((s,i)=>s+i.price*i.qty,0);
   const tax=sub*taxRate()/100;
-  const total=sub+tax;
+  extra=extra||(window.defaultCheckout?defaultCheckout(currentCust?.addr||'',sub):{});
+  const delivery=Number(extra.deliveryCharge)||0;
+  const total=sub+tax+delivery;
   const order={
     id:`ORD-${nextInvNum()}`,custName:name,custPhone:phone,
     custId:currentCust?.id||null,
-    items,subtotal:sub,tax,total,status:'Pending',time:new Date().toISOString(),type:'online',payment:'Online'
+    items,subtotal:sub,tax,total,status:'Pending',time:new Date().toISOString(),type:'online',payment:'Online',
+    deliveryCharge:delivery,address:extra.address||'',custAddr:extra.address||'',area:extra.area||'',slot:extra.slot||'',payMethod:extra.payMethod||'COD',note:extra.note||'',
+    courierStatus:'Pending',courierHistory:[{status:'Pending',time:new Date().toISOString(),note:'অর্ডার পাওয়া গেছে',by:'সিস্টেম'}]
   };
-  items.forEach(ci=>{const p=DB.products.find(x=>x.id===ci.productId);if(p)p.stock-=ci.qty;});
+  items.forEach(ci=>{
+    if(ci.bundle) ci.bundle.forEach(b=>{const bp=DB.products.find(x=>x.id===b.id);if(bp)bp.stock=Math.max(0,bp.stock-b.qty*ci.qty);});
+    else{const p=DB.products.find(x=>x.id===ci.productId);if(p)p.stock-=ci.qty;}
+  });
   save(KEYS.products,DB.products);
   DB.orders.unshift(order);
   save(KEYS.orders,DB.orders);
   realtimeUpdate();
-  addNotif('📋 নতুন অর্ডার',`${name} — ${fmt(total)} — অর্ডার ID: ${order.id}`,'order');
+  addNotif('📋 নতুন অর্ডার',`${name} — ${fmt(total)} — ${order.payMethod} — অর্ডার ID: ${order.id}`,'order');
   logActivity('📋','নতুন অনলাইন অর্ডার',`${name} — ${fmt(total)}`);
   sendPushNotif('নতুন অনলাইন অর্ডার!',`${name} — ${fmt(total)}`,'📋');
   return order;
@@ -398,19 +426,30 @@ function _createOnlineOrder(items,name,phone){
 // ══════════════════════════════════════
 //  ⚡ BUY NOW — direct one-item order, bypassing the cart entirely
 // ══════════════════════════════════════
-function buyNow(pid){
+function buyNowFrom(btn){
+  const pid=btn.dataset.id,p=DB.products.find(x=>x.id===pid);
+  if(hasVariants(p)&&!btn.dataset.v){
+    if(!$('modalOverlay').classList.contains('show')) openProductQuickView(pid);
+    const box=$('pvVariants');if(box){box.classList.add('need');box.scrollIntoView({block:'center',behavior:'smooth'});}
+    toast('আগে অপশন বাছুন','warn');return;
+  }
+  closeModal();buyNow(pid,btn.dataset.v||'');
+}
+function buyNow(pid,variant){
   const p=DB.products.find(x=>x.id===pid);
   if(!shopVisible(p)||p.stock<1){toast('স্টক নেই!','danger');return;}
+  window._buyV=variant||'';
+  const lbl=variant?`${p.name} (${variant})`:p.name;
   const name=(currentCust?.name)||'';
   const phone=(currentCust?.phone)||'';
-  if(name&&phone){
-    // Already known customer — place the order immediately, no extra steps.
-    const order=_createOnlineOrder([{productId:p.id,name:p.name,price:p.price,qty:1}],name,phone);
+  if(name&&phone&&currentCust?.addr){
+    // Already known customer with saved address — place the order immediately.
+    const order=_createOnlineOrder([{productId:p.id,name:lbl,variant:variant||undefined,price:p.price,qty:1}],name,phone);
     showOrderSuccess(order);
     return;
   }
   // Not logged in / no saved info — ask just name & phone, then order immediately on submit.
-  openModal(`⚡ সরাসরি অর্ডার — ${p.name}`,`
+  openModal(`⚡ সরাসরি অর্ডার — ${lbl}`,`
     <div style="display:flex;gap:10px;align-items:center;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:14px">
       <div style="width:44px;height:44px;background:var(--card);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden">
         ${p.img?`<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`:(p.icon||'📦')}
@@ -420,8 +459,9 @@ function buyNow(pid){
         <div style="font-size:13px;color:var(--accent);font-weight:700">${fmt(p.price)}</div>
       </div>
     </div>
-    <div class="form-group"><label>আপনার নাম *</label><input id="bn_name" placeholder="পুরো নাম"></div>
-    <div class="form-group"><label>ফোন নম্বর *</label><input id="bn_phone" type="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="form-group"><label>আপনার নাম *</label><input id="bn_name" placeholder="পুরো নাম" value="${_esc(name)}"></div>
+    <div class="form-group"><label>ফোন নম্বর *</label><input id="bn_phone" type="tel" placeholder="01XXXXXXXXX" value="${_esc(phone)}"></div>
+    <div class="form-group"><label>ডেলিভারির ঠিকানা *</label><textarea id="bn_addr" rows="2" placeholder="বাসা, রাস্তা, এলাকা">${_esc(currentCust?.addr||'')}</textarea></div>
   `,`<button class="btn btn-ghost" onclick="closeModal()">বাতিল</button>
      <button class="btn btn-primary" onclick="confirmBuyNow('${pid}')">⚡ অর্ডার নিশ্চিত করুন</button>`);
 }
@@ -429,8 +469,11 @@ function confirmBuyNow(pid){
   const p=DB.products.find(x=>x.id===pid);if(!p||p.stock<1){toast('স্টক নেই!','danger');closeModal();return;}
   const name=($('bn_name')||{value:''}).value.trim();
   const phone=($('bn_phone')||{value:''}).value.trim();
+  const addr=($('bn_addr')||{value:''}).value.trim();
   if(!name||!phone){toast('নাম ও ফোন নম্বর দিন','warn');return;}
-  const order=_createOnlineOrder([{productId:p.id,name:p.name,price:p.price,qty:1}],name,phone);
+  if(addr.length<6){toast('ডেলিভারির পুরো ঠিকানা লিখুন','warn');return;}
+  const bv=window._buyV||'';
+  const order=_createOnlineOrder([{productId:p.id,name:bv?`${p.name} (${bv})`:p.name,variant:bv||undefined,price:p.price,qty:1}],name,phone,window.defaultCheckout?defaultCheckout(addr,p.price):null);
   closeModal();
   showOrderSuccess(order);
 }

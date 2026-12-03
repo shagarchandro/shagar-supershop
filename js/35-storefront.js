@@ -35,6 +35,7 @@ function renderStoreSide(cat){
   const offers=items.filter(_off).length;
   box.innerHTML=`<div class="side-actions">
       ${offers?`<button type="button" data-cat="${OFFERS}" onclick="openHomeCat(this.dataset.cat)">🏷️ ছাড়ের পণ্য (${offers})</button>`:''}
+      <button type="button" onclick="toggleStoreSide(false);openTrackOrder()">🔎 অর্ডার ট্র্যাক করুন</button>
       <button type="button" onclick="openStoreWishlist()">❤️ আমার উইশলিস্ট</button>
       <button type="button" ${_rvIsOpen()?'aria-current="true"':''} onclick="openReviewsPage()">⭐ ক্রেতার রিভিউ</button>
     </div>

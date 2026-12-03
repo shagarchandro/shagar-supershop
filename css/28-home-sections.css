@@ -1,0 +1,92 @@
+/* ══ হোমের নতুন সেকশন ══ */
+#shopPanel.browsing :is(#homeSections,#homeBottom){display:none!important}
+#shopPanel .hs-rail{margin-top:22px}
+#shopPanel .new-tag{position:absolute;right:8px;bottom:8px;z-index:2;padding:3px 10px;border-radius:99px;background:#1565c0;color:#fff;font-size:11px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+/* সিজনাল */
+.hs-season{--sc:#7a2e8e;display:flex;align-items:center;gap:16px;margin:22px 16px 0;padding:18px 22px;border-radius:22px;color:#fff;background:radial-gradient(circle at 90% 0,rgba(255,255,255,.22),transparent 45%),linear-gradient(120deg,color-mix(in srgb,var(--sc) 70%,#000),var(--sc))}
+.hs-season[hidden]{display:none}
+.season-emoji{font-size:44px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.hs-season>div{flex:1;min-width:0}
+.hs-season h2{font-size:22px;line-height:1.35}
+.hs-season p{margin-top:2px;font-size:14px;opacity:.92}
+.season-go{flex-shrink:0;min-height:42px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:#222;font:inherit;font-weight:700;cursor:pointer}
+.season-go:hover{background:#f6f1ff}
+.season-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* আজকের ডিল */
+#shopPanel .hs-flash{margin-left:16px;margin-right:16px;padding:16px 16px 10px;border-radius:22px;background:linear-gradient(135deg,#1a1033,#3b1670 60%,#6b2bb0);color:#fff}
+#shopPanel .hs-flash .rail-head{justify-content:flex-start;gap:12px;flex-wrap:wrap}
+.flash-bolt{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ffd23f;font-size:24px}
+.flash-title{flex:1;min-width:160px}
+#shopPanel .hs-flash h2{padding:0;background:none;color:#fff;font-size:22px;text-align:left}
+#flashSub{font-size:12.5px;opacity:.85}
+.flash-clock{display:flex;gap:6px}
+.flash-clock span{display:grid;justify-items:center;min-width:52px;padding:6px 6px 4px;border-radius:10px;background:rgba(255,255,255,.14)}
+.flash-clock b{font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.flash-clock small{font-size:10.5px;opacity:.85}
+#shopPanel .hs-flash .rail-arrow{background:#fff;color:#3b1670;border:0}
+
+/* কম্বো */
+.hs-combo{margin:22px 16px 0}
+.hs-combo h2,.hs-info h2,.hs-store h2,.hs-faq h2{margin-bottom:12px;font-size:21px}
+.combo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.combo-card{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid var(--border);border-radius:18px;background:var(--card)}
+.combo-pics{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.combo-pics span{display:grid;place-items:center;width:54px;height:54px;overflow:hidden;border-radius:14px;background:color-mix(in srgb,var(--tint,#0a7d43) 14%,var(--card));font-size:28px}
+.combo-pics img{width:100%;height:100%;object-fit:cover}
+.combo-pics i{font-style:normal;font-weight:700;color:var(--text2)}
+.combo-card h3{font-size:16px}
+.combo-card p{flex:1;font-size:12.5px;line-height:1.5;color:var(--text2)}
+.combo-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.combo-price b{font-size:21px;color:var(--price,#d32f2f)}
+.combo-price s{font-size:13px;color:var(--text2)}
+.combo-price em{font-style:normal;font-size:12px;font-weight:700;color:var(--success,#0a7d43)}
+
+/* তথ্য কার্ড */
+.hs-info,.hs-store,.hs-faq{margin:26px 16px 0}
+.info-cards,.branch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.branch-list{margin-top:12px}
+.info-card{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.info-card.hl{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 9%,var(--card))}
+.info-card .ic{font-size:24px}
+.info-card span:last-child{font-size:13px;color:var(--text2)}
+.store-card{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border:1px solid var(--border);border-radius:18px;background:var(--card)}
+.store-rows{display:grid;gap:12px;list-style:none;flex:1;min-width:220px}
+.store-rows li{display:flex;gap:12px;align-items:flex-start}
+.store-rows li>span{font-size:20px}
+.store-rows small{display:block;font-size:12px;color:var(--text2)}
+.store-rows b{font-size:14.5px;font-weight:600}
+.store-rows a{color:var(--leaf)}
+.store-actions{display:flex;gap:10px;flex-wrap:wrap}
+.store-actions .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* প্রশ্নোত্তর */
+.faq-list{display:grid;gap:8px}
+.faq-list details{border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden}
+.faq-list summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:20px;line-height:1;color:var(--leaf);transition:rotate .2s}
+.faq-list details[open] summary::after{rotate:45deg}
+.faq-list summary:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+.faq-list p{padding:0 16px 14px;font-size:13.5px;line-height:1.7;color:var(--text2)}
+
+/* সাবস্ক্রাইব */
+.hs-sub{margin:26px 16px 8px}
+.sub-card{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px;border-radius:22px;color:#fff;background:linear-gradient(120deg,color-mix(in srgb,var(--leaf) 70%,#000),var(--leaf))}
+.sub-card h2{font-size:21px}
+.sub-card p{margin-top:3px;font-size:13.5px;opacity:.92}
+.sub-form{display:flex;gap:8px;flex-wrap:wrap}
+.sub-form input{min-height:44px;width:200px;padding:0 14px;border:0;border-radius:12px;background:#fff;color:#222;font:inherit}
+.sub-card .sub-form .btn{min-height:44px;text-decoration:none;display:inline-flex;align-items:center;background:#fff;color:#1b1b1b;border:0;font-weight:700}
+.sub-card .sub-form .btn-ghost{background:rgba(255,255,255,.18);color:#fff}
+.sub-form :is(input,.btn):focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+@media(max-width:640px){
+  .hs-season{flex-wrap:wrap;margin:16px 12px 0;padding:16px}
+  .hs-season>div{flex-basis:calc(100% - 70px)}
+  .season-go{width:100%}
+  #shopPanel .hs-flash,.hs-combo,.hs-info,.hs-store,.hs-faq,.hs-sub{margin-left:12px;margin-right:12px}
+  .flash-clock span{min-width:46px}
+  .sub-form{width:100%}.sub-form input{flex:1;width:auto;min-width:0}
+}

@@ -240,6 +240,9 @@ function openProductModal(id){
       ${p?.img?`<button class="btn btn-ghost btn-sm" style="margin-top:6px;width:100%" onclick="removeProductImg()">🗑️ ছবি সরান</button>`:''}
     </div>
     <div class="form-group"><label>বিবরণ</label><textarea id="mp_desc">${p?.desc||''}</textarea></div>
+    <div class="form-group"><label>ব্র্যান্ড <span style="color:var(--text2);font-size:11px">(ঐচ্ছিক, শপের ফিল্টারে আসবে)</span></label><input id="mp_brand" value="${_esc(p?.brand||'')}" placeholder="যেমন: Pran, Fresh"></div>
+    <div class="form-group"><label>অতিরিক্ত ছবির লিংক <span style="color:var(--text2);font-size:11px">(প্রতি লাইনে একটি)</span></label><textarea id="mp_gallery" rows="2" placeholder="https://…/ছবি২.jpg">${_esc((p?.gallery||[]).join('\n'))}</textarea></div>
+    <div class="form-group"><label>ভ্যারিয়েন্ট <span style="color:var(--text2);font-size:11px">(প্রতি লাইনে একটি: নাম: অপশন, অপশন)</span></label><textarea id="mp_variants" rows="2" placeholder="সাইজ: S, M, L&#10;রং: লাল, নীল">${_esc((p?.variants||[]).map(g=>g.name+': '+g.options.join(', ')).join('\n'))}</textarea></div>
     <div class="form-group"><label>🏷️ সার্চ ট্যাগ <span style="color:var(--text2);font-size:11px">(কমা দিয়ে আলাদা করুন — অতিরিক্ত সার্চ শব্দ, যেমন সমার্থক নাম)</span></label>
       <input id="mp_tags" value="${(p?.tags||[]).join(', ')}" placeholder="যেমন: কোল্ড ড্রিংক, সফট ড্রিংক">
     </div>
@@ -288,6 +291,9 @@ function saveProduct(id){
   const mrp=parseFloat(($('mp_mrp')||{value:0}).value)||0;
   const featured=($('mp_featured')||{checked:false}).checked;
   const supplierId=($('mp_supplier')||{value:''}).value;
+  const brand=($('mp_brand')||{value:''}).value.trim();
+  const gallery=($('mp_gallery')||{value:''}).value.split('\n').map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x));
+  const variants=($('mp_variants')||{value:''}).value.split('\n').map(l=>{const i=l.indexOf(':');if(i<1) return null;const options=l.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean);return options.length?{name:l.slice(0,i).trim(),options}:null;}).filter(Boolean);
   if(id){
     const p=DB.products.find(x=>x.id===id);
     if(p.price!==price){
@@ -295,10 +301,10 @@ function saveProduct(id){
       p.priceHistory.unshift({oldPrice:p.price,newPrice:price,date:new Date().toISOString()});
       if(p.priceHistory.length>30) p.priceHistory=p.priceHistory.slice(0,30);
     }
-    Object.assign(p,{name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp});
+    Object.assign(p,{name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp,brand,gallery,variants});
     delete p.demo;
   }else{
-    DB.products.push({id:`p${uid()}`,name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp});
+    DB.products.push({id:`p${uid()}`,name,cat:$('mp_cat').value,price,cost,unit,stock,desc:$('mp_desc').value,icon:$('mp_icon').value,img:imgData,barcode,expiryDate,reorderLevel,tags,featured,supplierId,mrp,brand,gallery,variants});
   }
   save(KEYS.products,DB.products);closeModal();renderProducts();renderShop();
   toast(id?'পণ্য আপডেট হয়েছে':'নতুন পণ্য যোগ হয়েছে');
