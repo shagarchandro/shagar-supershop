@@ -3,43 +3,62 @@
 // ══════════════════════════════════════
 function buildReceipt(sale){
   const s=DB.settings;
-  const payIcons={'Cash':'💵','Card':'💳','bKash':'📱','Nagad':'🟠','Rocket':'🟣','Cheque':'📄','Online':'🌐'};
-  const payIcon=payIcons[sale.payment]||'💰';
-  const itemsHtml=sale.items.map(i=>`
-    <div class="print-row">
-      <span>${_esc(i.name)}</span>
-      <span>${i.qty} × ${fmt(i.price)}</span>
-      <span>${fmt(i.price*i.qty)}</span>
+  const items=sale.items||[];
+  const when=new Date(sale.time),valid=!isNaN(when);
+  const st=invoiceStatus(sale);
+  const bnN=n=>(+n||0).toLocaleString('bn-BD');
+  const payNames={Cash:'নগদ',Card:'কার্ড',Due:'বাকি / আংশিক',Online:'অনলাইন অর্ডার',Cheque:'চেক',bKash:'বিকাশ',Nagad:'নগদ (মোবাইল)',Rocket:'রকেট'};
+  const split=sale.splitCash>0||sale.splitMobile>0;
+  const payName=split?'ভাগ করে পরিশোধ':payNames[sale.payment]||sale.payment||'নগদ';
+  const qty=items.reduce((n,i)=>n+(+i.qty||0),0);
+  const due=+sale.dueAmount||0;
+  const row=(l,v,cls='')=>`<div class="rc-row ${cls}"><span>${l}</span><b>${v}</b></div>`;
+  const meta=(l,v,free)=>v?`<div><span>${l}</span><b${free?' data-no-i18n':''}>${_esc(v)}</b></div>`:'';
+  const itemsHtml=items.map((i,n)=>`
+    <div class="rc-item">
+      <div class="rc-name"><i>${bnN(n+1)}.</i> ${_esc(i.name)}</div>
+      <div class="rc-calc"><span>${_esc(i.qty)} ${_esc(i.unit||'পিস')} × ${fmt(i.price)}</span><b>${fmt(i.price*i.qty)}</b></div>
     </div>`).join('');
+  const qr=_invQr(`INV:${sale.id}|TOTAL:${(+sale.total||0).toFixed(2)}|DATE:${valid?localDate(when):''}`);
+  const online=sale.type==='online'||sale.address;
   return`
-  ${s.logo?`<div style="text-align:center;margin-bottom:6px"><img src="${_esc(s.logo)}" style="max-width:60px;max-height:60px;border-radius:8px"></div>`:''}
-  <div class="print-shop-name">${s.logo?'':'🛒 '}${_esc(s.name||'SuperShop')}</div>
-  <div class="print-shop-sub">${_esc(s.addr||'')}</div>
-  <div class="print-shop-sub">📞 ${_esc(s.phone||'')}</div>
-  <div class="print-divider-solid"></div>
-  <div class="print-row"><span>বিল নং:</span><span><b>${_esc(sale.id)}</b></span></div>
-  <div class="print-row"><span>কাস্টমার:</span><span>${_esc(sale.custName||'সাধারণ')}</span></div>
-  ${sale.custPhone?`<div class="print-row"><span>ফোন:</span><span>${_esc(sale.custPhone)}</span></div>`:''}
-  <div class="print-row"><span>তারিখ:</span><span>${new Date(sale.time).toLocaleString('bn-BD')}</span></div>
-  <div class="print-row"><span>পেমেন্ট:</span><span>${payIcon} ${_esc(sale.payment||'Cash')}</span></div>
-  ${sale.staffName?`<div class="print-row"><span>বিক্রেতা:</span><span>${_esc(sale.staffName)}</span></div>`:''}
-  ${sale.note?`<div class="print-row"><span>নোট:</span><span>${_esc(sale.note)}</span></div>`:''}
-  <div class="print-divider"></div>
-  <div class="print-items-header"><span>পণ্য</span><span>পরিমাণ × দাম</span><span>মোট</span></div>
+  <div class="rc">
+  ${s.logo?`<div class="rc-logo"><img src="${_esc(s.logo)}" alt=""></div>`:''}
+  <div class="rc-shop">${_esc(s.name||'SuperShop')}</div>
+  ${s.addr?`<div class="rc-sub">${_esc(s.addr)}</div>`:''}
+  ${s.phone?`<div class="rc-sub">ফোন: ${_esc(s.phone)}</div>`:''}
+  <div class="rc-title"><span>ক্যাশ মেমো</span></div>
+  <div class="rc-meta">
+    ${meta('বিল নং',sale.id)}
+    ${valid?meta('তারিখ',when.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})):''}
+    ${valid?meta('সময়',when.toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})):''}
+    ${meta('ক্রেতা',sale.custName||'সাধারণ',!!sale.custName)}
+    ${meta('ফোন',sale.custPhone)}
+    ${meta('বিক্রেতা',sale.staffName,true)}
+  </div>
+  <div class="rc-dash"></div>
+  <div class="rc-head"><span>পণ্য</span><span>মোট</span></div>
   ${itemsHtml}
-  <div class="print-divider"></div>
-  <div class="print-row"><span>সাবটোটাল</span><span>${fmt(sale.subtotal)}</span></div>
-  ${sale.discount&&sale.discount>0?`<div class="print-row"><span>ছাড়</span><span>- ${fmt(sale.discount)}</span></div>`:''}
-  <div class="print-row"><span>ট্যাক্স (${taxRate()}%)</span><span>${fmt(sale.tax)}</span></div>
-  ${sale.deliveryCharge!=null?`<div class="print-row"><span>ডেলিভারি চার্জ</span><span>${sale.deliveryCharge?fmt(sale.deliveryCharge):'ফ্রি'}</span></div>`:''}
-  <div class="print-row total-row bold"><span>সর্বমোট</span><span>${fmt(sale.total)}</span></div>
-  ${sale.dueAmount>0?`
-  <div class="print-row"><span>জমা দিয়েছেন</span><span>${fmt(sale.paidAmount)}</span></div>
-  <div class="print-row bold" style="color:#e94560"><span>📒 বাকি আছে</span><span>${fmt(sale.dueAmount)}</span></div>`:''}
-  <div class="print-divider"></div>
-  <div class="print-thanks">ধন্যবাদ! আবার আসবেন 🙏</div>
-  ${s.receiptFooter?`<div class="print-thanks" style="font-size:11px;margin-top:4px;border-top:1px dashed #ccc;padding-top:6px">${_esc(s.receiptFooter)}</div>`:''}
-  <div class="print-thanks" style="font-size:10px;margin-top:6px">${_esc(s.name||'')} — ${_esc(s.addr||'')}</div>`;
+  <div class="rc-dash"></div>
+  ${row('সাবটোটাল',fmt(sale.subtotal))}
+  ${sale.discount>0?row('ছাড়','- '+fmt(sale.discount)):''}
+  ${sale.tax>0?row(`ট্যাক্স (${taxRate()}%)`,fmt(sale.tax)):''}
+  ${sale.deliveryCharge!=null?row('ডেলিভারি চার্জ',sale.deliveryCharge?fmt(sale.deliveryCharge):'ফ্রি'):''}
+  <div class="rc-total"><span>সর্বমোট</span><b>${fmt(sale.total)}</b></div>
+  ${(DB.settings.currency||'৳')==='৳'?`<div class="rc-words">${takaInWords(sale.total)}</div>`:''}
+  <div class="rc-dash"></div>
+  ${row('পেমেন্ট',_esc(payName))}
+  ${split?`${sale.splitCash>0?row('নগদ',fmt(sale.splitCash)):''}${sale.splitMobile>0?row('মোবাইল ব্যাংকিং',fmt(sale.splitMobile)):''}`:''}
+  ${due>0?`${row('জমা দিয়েছেন',fmt(sale.paidAmount||0))}<div class="rc-due"><span>বাকি আছে</span><b>${fmt(due)}</b></div>`:''}
+  <div class="rc-state ${st.tone}">${_esc(st.text)}</div>
+  ${online&&(sale.address||sale.slot)?`<div class="rc-dash"></div><div class="rc-deliv"><b>ডেলিভারি</b>${sale.address?`<p data-no-i18n>${_esc(sale.address)}</p>`:''}${sale.slot?`<p>সময়: ${_esc(sale.slot)}</p>`:''}${sale.payMethod?`<p>পেমেন্ট: ${_esc(payLabel(sale.payMethod))} (পণ্য হাতে পেয়ে)</p>`:''}</div>`:''}
+  ${sale.note?`<div class="rc-note">নোট: <span data-no-i18n>${_esc(sale.note)}</span></div>`:''}
+  <div class="rc-dash"></div>
+  <div class="rc-count">পণ্যের ধরন ${bnN(items.length)} · মোট পরিমাণ ${bnN(qty)}</div>
+  ${qr?`<div class="rc-qr"><img src="${qr}" alt=""><small>${_esc(sale.id)}</small></div>`:''}
+  <div class="rc-thanks">ধন্যবাদ, আবার আসবেন</div>
+  ${s.receiptFooter?`<div class="rc-foot">${_esc(s.receiptFooter)}</div>`:''}
+  </div>`;
 }
 
 function reprintLastReceipt(){
@@ -50,18 +69,25 @@ function reprintLastReceipt(){
 function printReceipt(saleOrOrder){
   if(!saleOrOrder){toast('ডেটা পাওয়া যায়নি','danger');return;}
   const pa=$('printArea');
-  pa.innerHTML=buildReceipt(saleOrOrder);
+  pa.innerHTML=i18nHtml(buildReceipt(saleOrOrder));
+  pa.classList.add('rc-print');
+  const pageCss=document.createElement('style');
+  pageCss.id='rcPage';pageCss.textContent='@page{size:80mm auto;margin:3mm}';
+  document.head.appendChild(pageCss);
   pa.style.display='block';
   pa.style.position='fixed';
   pa.style.top='0';pa.style.left='0';pa.style.zIndex='9999';
-  pa.style.background='#fff';pa.style.color='#000';pa.style.padding='20px';pa.style.width='100%';
-  setTimeout(()=>{
-    window.print();
-    setTimeout(()=>{
-      pa.style.display='none';
-      pa.style.position='';pa.style.top='';pa.style.left='';pa.style.zIndex='';
-    },500);
-  },200);
+  pa.style.background='#fff';pa.style.color='#000';pa.style.width='100%';
+  const done=()=>{
+    pa.style.display='none';
+    pa.style.position='';pa.style.top='';pa.style.left='';pa.style.zIndex='';pa.style.width='';
+    pa.classList.remove('rc-print');
+    const p=$('rcPage');if(p) p.remove();
+    window.removeEventListener('afterprint',done);
+  };
+  window.addEventListener('afterprint',done);
+  // ছবি/QR লোড হওয়ার জন্য একটু সময়
+  setTimeout(()=>{window.print();setTimeout(done,1500);},250);
 }
 function printLastOrder(){if(lastOrder)printReceipt(lastOrder);}
 
@@ -202,6 +228,7 @@ div.logo{background:${brand};color:#fff;font-size:28px;font-weight:700;text-alig
 footer{margin-top:18px;padding-top:12px;border-top:1px dashed #bccdc2;text-align:center;font-size:12px;color:#52665a;white-space:pre-line;overflow-wrap:anywhere}
 footer b{display:block;font-size:15px;color:${brand}}
 footer small{display:block;font-size:10px;color:#8aa093}
+footer .ft-contact{display:block;margin-top:6px;font-size:11.5px;color:#3c5246}
 @media print{.sheet{min-height:296mm}}
 @media screen and (max-width:600px){
   .pad{padding:20px 14px}
@@ -242,15 +269,15 @@ footer small{display:block;font-size:10px;color:#8aa093}
 <table class="items">
   <thead><tr><th>#</th><th>পণ্যের বিবরণ</th><th>পরিমাণ</th><th>একক দাম</th><th>মোট</th></tr></thead>
   <tbody>${items.map((i,n)=>`
-    <tr><td>${n+1}</td><td>${_esc(i.name)}</td><td>${_esc(i.qty)} <small>${_esc(i.unit||'পিস')}</small></td><td>${money(i.price)}</td><td>${money(i.price*i.qty)}</td></tr>`).join('')}
+    <tr><td>${(n+1).toLocaleString('bn-BD')}</td><td>${_esc(i.name)}</td><td>${(+i.qty||0).toLocaleString('bn-BD')} <small>${_esc(i.unit||'পিস')}</small></td><td>${money(i.price)}</td><td>${money(i.price*i.qty)}</td></tr>`).join('')}
   </tbody>
 </table>
 <div class="sum keep">
   <div class="left">
     ${cur==='৳'?`<div class="words"><span>কথায়</span>${takaInWords(total)}</div>`:''}
-    <div class="extra"><p><span>মোট পণ্য</span> ${items.length} ধরনের</p>
+    <div class="extra"><p><span>পণ্যের ধরন</span> ${items.length.toLocaleString('bn-BD')}</p><p><span>মোট পরিমাণ</span> ${items.reduce((n,i)=>n+(+i.qty||0),0).toLocaleString('bn-BD')}</p>
       ${split?`${sale.splitCash>0?line('নগদ',cur+(+sale.splitCash).toFixed(2)):''}${sale.splitMobile>0?line('মোবাইল ব্যাংকিং',cur+(+sale.splitMobile).toFixed(2)):''}`:''}
-      ${line('কুপন',sale.couponCode)}${line('ডেলিভারির সময়',sale.slot)}${line('পেমেন্ট',sale.payMethod?payLabel(sale.payMethod):'')}${line('নোট',sale.note)}</div>
+      ${line('কুপন',sale.couponCode)}${sale.slot?`<p><span>ডেলিভারির সময়</span> <span>${_esc(sale.slot)}</span></p>`:''}${sale.payMethod?`<p><span>পেমেন্ট</span> <span>${_esc(payLabel(sale.payMethod))}</span></p>`:''}${line('নোট',sale.note)}</div>
     ${due>0&&history.length?`<div class="extra"><h3>জমার হিসাব</h3>${history.slice(-5).map(h=>`<p><span>${new Date(h.time).toLocaleDateString('bn-BD')}</span> ${money(h.amount)}</p>`).join('')}</div>`:''}
   </div>
   <div class="totals">
@@ -271,7 +298,7 @@ ${due>0&&!sale.refunded?'<div class="alert keep">অনুগ্রহ করে
     ${qr?`<div class="qr"><img src="${qr}" alt="QR">${_esc(sale.id)}</div>`:''}
     <div class="line">বিক্রেতার স্বাক্ষর</div>
   </div>
-  <footer><b>ধন্যবাদ, আবার আসবেন</b>${s.receiptFooter?_esc(s.receiptFooter):''}<small>এটি কম্পিউটারে তৈরি ইনভয়েস।</small></footer>
+  <footer><b>ধন্যবাদ, আবার আসবেন</b>${s.receiptFooter?_esc(s.receiptFooter):''}${(s.phone||s.email)?`<span class="ft-contact">${[s.phone&&'ফোন: '+_esc(s.phone),s.email&&_esc(s.email)].filter(Boolean).join('  •  ')}</span>`:''}<small>এটি কম্পিউটারে তৈরি ইনভয়েস।</small></footer>
 </div>
 </div></div>
 </body></html>`;

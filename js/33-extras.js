@@ -156,63 +156,36 @@ function exportCatMarginCSV(){
 // ══════════════════════════════════════
 //  🖨️ THERMAL RECEIPT (58mm / 80mm)
 // ══════════════════════════════════════
+function _receiptCss(){
+  try{
+    const sheet=[...document.styleSheets].find(x=>(x.href||'').includes('32-receipt.css'));
+    if(sheet) return [...sheet.cssRules].map(r=>r.cssText).join('\n');
+  }catch(e){}
+  return '.rc{font-family:system-ui,sans-serif;font-size:12px}';
+}
 function printThermalReceipt(sale,width='80mm'){
   if(!sale){toast('ডেটা পাওয়া যায়নি','danger');return;}
-  const s=DB.settings;
   const mmWidth=width==='58mm'?'58mm':'80mm';
-  const pxWidth=width==='58mm'?'220px':'302px';
-  const items=sale.items.map(i=>`
-    <div style="display:flex;justify-content:space-between;margin-bottom:2px">
-      <span style="flex:1">${i.name}${i.qty>1?` x${i.qty}${i.unit?' '+i.unit:''}`:(i.unit&&i.unit!=='পিস'?` (${i.qty} ${i.unit})`:'')}</span>
-      <span>${fmt(i.price*i.qty)}</span>
-    </div>`).join('');
-  const barcodeSvg=_renderBarcodeSVG(sale.id,{height:32,width:1.3,fontSize:9,margin:2});
-  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8">
-<title>Receipt</title>
+  const inner=i18nHtml(buildReceipt(sale));
+  const html=`<!DOCTYPE html><html lang="${window.LANG==='en'?'en':'bn'}"><head><meta charset="UTF-8">
+<title>Receipt ${_esc(sale.id)}</title>
 <style>
-@page{size:${mmWidth} auto;margin:0}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Courier New',monospace;font-size:12px;width:${pxWidth};padding:6px}
-.center{text-align:center}.bold{font-weight:bold}.line{border-top:1px dashed #000;margin:5px 0}
-.row{display:flex;justify-content:space-between}
-.shop-name{font-size:15px;font-weight:bold;text-align:center;margin-bottom:2px}
-.total{font-size:14px;font-weight:bold}
-.barcode-wrap svg{max-width:100%;height:auto}
+@page{size:${mmWidth} auto;margin:3mm}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#fff}
+${_receiptCss()}
+${mmWidth==='58mm'?'.rc{max-width:52mm;font-size:11px}.rc-shop{font-size:16px}.rc-total{font-size:14px}.rc-total b{font-size:15px}.rc-qr img{width:22mm;height:22mm}.rc-meta{grid-template-columns:1fr}.rc-calc{font-size:10.5px}':''}
+@media screen{body{background:#eee;padding:12px}.rc{background:#fff;padding:10px;box-shadow:0 2px 10px rgba(0,0,0,.2)}}
 </style></head>
-<body>
-${s.logo?`<div class="center" style="margin-bottom:4px"><img src="${s.logo}" style="max-width:${mmWidth==='58mm'?'40px':'60px'};max-height:${mmWidth==='58mm'?'40px':'60px'}"></div>`:''}
-<div class="shop-name">${s.name||'SuperShop'}</div>
-<div class="center" style="font-size:10px">${s.addr||''}</div>
-<div class="center" style="font-size:10px">📞 ${s.phone||''}</div>
-<div class="line"></div>
-<div class="row"><span>বিল: ${sale.id}</span><span>${new Date(sale.time).toLocaleDateString('bn-BD')}</span></div>
-<div style="font-size:10px">${new Date(sale.time).toLocaleTimeString('bn-BD')}</div>
-${sale.custName?`<div style="font-size:10px">কাস্টমার: ${sale.custName}${sale.custPhone?' — '+sale.custPhone:''}</div>`:''}
-<div class="line"></div>
-${items}
-<div class="line"></div>
-<div class="row"><span>সাবটোটাল</span><span>${fmt(sale.subtotal||sale.total)}</span></div>
-${sale.discount>0?`<div class="row"><span>ছাড়</span><span>-${fmt(sale.discount)}</span></div>`:''}
-${sale.tax>0?`<div class="row"><span>ট্যাক্স</span><span>${fmt(sale.tax)}</span></div>`:''}
-<div class="line"></div>
-<div class="row total"><span>মোট</span><span>${fmt(sale.total)}</span></div>
-${sale.dueAmount>0?`<div class="row" style="color:#e94560;font-weight:bold"><span>📒 বাকি</span><span>${fmt(sale.dueAmount)}</span></div>`:''}
-<div class="line"></div>
-${(sale.splitCash>0||sale.splitMobile>0)?`
-${sale.splitCash>0?`<div class="row"><span>💵 নগদ</span><span>${fmt(sale.splitCash)}</span></div>`:''}
-${sale.splitMobile>0?`<div class="row"><span>📱 মোবাইল ব্যাংকিং</span><span>${fmt(sale.splitMobile)}</span></div>`:''}
-`:`<div class="row"><span>পেমেন্ট</span><span>${sale.payment||'Cash'}</span></div>`}
-${sale.staffName?`<div class="row"><span>বিক্রেতা</span><span>${sale.staffName}</span></div>`:''}
-<div class="line"></div>
-<div class="center" style="margin-top:4px">${s.receiptFooter?s.receiptFooter:'ধন্যবাদ! আবার আসবেন 🙏'}</div>
-<div class="center barcode-wrap" style="margin-top:6px">${barcodeSvg}</div>
-<script>window.addEventListener('load',()=>window.print())<\/script>
+<body>${inner}
+<script>window.addEventListener('load',()=>{(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>window.print(),200));});<\/script>
 </body></html>`;
   const blob=new Blob([html],{type:'text/html;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const win=window.open(url,'_blank','width=400,height=600');
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
-  toast(`🖨️ ${width} থার্মাল রিসিপ্ট প্রস্তুত`);
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  if(!win) toast('পপ-আপ ব্লক করা আছে, অনুমতি দিন','warn');
+  else toast(`${width} থার্মাল রিসিপ্ট প্রস্তুত`);
 }
 
 // POS-এ থার্মাল প্রিন্ট বাটন

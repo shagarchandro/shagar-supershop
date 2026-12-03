@@ -77,25 +77,26 @@ function _xlStyles(brand){
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
 <numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0.##"/><numFmt numFmtId="166" formatCode="dd\\-mmm\\-yyyy"/></numFmts>
 <fonts count="5">
-<font><sz val="11"/><name val="Calibri"/></font>
-<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
-<font><b/><sz val="16"/><color rgb="FF${brand}"/><name val="Calibri"/></font>
-<font><sz val="10"/><color rgb="FF6B7F73"/><name val="Calibri"/></font>
-<font><b/><sz val="11"/><color rgb="FF17281F"/><name val="Calibri"/></font>
+<font><sz val="12"/><name val="Times New Roman"/><family val="1"/></font>
+<font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/><family val="1"/></font>
+<font><b/><sz val="18"/><color rgb="FF${brand}"/><name val="Times New Roman"/><family val="1"/></font>
+<font><sz val="11"/><color rgb="FF6B7F73"/><name val="Times New Roman"/><family val="1"/></font>
+<font><b/><sz val="12"/><color rgb="FF17281F"/><name val="Times New Roman"/><family val="1"/></font>
 </fonts>
-<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FF${brand}"/><bgColor indexed="64"/></patternFill></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FF${tint}"/><bgColor indexed="64"/></patternFill></fill></fills>
+<fill><patternFill patternType="solid"><fgColor rgb="FF${tint}"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF4F8F5"/><bgColor indexed="64"/></patternFill></fill></fills>
 <borders count="3"><border><left/><right/><top/><bottom/><diagonal/></border>
 <border><left/><right/><top/><bottom style="thin"><color rgb="FFE3EBE6"/></bottom><diagonal/></border>
 <border><left/><right/><top style="thin"><color rgb="FF${brand}"/></top><bottom style="double"><color rgb="FF${brand}"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="13">
+<cellXfs count="18">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
-<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
@@ -104,11 +105,16 @@ function _xlStyles(brand){
 <xf numFmtId="164" fontId="4" fillId="3" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="3" fontId="4" fillId="3" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="165" fontId="4" fillId="3" borderId="2" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="164" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="3" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="165" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="166" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 }
-const _XL_S={header:1,title:2,sub:3,text:4,money:5,int:6,num:7,date:8,tText:9,tMoney:10,tInt:11,tNum:12};
+const _XL_S={header:1,title:2,sub:3,text:4,money:5,int:6,num:7,date:8,tText:9,tMoney:10,tInt:11,tNum:12,zText:13,zMoney:14,zInt:15,zNum:16,zDate:17};
 
 function _xlSheet(sh,sheetIdx){
   const rows=sh.rows,head=rows[0],body=rows.slice(1),ncol=head.length;
@@ -137,7 +143,9 @@ function _xlSheet(sh,sheetIdx){
     const rn=first+i;
     x+=`<row r="${rn}">${head.map((_,c)=>{
       const t=types[c],v=r[c];
-      return cell(rn,c,t==='text'?_XL_S.text:_XL_S[t],v,t==='text'?'text':t);
+      const z=i%2===1,k=t==='text'?'text':t;
+      const st=z?_XL_S['z'+k[0].toUpperCase()+k.slice(1)]:_XL_S[k];
+      return cell(rn,c,st,v,t==='text'?'text':t);
     }).join('')}</row>`;
   });
   let totalRow=0;
@@ -163,8 +171,9 @@ function _xlSheet(sh,sheetIdx){
 <sheetData>${x}</sheetData>
 ${body.length?`<autoFilter ref="A${HR}:${lastCol}${last}"/>`:''}
 ${merges}
-<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>
+<printOptions horizontalCentered="1"/><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.7" header="0.3" footer="0.3"/>
 <pageSetup paperSize="9" orientation="${ncol>7?'landscape':'portrait'}" fitToWidth="1" fitToHeight="0"/>
+<headerFooter><oddFooter>&amp;L&amp;"Times New Roman,Regular"&amp;9${_xlEsc(shop)}&amp;C&amp;"Times New Roman,Regular"&amp;9&amp;A&amp;R&amp;"Times New Roman,Regular"&amp;9Page &amp;P / &amp;N</oddFooter></headerFooter>
 </worksheet>`;
   return {xml,filter:body.length?`A${HR}:${lastCol}${last}`:''};
 }
@@ -208,7 +217,8 @@ function _xlsxBlob(sheets){
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${built.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
-  const names=built.map((b,i)=>b.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${_xlEsc(b.name).replace(/'/g,"''")}'!${b.filter.replace(/([A-Z]+)(\d+)/g,'$$$1$$$2')}</definedName>`:'').join('');
+  const titles=built.map((b,i)=>`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${_xlEsc(b.name).replace(/'/g,"''")}'!$4:$4</definedName>`).join('');
+  const names=titles+built.map((b,i)=>b.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${_xlEsc(b.name).replace(/'/g,"''")}'!${b.filter.replace(/([A-Z]+)(\d+)/g,'$$$1$$$2')}</definedName>`:'').join('');
   const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="12000"/></bookViews><sheets>${built.map((b,i)=>`<sheet name="${_xlEsc(b.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${names?`<definedNames>${names}</definedNames>`:''}</workbook>`;
   const wbRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

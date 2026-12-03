@@ -2487,4 +2487,10 @@ window.I18N_EN={"অগ্রিম দেওয়া হয়েছে":"Adva
 "যেমন: Pran, Fresh":"e.g. Pran, Fresh",
 "সাইজ: S, M, L":"Size: S, M, L",
 "সাইজ":"Size",
-"কার্ট থেকে সরান":"Remove from cart"};
+"কার্ট থেকে সরান":"Remove from cart",
+"ক্যাশ মেমো":"Cash memo",
+"পণ্যের ধরন":"Item types",
+"মোট পরিমাণ":"Total quantity",
+"নগদ (মোবাইল)":"Nagad (mobile)",
+"রকেট":"Rocket",
+"পপ-আপ ব্লক করা আছে, অনুমতি দিন":"Pop-ups are blocked, please allow them"};

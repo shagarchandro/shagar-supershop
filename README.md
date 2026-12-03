@@ -66,6 +66,7 @@ css/
   29-mobile-nav.css        # মোবাইলের নিচের নেভিগেশন
   30-checkout.css          # চেকআউট ফর্ম ও অর্ডার ট্র্যাকার
   31-search-filters.css    # সার্চ সাজেশন, ফিল্টার, ভ্যারিয়েন্ট, স্কেলেটন
+  32-receipt.css           # ৮০ মিমি থার্মাল রিসিপ্ট
   splash.css
 js/
   01-data-store.js
