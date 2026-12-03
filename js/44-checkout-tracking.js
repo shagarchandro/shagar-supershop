@@ -25,16 +25,22 @@ function buildCheckout(){
   const box=document.createElement('div');
   box.id='cartCheckout';box.className='chk';
   box.innerHTML=`
+    <h4 class="chk-h"><i>1</i>ডেলিভারির ঠিকানা</h4>
     <textarea id="chkAddr" rows="2" placeholder="পুরো ঠিকানা (বাসা, রাস্তা, এলাকা) *" aria-label="ডেলিভারির ঠিকানা"></textarea>
     <div class="chk-row">
       <label>এলাকা<select id="chkArea" onchange="updateCartUI()"></select></label>
       <label>ডেলিভারির সময়<select id="chkSlot">${DELIVERY_SLOTS.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>
     </div>
-    <fieldset class="chk-pay"><legend>পেমেন্ট (পণ্য হাতে পেয়ে)</legend>
+    <h4 class="chk-h"><i>2</i>পেমেন্ট (পণ্য হাতে পেয়ে)</h4>
+    <fieldset class="chk-pay"><legend class="sr-only">পেমেন্ট</legend>
       ${PAY_METHODS.map((m,i)=>`<label class="chk-pm"><input type="radio" name="chkPayR" value="${m.id}" ${i?'':'checked'}><span><i aria-hidden="true">${m.ic}</i>${m.label}</span></label>`).join('')}
     </fieldset>
+    <p class="chk-paynote" id="chkPayNote" aria-live="polite"></p>
     <input type="text" id="chkNote" placeholder="কোনো নোট থাকলে লিখুন (ঐচ্ছিক)" aria-label="নোট">`;
   form.appendChild(box);
+  const PN={COD:'পণ্য হাতে পেয়ে নগদ টাকা দিন।',bKash:'পণ্য হাতে পেয়ে ডেলিভারি কর্মীকে বিকাশে পাঠান।',Nagad:'পণ্য হাতে পেয়ে ডেলিভারি কর্মীকে নগদে পাঠান।'};
+  const upd=()=>{const v=(box.querySelector('input[name=chkPayR]:checked')||{}).value;const e=$('chkPayNote');if(e)e.textContent='ℹ️ '+(PN[v]||'');};
+  box.addEventListener('change',e=>{if(e.target.name==='chkPayR')upd();});upd();
   const grand=document.querySelector('#cartSidebar .cart-total-row.grand');
   if(grand&&!$('cartDelRow')){
     grand.insertAdjacentHTML('beforebegin','<div class="cart-total-row" id="cartDelRow"><span>ডেলিভারি চার্জ</span><span id="cartDel">৳0</span></div><div id="cartFreeHint" class="chk-hint" hidden></div>');
@@ -128,7 +134,11 @@ function trackerHtml(o){
   const idx=Math.max(0,COURIER_STAGES.indexOf(stage));
   const when=s=>{const h=(o.courierHistory||[]).filter(x=>x.status===s).pop();const t=h?h.time:(s==='Pending'?o.time:'');
     return t?new Date(t).toLocaleString('bn-BD',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';};
-  return `<ol class="trk" aria-label="অর্ডারের অবস্থা">${COURIER_STAGES.map((s,i)=>`
+  const MSG={Pending:'আপনার অর্ডার পেয়েছি, শীঘ্রই কনফার্ম করব',Processing:'আপনার পণ্য প্রস্তুত করা হচ্ছে',Shipped:'আপনার অর্ডার ডেলিভারির পথে আছে',Delivered:'অর্ডার পৌঁছে গেছে, ধন্যবাদ!'};
+  const pct=Math.round((idx+(idx===COURIER_STAGES.length-1?0:.5))/(COURIER_STAGES.length-1)*100);
+  return `<div class="trk-msg ${stage==='Delivered'?'ok':''}"><i aria-hidden="true">${COURIER_ICONS[stage]}</i><b>${MSG[stage]}</b></div>
+    <div class="trk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,pct)}"><span style="width:${Math.min(100,pct)}%"></span></div>
+    <ol class="trk" aria-label="অর্ডারের অবস্থা">${COURIER_STAGES.map((s,i)=>`
     <li class="${i<idx?'done':i===idx?'active':''}" ${i===idx?'aria-current="step"':''}>
       <span class="trk-dot" aria-hidden="true">${i<idx||(i===idx&&s==='Delivered')?'✓':COURIER_ICONS[s]}</span>
       <b>${COURIER_LABELS[s]}</b><small>${i<=idx?when(s):''}</small>
@@ -147,6 +157,9 @@ function openTrackOrder(){
   openModal('অর্ডার ট্র্যাক করুন',`
     <div class="form-group"><label>অর্ডার নম্বর</label><input id="trk_id" placeholder="যেমন: ORD-1024" value="${_esc((lastOrder&&lastOrder.id)||'')}" autocomplete="off"></div>
     <div class="form-group"><label>অর্ডারে দেওয়া মোবাইল নম্বর</label><input id="trk_phone" type="tel" placeholder="01XXXXXXXXX" value="${_esc(currentCust?currentCust.phone:'')}"></div>
+    ${(()=>{const ph=String(currentCust?currentCust.phone:'').replace(/\D/g,'').slice(-10);
+      const rec=ph?DB.orders.filter(x=>x.type==='online'&&String(x.custPhone).replace(/\D/g,'').slice(-10)===ph).slice(0,4):[];
+      return rec.length?`<div class="trk-recent"><small>আপনার সাম্প্রতিক অর্ডার</small><div>${rec.map(x=>`<button type="button" data-id="${_esc(x.id)}" onclick="$('trk_id').value=this.dataset.id;runTrackOrder()">${_esc(x.id)}</button>`).join('')}</div></div>`:'';})()}
     <div id="trk_out"></div>
     <p class="trk-note">এই ব্রাউজারে দেওয়া অর্ডারগুলোই এখানে খুঁজে পাওয়া যাবে।</p>
   `,`<button class="btn btn-ghost" onclick="closeModal()">বন্ধ করুন</button><button class="btn btn-primary" onclick="runTrackOrder()">খুঁজুন</button>`);
@@ -159,6 +172,13 @@ function runTrackOrder(){
   const out=$('trk_out');
   const o=DB.orders.find(x=>String(x.id).toUpperCase().replace(/^ORD-?/,'')===idq&&idq&&ph&&norm(x.custPhone)===ph);
   if(!o){out.innerHTML='<div class="trk-cancel">এই নম্বরে কোনো অর্ডার পাওয়া যায়নি। নম্বর মিলিয়ে দেখুন।</div>';return;}
+  const phone=((DB.settings&&DB.settings.phone)||'').trim();
   out.innerHTML=`<div class="trk-card"><div class="trk-head"><b>${_esc(o.id)}</b><span>${fmt(o.total)}</span></div>${trackerHtml(o)}
-    ${o.slot?`<p class="trk-note">ডেলিভারির সময়: ${_esc(o.slot)}</p>`:''}</div>`;
+    <ul class="trk-items">${(o.items||[]).map(i=>`<li><span data-no-i18n>${_esc(i.name)}${i.variant?` (${_esc(i.variant)})`:''} × ${i.qty}</span><b>${fmt(i.price*i.qty)}</b></li>`).join('')}</ul>
+    <dl class="trk-info">
+      ${o.slot?`<div><dt>ডেলিভারির সময়</dt><dd>${_esc(o.slot)}</dd></div>`:''}
+      ${o.payMethod?`<div><dt>পেমেন্ট</dt><dd>${_esc(payLabel(o.payMethod))}</dd></div>`:''}
+      ${o.address?`<div><dt>ঠিকানা</dt><dd data-no-i18n>${_esc(o.address)}</dd></div>`:''}
+    </dl>
+    ${phone?`<a class="trk-call" href="tel:${_esc(phone.replace(/[^0-9+]/g,''))}">📞 <span>অর্ডার নিয়ে সাহায্য লাগবে?</span> <b>${_esc(phone)}</b></a>`:''}</div>`;
 }

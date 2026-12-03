@@ -245,6 +245,17 @@ function openProductQuickView(pid){
         </div>
         <div class="pv-stock ${!inStock?'out':low?'low':''}">${!inStock?'স্টক শেষ':low?(window.LANG==='en'?`Only ${p.stock} ${unit} left`:`মাত্র ${p.stock} ${unit} বাকি`):`স্টকে আছে: ${p.stock} ${unit}`}</div>
         ${p.desc?`<p class="pv-desc">${_esc(p.desc)}</p>`:''}
+        <dl class="pv-specs">
+          ${p.brand?`<div><dt>ব্র্যান্ড</dt><dd>${_esc(p.brand)}</dd></div>`:''}
+          ${c?`<div><dt>ক্যাটাগরি</dt><dd>${_esc(c.name)}</dd></div>`:''}
+          <div><dt>একক</dt><dd>${unit}</dd></div>
+          ${p.barcode?`<div><dt>পণ্য কোড</dt><dd>${_esc(p.barcode)}</dd></div>`:''}
+        </dl>
+        <ul class="pv-trust">
+          <li><i aria-hidden="true">🚚</i><span>দ্রুত হোম ডেলিভারি</span></li>
+          <li><i aria-hidden="true">✅</i><span>১০০% আসল পণ্য</span></li>
+          <li><i aria-hidden="true">🔄</i><span>সহজ রিটার্ন</span></li>
+        </ul>
         ${phone?`<a class="pv-call" href="tel:${_esc(phone.replace(/[^0-9+]/g,''))}"><span aria-hidden="true">📞</span><span>ফোনে অর্ডার করুন<b>${_esc(phone)}</b></span></a>`:''}
       </div>
     </div>

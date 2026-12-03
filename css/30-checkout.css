@@ -43,3 +43,29 @@
 /* কার্টের ফুটার লম্বা হলে নিজে স্ক্রল করবে, পণ্যের তালিকা চাপা পড়বে না */
 #cartSidebar .cart-items{min-height:104px}
 #cartSidebar .cart-footer{max-height:64dvh;overflow-y:auto;overscroll-behavior:contain}
+
+/* v27: চেকআউট ও ট্র্যাকিং আপডেট */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chk-h{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:13px;font-weight:700}
+.chk-h i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--leaf,#0a7d43);color:#fff;font-style:normal;font-size:12px}
+.chk-paynote{margin:0;padding:7px 10px;border-radius:10px;background:var(--card2);font-size:12px;color:var(--text2);line-height:1.5}
+.trk-msg{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--leaf,#0a7d43) 11%,var(--card));font-size:13.5px}
+.trk-msg i{font-style:normal;font-size:22px}
+.trk-msg.ok{background:color-mix(in srgb,var(--success,#0a7d43) 18%,var(--card))}
+.trk-bar{height:6px;margin-top:10px;border-radius:99px;background:var(--border);overflow:hidden}
+.trk-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--leaf,#0a7d43),var(--success,#16a34a));transition:width .6s ease}
+.trk-recent{margin-bottom:10px}
+.trk-recent small{color:var(--text2);font-size:12px}
+.trk-recent div{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.trk-recent button{min-height:34px;padding:0 12px;border:1px solid var(--border);border-radius:99px;background:var(--card2);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer}
+.trk-recent button:hover{border-color:var(--leaf,#0a7d43)}
+.trk-items{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--border);font-size:12.5px}
+.trk-items li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.trk-items span{min-width:0;overflow-wrap:anywhere}
+.trk-info{margin:8px 0 0;font-size:12.5px}
+.trk-info>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.trk-info dt{color:var(--text2);flex:none}
+.trk-info dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.trk-call{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--leaf,#0a7d43) 55%,var(--border));border-radius:12px;color:var(--text);text-decoration:none;font-size:12.5px}
+.trk-call:focus-visible{outline:2px solid var(--text)}
+@media(prefers-reduced-motion:reduce){.trk-bar span{transition:none}}

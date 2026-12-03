@@ -2493,4 +2493,16 @@ window.I18N_EN={"অগ্রিম দেওয়া হয়েছে":"Adva
 "মোট পরিমাণ":"Total quantity",
 "নগদ (মোবাইল)":"Nagad (mobile)",
 "রকেট":"Rocket",
-"পপ-আপ ব্লক করা আছে, অনুমতি দিন":"Pop-ups are blocked, please allow them"};
+"পপ-আপ ব্লক করা আছে, অনুমতি দিন":"Pop-ups are blocked, please allow them",
+"পণ্য কোড":"Product code",
+"দ্রুত হোম ডেলিভারি":"Fast home delivery",
+"১০০% আসল পণ্য":"100% genuine products",
+"পণ্য হাতে পেয়ে নগদ টাকা দিন।":"Pay cash when you receive the order.",
+"পণ্য হাতে পেয়ে ডেলিভারি কর্মীকে বিকাশে পাঠান।":"Send via bKash to the delivery person on receipt.",
+"পণ্য হাতে পেয়ে ডেলিভারি কর্মীকে নগদে পাঠান।":"Send via Nagad to the delivery person on receipt.",
+"আপনার অর্ডার পেয়েছি, শীঘ্রই কনফার্ম করব":"We got your order and will confirm it soon",
+"আপনার পণ্য প্রস্তুত করা হচ্ছে":"Your order is being prepared",
+"আপনার অর্ডার ডেলিভারির পথে আছে":"Your order is on the way",
+"অর্ডার পৌঁছে গেছে, ধন্যবাদ!":"Order delivered, thank you!",
+"আপনার সাম্প্রতিক অর্ডার":"Your recent orders",
+"অর্ডার নিয়ে সাহায্য লাগবে?":"Need help with your order?"};
