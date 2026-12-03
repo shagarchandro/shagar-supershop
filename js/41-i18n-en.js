@@ -2508,4 +2508,5 @@ window.I18N_EN={"অগ্রিম দেওয়া হয়েছে":"Adva
 "অর্ডার নিয়ে সাহায্য লাগবে?":"Need help with your order?",
 "সাম্প্রতিক সার্চ":"Recent searches",
 "জনপ্রিয় ক্যাটাগরি":"Popular categories",
-"আপনি সম্প্রতি দেখেছেন":"Recently viewed"};
+"আপনি সম্প্রতি দেখেছেন":"Recently viewed",
+"সর্বশেষ অর্ডার":"Latest order"};
