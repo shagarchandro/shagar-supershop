@@ -74,6 +74,8 @@ function buildHomeSections(){
     _railBox('newest',`<h2 id="newestTitle">নতুন এসেছে</h2>`)+
     _railBox('recent',`<h2 id="recentTitle">সম্প্রতি দেখেছেন</h2><button type="button" class="see-all" onclick="clearRecent()">মুছে ফেলুন</button>`);
   bot.innerHTML=`
+    <section id="statsWrap" class="home-section hs-stats" aria-label="দোকানের পরিচিতি"></section>
+    <section id="voicesWrap" class="home-section hs-voices" aria-labelledby="voicesTitle" hidden></section>
     <section id="deliveryInfo" class="home-section hs-info" aria-labelledby="deliveryTitle"></section>
     <section id="storeInfo" class="home-section hs-store" aria-labelledby="storeInfoTitle"></section>
     <section id="faqWrap" class="home-section hs-faq" aria-labelledby="faqTitle"></section>
@@ -240,7 +242,7 @@ function renderStoreInfo(){
 // ── প্রশ্নোত্তর ──
 function renderFaq(){
   $('faqWrap').innerHTML=`<h2 id="faqTitle">সাধারণ প্রশ্ন</h2>
-    <div class="faq-list">${sfFaqs().map(f=>`<details><summary>${_esc(f.q)}</summary><p>${_esc(f.a)}</p></details>`).join('')}</div>`;
+    <div class="faq-list">${sfFaqs().map((f,i)=>`<details${i===0?' open':''}><summary>${_esc(f.q)}</summary><p>${_esc(f.a)}</p></details>`).join('')}</div>`;
 }
 // ── সাবস্ক্রাইব ──
 function renderSubscribe(){
@@ -267,12 +269,33 @@ function subscribeOffers(e){
   toast('ধন্যবাদ! নতুন অফারের খবর পাবেন','success');
 }
 
+// ── সংখ্যায় আমরা ──
+function renderStats(){
+  const el=$('statsWrap');if(!el) return;
+  const prods=shopProducts().length,cats=shopCats().length;
+  const orders=(DB.sales||[]).length+(DB.orders||[]).filter(o=>o.status==='Delivered').length;
+  const all=_rvPublic?_rvSummary(_rvPublic()):{count:0,avg:0};
+  const cell=(n,l)=>`<div><b>${n}</b><span>${l}</span></div>`;
+  el.innerHTML=cell(prods,'পণ্য')+cell(cats,'ক্যাটাগরি')+(orders>=10?cell(orders+'+','সফল অর্ডার'):'')+(all.count?cell(all.avg.toFixed(1)+' ★',`${all.count}টি রিভিউ`):'');
+}
+// ── ক্রেতারা কী বলছেন ──
+function renderVoices(){
+  const el=$('voicesWrap');if(!el||!window._rvPublic) return;
+  const list=_rvPublic().filter(r=>_rvRating(r)>=4&&String(r.comment||'').trim().length>=8).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,3);
+  el.hidden=!list.length;if(!list.length) return;
+  el.innerHTML=`<h2 id="voicesTitle">ক্রেতারা কী বলছেন</h2><div class="voice-grid">${list.map(r=>{const p=_rvProduct(r);return `<figure class="voice-card">
+    <div>${_starHtml(_rvRating(r),15)}</div>
+    <blockquote data-no-i18n>${_esc(r.comment)}</blockquote>
+    <figcaption><b data-no-i18n>${_esc(r.custName||'ক্রেতা')}</b><button type="button" data-id="${_esc(p.id)}" onclick="openProductQuickView(this.dataset.id)" data-no-i18n>${_esc(p.name)}</button></figcaption></figure>`;}).join('')}</div>
+    <button type="button" class="see-all voice-all" onclick="openReviewsPage()">সব রিভিউ দেখুন</button>`;
+}
+
 // ── সব একসাথে আঁকা ──
 function renderHomeSections(){
   buildHomeSections();
   if(!$('homeSections')) return;
   renderSeason();renderFlash();renderReorder();renderCombos();renderNewest();renderRecentRail();
-  renderDeliveryInfo();renderStoreInfo();renderFaq();renderSubscribe();
+  renderStats();renderVoices();renderDeliveryInfo();renderStoreInfo();renderFaq();renderSubscribe();
 }
 (function(){
   const orig=window.renderShop;

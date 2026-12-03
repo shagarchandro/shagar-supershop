@@ -90,3 +90,22 @@
   .flash-clock span{min-width:46px}
   .sub-form{width:100%}.sub-form input{flex:1;width:auto;min-width:0}
 }
+
+/* v30: হোম সেকশন আপডেট */
+#shopPanel .home-section h2,.rail-head h2{position:relative;padding-left:12px}
+#shopPanel .home-section h2::before,.rail-head h2::before{content:'';position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:4px;background:linear-gradient(var(--leaf,#0a7d43),var(--accent,#f5a623))}
+.hs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:26px 16px 0}
+#shopPanel .hs-stats{margin-top:32px}
+#shopPanel .hs-stats{padding:0 16px}
+.hs-stats>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 8px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--leaf,#0a7d43) 9%,var(--card)),var(--card))}
+.hs-stats b{font-size:26px;line-height:1.2;color:var(--leaf,#0a7d43);font-variant-numeric:tabular-nums}
+.hs-stats span{font-size:12.5px;color:var(--text2)}
+.voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.voice-card{display:flex;flex-direction:column;gap:10px;margin:0;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.voice-card blockquote{margin:0;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.voice-card blockquote::before{content:'“';display:block;height:18px;font-size:34px;line-height:1;color:var(--leaf,#0a7d43);opacity:.5}
+.voice-card figcaption{display:flex;flex-direction:column;gap:2px;margin-top:auto;font-size:13px}
+.voice-card figcaption button{align-self:flex-start;max-width:100%;padding:0;border:0;background:none;color:var(--text2);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voice-all{margin-top:10px}
+.faq-list details[open]{border-color:color-mix(in srgb,var(--leaf,#0a7d43) 45%,var(--border))}
+.faq-list details[open] summary{color:var(--leaf,#0a7d43)}

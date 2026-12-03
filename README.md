@@ -67,6 +67,7 @@ css/
   30-checkout.css          # চেকআউট ফর্ম ও অর্ডার ট্র্যাকার
   31-search-filters.css    # সার্চ সাজেশন, ফিল্টার, ভ্যারিয়েন্ট, স্কেলেটন
   32-receipt.css           # ৮০ মিমি থার্মাল রিসিপ্ট
+  33-account.css           # কার্টের প্রগ্রেস, উইশলিস্ট কার্ড, প্রোফাইল
   splash.css
 js/
   01-data-store.js
@@ -114,5 +115,6 @@ js/
   43-mobile-nav.js          # মোবাইলের নিচের নেভিগেশন
   44-checkout-tracking.js   # চেকআউট (ঠিকানা, সময়, পেমেন্ট) ও অর্ডার ট্র্যাকিং
   45-search-filters.js      # সার্চ সাজেশন, ভয়েস, ফিল্টার, ভ্যারিয়েন্ট, শেয়ার লিংক
+  46-account-polish.js      # কার্ট, উইশলিস্ট ও প্রোফাইল আপডেট
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
