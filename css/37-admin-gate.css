@@ -1,0 +1,9 @@
+/* ══ অ্যাডমিন গেট (v35): ক্রেতাদের পেজে Admin বাটন লুকানো ══ */
+body:not(.adm-ok):not(.adm-show) #topbar #navAdmin{display:none!important}
+.ag-card{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.ag-card>span:first-child{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--card2);font-size:20px}
+.ag-card b{display:block;font-size:14px}
+.ag-card small{display:block;font-size:12px;color:var(--text2)}
+.ag-card i{margin-left:auto;font-style:normal;font-size:20px;color:var(--text2)}
+.ag-card:hover{border-color:var(--accent,#0a7d43)}
+.ag-card:focus-visible{outline:2px solid var(--accent,#0a7d43);outline-offset:2px}

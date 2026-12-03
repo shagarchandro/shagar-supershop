@@ -1,0 +1,46 @@
+/* ══ অ্যাডমিন সাইডবার (v32) ══ */
+body.admin-mode #sidebar{display:flex;flex-direction:column}
+body.admin-mode #sidebar .sidebar-section{flex:none}
+body.admin-mode #sidebar .sidebar-label{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;border-radius:10px;margin:0 10px;padding:12px 10px 5px}
+body.admin-mode #sidebar .sidebar-label::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:3px;transition:transform .2s;opacity:.7}
+body.admin-mode #sidebar .sidebar-label[aria-expanded=false]::after{transform:rotate(-45deg)}
+body.admin-mode #sidebar .sidebar-label:hover{color:#fff}
+body.admin-mode #sidebar .sidebar-section.sb-shut .sidebar-item{display:none}
+body.admin-mode #sidebar .sidebar-item{position:relative;transition:background .15s,transform .15s}
+body.admin-mode #sidebar .sidebar-item:hover:not(.active){transform:translateX(2px)}
+body.admin-mode #sidebar .sidebar-item.active::before{content:'';position:absolute;left:-10px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--accent,#f5a623)}
+body.admin-mode #sidebar :is(.sidebar-label,.sidebar-item):focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#sideEmpty{margin:6px 20px;font-size:12.5px;color:rgba(255,255,255,.65)}
+#sideEmpty[hidden]{display:none}
+body.admin-mode #sidebarProfile{position:relative}
+#sideRailBtn{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid var(--sidebar,#fff);border-radius:50%;background:var(--adm,#0a7d43);color:#fff;cursor:pointer;z-index:2}
+body.admin-mode #sidebarProfile #sideRailBtn{width:26px;height:26px;background:var(--adm,#0a7d43)!important;border:2px solid var(--sidebar,#fff)!important}
+#sideRailBtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#sideToday{display:flex;align-items:center;gap:10px;width:calc(100% - 20px);margin:12px 10px 14px;padding:10px 12px;border:0;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.07));color:#fff;font:inherit;text-align:left;cursor:pointer}
+#sideToday .sb-t-ic{font-size:22px}
+#sideToday small{display:block;font-size:11px;opacity:.75}
+#sideToday b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+#sideToday em{font-size:11px;font-style:normal;opacity:.75}
+#sideToday:focus-visible{outline:2px solid #fff}
+@media(min-width:769px){
+  body.admin-mode #sidebar,body.admin-mode #adminContent{transition:width .25s ease,margin-left .25s ease}
+  body.admin-mode.side-rail #sidebar{width:76px;overflow-x:hidden}
+  body.admin-mode.side-rail #adminContent{margin-left:76px}
+  body.admin-mode.side-rail #sideRailBtn svg{transform:rotate(180deg)}
+  body.admin-mode.side-rail #sidebarProfile{margin:10px 8px 4px!important;padding:8px 4px!important}
+  body.admin-mode.side-rail #sidebarProfile>div{justify-content:center;flex-wrap:wrap}
+  body.admin-mode.side-rail #sidebarProfile>div>div:not(#sidebarAvatar),body.admin-mode.side-rail #sidebarProfile>div>button,body.admin-mode.side-rail #sidebarProfile>div:nth-child(2){display:none!important}
+  body.admin-mode.side-rail #sideRailBtn{right:-12px;top:4px}
+  body.admin-mode.side-rail .adm-side-search,body.admin-mode.side-rail #sideEmpty{display:none}
+  body.admin-mode.side-rail #sidebar .sidebar-label{height:1px;margin:8px 16px;padding:0;overflow:hidden;font-size:0;background:rgba(255,255,255,.18);pointer-events:none}
+  body.admin-mode.side-rail #sidebar .sidebar-label::after{display:none}
+  body.admin-mode.side-rail #sidebar .sidebar-section.sb-shut .sidebar-item{display:flex}
+  body.admin-mode.side-rail #sidebar .sidebar-item{width:56px;height:44px;margin:2px 10px;padding:0;justify-content:center;font-size:0;gap:0}
+  body.admin-mode.side-rail #sidebar .sidebar-item .icon{margin:0}
+  body.admin-mode.side-rail #sidebar .sidebar-item>span:not(.icon){position:absolute;top:3px;right:3px;font-size:10px!important;margin:0!important;padding:1px 5px!important}
+  body.admin-mode.side-rail #sidebar .sidebar-item.active::before{left:-10px}
+  body.admin-mode.side-rail #sideToday{width:56px;padding:8px 0;justify-content:center}
+  body.admin-mode.side-rail #sideToday>div{display:none}
+}
+@media(max-width:768px){#sideRailBtn{display:none}}
+@media(prefers-reduced-motion:reduce){body.admin-mode #sidebar,body.admin-mode #adminContent,body.admin-mode #sidebar .sidebar-item{transition:none}}

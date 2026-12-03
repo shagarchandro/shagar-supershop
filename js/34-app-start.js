@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   window.addEventListener('resize',_checkTopnavScrollEnd);
 
   // ── SESSION RESTORE ──
-  if(sessionStorage.getItem('ss_admin_session')==='1'){
+  if(gateValid()){
     isAdmin=true;
     const staffId=sessionStorage.getItem('ss_staff_id');
     currentStaff=staffId?(DB.staff||[]).find(s=>s.id===staffId)||null:null;
