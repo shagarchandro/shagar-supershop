@@ -1,0 +1,32 @@
+/* ══ অনলাইন অর্ডার ব্যবস্থাপনা আপডেট ══ */
+#omBar{margin-bottom:14px}
+.om-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.om-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font:inherit;text-align:left}
+button.om-card{cursor:pointer}
+.om-card.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.om-ic{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:11px;font-size:19px;background:var(--card2)}
+.om-card b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.om-card small{display:block;font-size:11px;color:var(--text2)}
+.om-card.warn .om-ic{background:color-mix(in srgb,var(--warning) 25%,var(--card))}
+.om-card.info .om-ic{background:color-mix(in srgb,#3b82f6 22%,var(--card))}
+.om-card.ok .om-ic{background:color-mix(in srgb,var(--success) 22%,var(--card))}
+.om-card.bad .om-ic{background:color-mix(in srgb,var(--danger) 22%,var(--card))}
+.om-alert{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;font-size:13px;background:color-mix(in srgb,var(--warning) 16%,var(--card));border:1px solid color-mix(in srgb,var(--warning) 40%,var(--border))}
+.om-sort{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.om-sort select{min-height:34px;padding:0 8px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit}
+.om-sub{display:block;margin-top:2px;font-size:11px;color:var(--text2)}
+.om-row td:first-child{box-shadow:inset 4px 0 0 var(--border)}
+.om-row.om-Pending td:first-child{box-shadow:inset 4px 0 0 var(--warning)}
+.om-row.om-Confirmed td:first-child{box-shadow:inset 4px 0 0 #3b82f6}
+.om-row.om-Delivered td:first-child{box-shadow:inset 4px 0 0 var(--success)}
+.om-row.om-Cancelled td:first-child{box-shadow:inset 4px 0 0 var(--danger)}
+.om-row.om-Cancelled td:not(:last-child){opacity:.6}
+select.om-st{font-weight:700}
+select.om-st-Pending{color:var(--warning)!important}
+select.om-st-Confirmed{color:#3b82f6!important}
+select.om-st-Delivered{color:var(--success)!important}
+select.om-st-Cancelled{color:var(--danger)!important}
+.pm-menu button.btn{border:0;box-shadow:none}
+.om-act{align-items:center}
+.om-next{white-space:nowrap}
+@media(max-width:480px){.om-sort{width:100%}.om-sort select{flex:1}}

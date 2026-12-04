@@ -1,0 +1,25 @@
+/* ══ রিভিউ ব্যবস্থাপনা আপডেট ══ */
+#rvxPanel{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:18px;align-items:center;margin-bottom:14px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.rvx-avg{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px}
+.rvx-avg b{font-size:42px;line-height:1}
+.rvx-avg small{font-size:11px;color:var(--text2)}
+.rvx-dist{display:grid;gap:4px}
+.rvx-dist button{display:grid;grid-template-columns:34px 1fr 28px;gap:8px;align-items:center;padding:3px 6px;border:1px solid transparent;border-radius:8px;background:none;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.rvx-dist button:hover,.rvx-dist button:focus-visible{background:var(--card2);outline:none}
+.rvx-dist button.on{border-color:var(--accent);background:var(--card2)}
+.rvx-dist span:last-child{text-align:right;color:var(--text2)}
+.rvx-dist i{display:block;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.rvx-dist em{display:block;height:100%;border-radius:99px;background:var(--star,#f5a623)}
+.rvx-kpi{display:grid;grid-template-columns:repeat(3,auto);gap:14px}
+.rvx-kpi b{display:block;font-size:20px}
+.rvx-kpi small{font-size:11px;color:var(--text2)}
+.rvx-who{display:flex;gap:10px;align-items:center;min-width:0}
+.rvx-av{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:50%;font-weight:700;background:color-mix(in srgb,var(--accent) 22%,var(--card));color:var(--text)}
+.rvx-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rvx-chip{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:var(--card2);color:var(--text2)}
+.rvx-chip.ok{background:color-mix(in srgb,var(--success) 18%,var(--card));color:var(--success)}
+.rvx-chip.warn{background:color-mix(in srgb,var(--warning) 22%,var(--card));color:var(--warning)}
+.rvx-chip.bad{background:color-mix(in srgb,var(--danger) 20%,var(--card));color:var(--danger)}
+.rvx-tpl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#page-reviews .toolbar select{min-height:38px}
+@media(max-width:700px){#rvxPanel{grid-template-columns:1fr}.rvx-avg{flex-direction:row;gap:10px}.rvx-kpi{grid-template-columns:repeat(3,1fr)}}

@@ -1,0 +1,45 @@
+/* ══ বাকি · খরচ · ক্যাশবুক আপডেট ══ */
+.ac-bar{margin-bottom:14px}
+.ac-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.ac-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.ac-ic{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:11px;font-size:19px;background:var(--card2)}
+.ac-card b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.ac-card b em{margin-left:6px;font-size:11px;font-style:normal;font-weight:600}
+.ac-card b em.up{color:var(--success)}.ac-card b em.down{color:var(--danger)}
+.ac-card small{display:block;font-size:11px;color:var(--text2)}
+.ac-card.ok .ac-ic{background:color-mix(in srgb,var(--success) 22%,var(--card))}
+.ac-card.bad .ac-ic{background:color-mix(in srgb,var(--danger) 22%,var(--card))}
+.ac-split{display:flex;height:12px;margin-top:12px;border-radius:99px;overflow:hidden;background:var(--card2);gap:2px}
+.ac-split>*{min-width:4px;border:0;padding:0}
+.ac-split button{cursor:pointer;opacity:.9;outline-offset:2px}
+.ac-split button.on{opacity:1;box-shadow:0 0 0 2px var(--text)}
+.ac-split button:disabled{cursor:default;opacity:.35}
+.ac-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:11px;color:var(--text2)}
+.ac-legend i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%}
+.ac-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.ac-lbl{font-size:12px;color:var(--text2)}
+.ac-chips button{min-height:34px;padding:0 14px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.ac-chips button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card));font-weight:600}
+.ac-sort{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.ac-sort select{min-height:34px;padding:0 8px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit}
+.ac-sub{display:block;margin-top:2px;font-size:11px;color:var(--text2)}
+.ac-prog{height:5px;margin-top:5px;border-radius:99px;background:var(--card2);overflow:hidden}
+.ac-prog span{display:block;height:100%;border-radius:99px;background:var(--success)}
+.ac-prog.bad span{background:var(--danger)}
+.ac-row td:first-child{box-shadow:inset 4px 0 0 var(--border)}
+.ac-row.ac-fresh td:first-child{box-shadow:inset 4px 0 0 var(--success)}
+.ac-row.ac-mid td:first-child{box-shadow:inset 4px 0 0 var(--warning)}
+.ac-row.ac-old td:first-child{box-shadow:inset 4px 0 0 var(--danger)}
+.ac-row.cbx-in td:first-child{box-shadow:inset 4px 0 0 var(--success)}
+.ac-row.cbx-out td:first-child{box-shadow:inset 4px 0 0 var(--danger)}
+.ac-act{align-items:center}
+.show-xs{display:none!important}
+.cbx-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cbx-week button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer}
+.cbx-week button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+.cbx-week i{display:flex;align-items:flex-end;width:100%;height:34px;padding:0 30%}
+.cbx-week em{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--success)}
+.cbx-week em.neg{background:var(--danger)}
+.cbx-week small{font-size:10px;color:var(--text2)}
+@media(max-width:700px){.show-xs{display:block!important}}
+@media(max-width:480px){.ac-sort{width:100%}.ac-sort select{flex:1}}

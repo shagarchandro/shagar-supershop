@@ -1,0 +1,33 @@
+/* ══ স্টাফ হাজিরা · বেতন আপডেট ══ */
+.hr-bar{margin-bottom:14px}
+.hr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.hr-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.hr-ic{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:11px;font-size:19px;background:var(--card2)}
+.hr-card b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.hr-card small{display:block;font-size:11px;color:var(--text2)}
+.hr-card.ok .hr-ic{background:color-mix(in srgb,var(--success) 22%,var(--card))}
+.hr-card.warn .hr-ic{background:color-mix(in srgb,var(--warning) 25%,var(--card))}
+.hr-card.bad .hr-ic{background:color-mix(in srgb,var(--danger) 22%,var(--card))}
+.hr-roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hr-who{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--border);border-radius:99px;background:var(--card)}
+.hr-who b{display:block;font-size:12px}
+.hr-who small{display:block;font-size:10px;color:var(--text2)}
+.hr-who.in{border-color:color-mix(in srgb,var(--success) 55%,var(--border))}
+.hr-who.late{border-color:color-mix(in srgb,var(--warning) 60%,var(--border))}
+.hr-who.absent{opacity:.65;border-style:dashed}
+.hr-av{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--accent) 22%,var(--card))}
+.hr-nm{display:flex;align-items:center;gap:10px;font-weight:600}
+.hr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hr-chips button{min-height:34px;padding:0 14px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.hr-chips button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card));font-weight:600}
+.hr-sub{display:block;margin-top:2px;font-size:11px;color:var(--text2)}
+.hr-row td:first-child{box-shadow:inset 4px 0 0 var(--border)}
+.hr-row.hr-ok td:first-child{box-shadow:inset 4px 0 0 var(--success)}
+.hr-row.hr-late td:first-child{box-shadow:inset 4px 0 0 var(--warning)}
+.hr-row.hr-go td:first-child{box-shadow:inset 4px 0 0 #3b82f6}
+.hr-act{align-items:center}
+.hr-prog{height:10px;margin-top:12px;border-radius:99px;background:var(--card2);overflow:hidden}
+.hr-prog span{display:block;height:100%;border-radius:99px;background:var(--success)}
+.hr-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:11px;color:var(--text2)}
+.hr-nav{display:inline-flex;gap:4px}
+#pyBar .hr-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
