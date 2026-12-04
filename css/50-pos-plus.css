@@ -1,0 +1,32 @@
+/* ══ POS প্লাস ══ */
+.px-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.px-sel{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.px-sel select{height:30px;padding:0 8px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text);font:inherit;font-size:12px}
+.px-tog{height:30px;padding:0 12px;border:1px solid var(--border);border-radius:99px;background:var(--card2);color:var(--text2);font:inherit;font-size:12px;cursor:pointer}
+.px-tog.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.px-size{display:inline-flex;margin-left:auto;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.px-size button{width:30px;height:28px;border:0;background:var(--card2);color:var(--text2);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.px-size button.on{background:var(--accent);color:#fff}
+.pos-products.px-s{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))!important;gap:6px}
+.pos-products.px-l{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))!important;gap:12px}
+.pos-products.px-s .pos-card h4{font-size:11px}.pos-products.px-s .pos-stock-label,.pos-products.px-s .pos-img{transform:none}
+.px-disc{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 8px}
+.px-disc button{min-height:28px;padding:0 10px;border:1px solid var(--border);border-radius:99px;background:var(--card2);color:var(--text);font:inherit;font-size:11px;cursor:pointer}
+.px-disc button.on{background:var(--success);border-color:var(--success);color:#fff}
+.px-disc button.x{color:var(--danger)}
+#pxCust{margin-top:6px}
+.px-c{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;background:var(--card2);font-size:12px}
+.px-c b{font-size:12px}.px-c span{color:var(--text2)}
+.px-c.new{color:var(--text2)}
+.px-c em{font-style:normal;font-weight:700;color:var(--danger);margin-left:auto}
+.px-c.due{border:1px solid color-mix(in srgb,var(--danger) 45%,var(--border))}
+.px-rec{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.px-rec small{font-size:10px;color:var(--text2)}
+.px-rec button{min-height:26px;padding:0 10px;border:1px solid var(--border);border-radius:99px;background:var(--card2);color:var(--text);font:inherit;font-size:11px;cursor:pointer;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px-undo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--warning) 16%,var(--card));font-size:12px}
+.px-undo[hidden]{display:none}
+.px-undo button{border:0;background:none;color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.px-today{margin-left:8px;color:var(--text2);font-weight:500}
+.px-keys{display:grid;gap:6px}
+.px-keys div{display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:9px;background:var(--card2);font-size:13px}
+.px-keys kbd{min-width:62px;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);font:inherit;font-size:12px;font-weight:700;text-align:center}

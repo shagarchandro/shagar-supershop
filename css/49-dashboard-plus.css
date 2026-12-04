@@ -1,0 +1,31 @@
+/* ══ ড্যাশবোর্ড প্লাস ══ */
+.dp-wrap{margin-bottom:16px}
+.dp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.dp-kpis>div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.dp-kpis small{font-size:11px;color:var(--text2)}
+.dp-kpis b{font-size:20px;font-weight:800;color:var(--text)}
+.dp-kpis em{font-style:normal;font-size:12px;font-weight:700;color:var(--text2)}
+.dp-kpis em.up{color:var(--success)}.dp-kpis em.down{color:var(--danger)}
+.dp-kpis span{font-size:10px;color:var(--text2)}
+.dp-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+.dp-card{padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);min-width:0}
+.dp-card h4{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--text)}
+.dp-card h5{margin:14px 0 6px;font-size:12px;color:var(--text)}
+.dp-hours{display:flex;align-items:flex-end;gap:3px;height:110px}
+.dp-h{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.dp-h i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--accent) 45%,var(--card2))}
+.dp-h.peak i{background:var(--accent)}
+.dp-h.now i{outline:2px solid var(--warning);outline-offset:1px}
+.dp-h small{height:12px;font-size:9px;color:var(--text2)}
+.dp-note{margin:8px 0 0;font-size:12px;color:var(--text2)}
+.dp-split{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin-bottom:10px}
+.dp-leg,.dp-best,.dp-low{list-style:none;margin:0;padding:0;font-size:12px}
+.dp-leg li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.dp-leg li span{flex:0 0 9px;height:9px;border-radius:50%}
+.dp-leg b{margin-left:auto}.dp-leg small{width:34px;text-align:right;color:var(--text2)}
+.dp-best li,.dp-low li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--border)}
+.dp-best li span,.dp-low li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-low li b{color:var(--warning)}.dp-low li.out b{color:var(--danger)}
+.dp-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+@media(max-width:900px){.dp-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.dp-kpis{grid-template-columns:repeat(2,1fr)}.dp-kpis b{font-size:17px}}

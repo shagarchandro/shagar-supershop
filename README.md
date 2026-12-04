@@ -82,6 +82,9 @@ css/
   45-people-mgmt.css       # কাস্টমার ও অ্যাপয়েন্টমেন্ট: কার্ড, ফিল্টার
   46-hr-mgmt.css           # হাজিরা ও বেতন: কার্ড, উপস্থিতি তালিকা
   47-system-mgmt.css       # লগ, AI সহকারী, সেটিংস: সার্চ ও কার্ড
+  48-quick-tools.css       # দ্রুত কাজ: GRN, Float, তুলনা, ব্যাকআপ
+  49-dashboard-plus.css    # ড্যাশবোর্ড প্লাস
+  50-pos-plus.css          # POS প্লাস
   splash.css
 js/
   01-data-store.js
@@ -144,5 +147,8 @@ js/
   58-people-mgmt.js         # কাস্টমার লিস্ট / অ্যাপয়েন্টমেন্ট আপডেট
   59-hr-mgmt.js             # স্টাফ হাজিরা / বেতন আপডেট
   60-system-mgmt.js         # কার্যক্রম লগ / AI / সেটিংস আপডেট
+  61-quick-tools.js         # দ্রুত কাজ আপডেট
+  62-dashboard-plus.js      # ড্যাশবোর্ড প্লাস
+  63-pos-plus.js            # POS প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
