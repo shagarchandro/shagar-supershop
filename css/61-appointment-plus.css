@@ -1,0 +1,27 @@
+/* ══ অ্যাপয়েন্টমেন্ট প্লাস ══ */
+.az-bar{display:grid;gap:10px;margin:0 0 12px}
+.az-sum{display:flex;flex-wrap:wrap;gap:8px}
+.az-sum span{background:var(--card2);border:1px solid var(--border);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--text2)}
+.az-sum b{color:var(--text);margin-left:4px}.az-sum .bad{border-color:var(--danger)}
+.az-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.az-chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}
+.az-chips button,.az-slots button{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.az-slots{margin:-4px 0 8px}.az-slots small{color:var(--text2);font-size:11px}
+.az-slots>div{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.az-slots button.on{background:#0b7a4b;color:#fff;border-color:transparent}
+.az-conf.bad{background:rgba(255,77,109,.1);border:1px solid var(--danger);border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:10px;color:var(--danger)}
+.az-t{display:block}
+.az-tl{display:grid;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+.az-h{display:grid;grid-template-columns:56px 1fr;border-bottom:1px solid var(--border);min-height:46px}
+.az-h:last-child{border-bottom:0}
+.az-hl{font-size:11px;color:var(--text2);padding:8px 6px;border-right:1px solid var(--border);background:var(--card2)}
+.az-hb{padding:6px;display:grid;gap:5px}
+.az-ev{border-left:4px solid var(--warning);background:var(--card2);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;display:grid;gap:1px}
+.az-ev small{color:var(--text2)}
+.az-ev.st-confirmed{border-left-color:var(--info,#3b82f6)}.az-ev.st-done{border-left-color:var(--success);opacity:.8}
+.az-ev.st-cancelled{border-left-color:var(--danger);opacity:.55;text-decoration:line-through}
+.az-free{background:none;border:1px dashed var(--border);color:var(--text2);border-radius:8px;font:inherit;font-size:11px;cursor:pointer;padding:6px}
+.az-fr{display:grid;gap:6px;margin-top:10px;max-height:340px;overflow:auto}
+.az-hit,.az-q{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font:inherit;font-size:13px}
+.az-hit{cursor:pointer}.az-hit small,.az-q small{display:block;font-size:11px;color:var(--text2)}
+.az-none,.az-hint{font-size:12px;color:var(--text2);text-align:center;padding:8px}

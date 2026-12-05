@@ -94,6 +94,10 @@ css/
   57-due-plus.css          # বাকি প্লাস
   58-expense-plus.css      # খরচ প্লাস
   59-cashbook-plus.css     # ক্যাশবুক প্লাস
+  60-customer-plus.css     # কাস্টমার প্লাস
+  61-appointment-plus.css  # অ্যাপয়েন্টমেন্ট প্লাস
+  62-payroll-plus.css      # বেতন প্লাস
+  63-attendance-plus.css   # হাজিরা প্লাস
   splash.css
 js/
   01-data-store.js
@@ -168,5 +172,9 @@ js/
   70-due-plus.js           # বাকি প্লাস
   71-expense-plus.js       # খরচ প্লাস
   72-cashbook-plus.js      # ক্যাশবুক প্লাস
+  73-customer-plus.js      # কাস্টমার প্লাস
+  74-appointment-plus.js   # অ্যাপয়েন্টমেন্ট প্লাস
+  75-payroll-plus.js       # বেতন প্লাস
+  76-attendance-plus.js    # হাজিরা প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
