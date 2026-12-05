@@ -85,6 +85,11 @@ css/
   48-quick-tools.css       # দ্রুত কাজ: GRN, Float, তুলনা, ব্যাকআপ
   49-dashboard-plus.css    # ড্যাশবোর্ড প্লাস
   50-pos-plus.css          # POS প্লাস
+  51-product-plus.css      # পণ্য ব্যবস্থাপনা প্লাস
+  52-category-plus.css     # ক্যাটাগরি প্লাস
+  53-orders-plus.css       # অনলাইন অর্ডার প্লাস
+  54-review-plus.css       # রিভিউ প্লাস
+  55-sales-plus.css        # বিক্রয় ইতিহাস প্লাস
   splash.css
 js/
   01-data-store.js
@@ -150,5 +155,10 @@ js/
   61-quick-tools.js         # দ্রুত কাজ আপডেট
   62-dashboard-plus.js      # ড্যাশবোর্ড প্লাস
   63-pos-plus.js            # POS প্লাস
+  64-product-plus.js        # পণ্য ব্যবস্থাপনা প্লাস
+  65-category-plus.js       # ক্যাটাগরি প্লাস
+  66-orders-plus.js         # অনলাইন অর্ডার প্লাস
+  67-review-plus.js         # রিভিউ প্লাস
+  68-sales-plus.js          # বিক্রয় ইতিহাস প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

@@ -1,0 +1,36 @@
+/* ══ অনলাইন অর্ডার প্লাস ══ */
+.ox-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.ox-sel{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+.ox-sel select{height:30px;max-width:170px;padding:0 8px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text);font:inherit;font-size:12px}
+.ox-new{min-height:30px;padding:0 12px;border:1px solid var(--accent);border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ox-new.on{background:var(--accent);color:#fff}
+.ox-badge{margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;vertical-align:middle}
+.ox-board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.ox-col{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--border);border-top:3px solid var(--border);border-radius:14px;background:var(--card2);min-height:160px}
+.ox-col.warn{border-top-color:var(--warning)}.ox-col.info{border-top-color:#4c8bf5}.ox-col.ok{border-top-color:var(--success)}.ox-col.bad{border-top-color:var(--danger)}
+.ox-col.over{outline:2px dashed var(--accent);outline-offset:2px}
+.ox-col header{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.ox-col header b{padding:1px 9px;border-radius:99px;background:var(--card);font-size:12px}
+.ox-tot{font-size:11px;color:var(--text2)}
+.ox-list{display:flex;flex-direction:column;gap:8px;max-height:620px;overflow:auto}
+.ox-card{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--card);cursor:grab}
+.ox-card.fresh{border-color:var(--accent)}
+.ox-card.drag{opacity:.4}
+.ox-top{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--text2)}
+.ox-nm{font-size:13px}
+.ox-meta{font-size:11px;color:var(--text2)}
+.ox-act{display:flex;justify-content:space-between;gap:6px;margin-top:4px}
+.ox-none{margin:0;padding:10px;font-size:12px;color:var(--text2);text-align:center}
+.ox-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:12px}
+.ox-tools select{height:30px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text);font:inherit}
+.ox-short{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--danger) 12%,var(--card));font-size:12px}
+.ox-ptab{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.ox-ptab table{width:100%;border-collapse:collapse;font-size:13px}
+.ox-ptab th,.ox-ptab td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left}
+.ox-ptab tr.short td{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.ox-info{margin-bottom:12px}
+.ox-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ox-chip{padding:4px 10px;border-radius:99px;background:var(--card2);font-size:11px}
+.ox-chip.good{background:color-mix(in srgb,var(--success) 16%,var(--card))}
+.ox-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:700px){.ox-board{grid-template-columns:repeat(4,78vw)}}
