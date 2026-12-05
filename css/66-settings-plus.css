@@ -1,0 +1,21 @@
+/* ══ সেটিংস প্লাস ══ */
+.sg-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.sg-done{display:flex;gap:12px;align-items:center;flex:1;min-width:220px}
+.sg-ring{--p:0;width:48px;height:48px;border-radius:50%;background:conic-gradient(#0b7a4b calc(var(--p)*1%),rgba(127,127,127,.2) 0);display:grid;place-items:center;flex-shrink:0;position:relative}
+.sg-ring::before{content:'';position:absolute;inset:5px;background:var(--card2);border-radius:50%}
+.sg-ring b{position:relative;font-size:12px}
+.sg-miss{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.sg-miss button{border:1px dashed var(--warning);background:none;color:var(--text);border-radius:99px;padding:2px 10px;font:inherit;font-size:11px;cursor:pointer}
+.sg-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sg-tools small{color:var(--text2);font-size:11px}
+.sg-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warning);margin-left:6px;vertical-align:middle}
+#page-settings .sg-bad{border-color:var(--danger)!important;box-shadow:0 0 0 2px rgba(233,69,96,.25)}
+.sg-link{background:none;border:0;color:#0b7a4b;font:inherit;font-size:11px;cursor:pointer;padding:3px 0}
+.sg-ban{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.sg-ban img{height:54px;border-radius:6px;border:1px solid var(--border)}.sg-ban img.x{display:none}
+#sgPrev{display:flex}
+.sg-rc{background:#fff;color:#222;width:240px;padding:14px;border-radius:6px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);text-align:center;display:grid;gap:2px}
+.sg-rc small{color:#666}.sg-rc hr{border:0;border-top:1px dashed #aaa;margin:6px 0;width:100%}
+.sg-r{display:flex;justify-content:space-between}.sg-r.tot{font-weight:700}
+.sg-days{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sg-days label{display:flex;gap:4px;align-items:center;border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:13px}
+.sg-h{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}
+.sg-ht{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.sg-ht small{color:var(--text2)}.sg-ht button{margin-left:auto}
+.sg-hc{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}.sg-hc span{color:var(--text2);min-width:90px}.sg-hc s{opacity:.6}

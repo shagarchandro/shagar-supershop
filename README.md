@@ -98,6 +98,11 @@ css/
   61-appointment-plus.css  # অ্যাপয়েন্টমেন্ট প্লাস
   62-payroll-plus.css      # বেতন প্লাস
   63-attendance-plus.css   # হাজিরা প্লাস
+  64-ai-plus.css           # AI প্লাস
+  65-log-plus.css          # লগ প্লাস
+  66-settings-plus.css     # সেটিংস প্লাস
+  67-delivery-plus.css     # ডেলিভারি প্লাস
+  68-pdf-plus.css          # PDF প্লাস
   splash.css
 js/
   01-data-store.js
@@ -176,5 +181,10 @@ js/
   74-appointment-plus.js   # অ্যাপয়েন্টমেন্ট প্লাস
   75-payroll-plus.js       # বেতন প্লাস
   76-attendance-plus.js    # হাজিরা প্লাস
+  77-ai-plus.js            # AI প্লাস
+  78-log-plus.js           # লগ প্লাস
+  79-settings-plus.js      # সেটিংস প্লাস
+  80-delivery-plus.js      # ডেলিভারি প্লাস
+  81-pdf-plus.js           # PDF প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

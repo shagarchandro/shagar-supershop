@@ -1,0 +1,6 @@
+/* ══ PDF প্লাস ══ */
+.pf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.pf-r{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--card2)}
+.pf-r.on{border-color:#0b7a4b;background:rgba(11,122,75,.1)}.pf-r b{display:block;font-size:13px}.pf-r small{font-size:11px;color:var(--text2)}
+.pf-o{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:12px}.pf-o select,.pf-o input[type=text],.pf-o input:not([type]){margin-left:4px}
+.pf-c{display:flex;gap:4px;align-items:center}.pf-s{margin-top:10px;font-size:12px;color:var(--text2)}

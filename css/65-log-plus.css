@@ -1,0 +1,23 @@
+/* ══ কার্যক্রম লগ প্লাস ══ */
+.lg-bar{display:grid;gap:10px;margin-bottom:12px}
+.lg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.lg-c{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+.lg-c b{display:block;font-size:20px}.lg-c small{font-size:11px;color:var(--text2)}
+.lg-c.ok b{color:var(--success)}.lg-c.bad b{color:var(--danger)}
+.lg-row{display:flex;gap:8px;flex-wrap:wrap}.lg-row input{flex:1;min-width:180px}
+.lg-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lg-chips button:not(.btn){border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.lg-chips button.on{background:#0b7a4b;color:#fff;border-color:transparent}
+.lg-chips .lg-x{color:var(--danger)}.lg-exp{margin-left:auto}
+.lg-viz{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.lg-hrs{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:44px;align-items:end}
+.lg-hrs i{background:#0b7a4b55;border-radius:2px 2px 0 0;display:block}.lg-hrs i.pk{background:#0b7a4b}
+.lg-hl{display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-top:2px}
+.lg-us{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--text2);margin-top:6px}.lg-us b{color:var(--text)}
+#page-activity mark{background:#ffe066;color:#222;border-radius:3px;padding:0 2px}
+#page-activity .al-item{position:relative}
+#page-activity .al-item.lg-imp{border-left:3px solid var(--danger)}
+#page-activity .al-item.lg-pin{background:rgba(255,200,0,.08)}
+.lg-act{display:flex;gap:2px;margin-left:auto;opacity:.55}.lg-act button{background:none;border:0;cursor:pointer;font-size:14px;padding:4px}
+.al-item:hover .lg-act,.lg-act:focus-within{opacity:1}
+@media(max-width:600px){.lg-act{opacity:1}.lg-exp{margin-left:0}}

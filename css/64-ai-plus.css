@@ -1,0 +1,36 @@
+/* ══ AI সহকারী প্লাস ══ */
+.ay-panel{display:grid;gap:12px;margin-bottom:14px}
+.ay-t{font-size:13px;font-weight:700;margin-bottom:8px}.ay-t small{font-weight:400;color:var(--text2);font-size:11px}
+.ay-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.ay-card{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--card2);border:1px solid var(--border);border-left:4px solid var(--info,#4c7ef3);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--text);font:inherit}
+.ay-card.ok{border-left-color:var(--success)}.ay-card.warn{border-left-color:var(--warning)}.ay-card.bad{border-left-color:var(--danger)}
+.ay-card b{display:block;font-size:13px}.ay-card small{display:block;font-size:11px;color:var(--text2);margin-top:2px}
+.ay-none{font-size:12px;color:var(--text2)}
+.ay-cfg{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:12px}
+.ay-cfg select{margin-left:6px}
+.ay-scopes,.ay-groups,.ay-prompts,.ay-rec,.ay-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ay-scopes small,.ay-rec small{color:var(--text2);font-size:11px}
+.ay-scopes button,.ay-groups button,.ay-prompts button,.ay-rec button{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.ay-scopes button.on,.ay-groups button.on{background:#0b7a4b;color:#fff;border-color:transparent}
+.ay-cp{display:inline-flex}.ay-cp button:first-child{border-radius:99px 0 0 99px}.ay-cp button:last-child{border-radius:0 99px 99px 0;border-left:0;padding:5px 9px}
+.ay-usage{font-size:11px;color:var(--text2);margin-left:auto}
+#ayMic.on{background:var(--danger);color:#fff}
+.ay-u{display:flex;justify-content:flex-end;margin-bottom:10px}
+.ay-u>div{background:linear-gradient(135deg,#0b7a4b,#085c39);color:#fff;padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:13px;max-width:82%;line-height:1.5}
+.ay-a{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+.ay-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#748ffc,#4a6cf7);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.ay-body{flex:1;min-width:0;max-width:92%}
+.ay-md{background:var(--card2);border:1px solid var(--border);padding:12px 16px;border-radius:4px 14px 14px 14px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.ay-md p{margin:0 0 4px}.ay-md ul,.ay-md ol{margin:4px 0 6px 18px;padding:0}.ay-md li{margin:2px 0}
+.ay-md .ay-h{margin:8px 0 4px;font-size:14px}.ay-sp{height:6px}
+.ay-md code{background:rgba(127,127,127,.18);padding:1px 5px;border-radius:4px;font-size:12px}
+.ay-md pre{background:rgba(127,127,127,.15);padding:8px 10px;border-radius:8px;overflow:auto;font-size:12px}
+.ay-tr{display:flex;gap:8px;border-bottom:1px dashed var(--border);padding:2px 0}.ay-tr span{flex:1}
+.ay-typing::after{content:'▍';animation:ayb 1s steps(2) infinite}@keyframes ayb{50%{opacity:0}}
+.ay-acts{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}
+.ay-acts button{background:none;border:0;color:var(--text2);font:inherit;font-size:11px;cursor:pointer;padding:2px 6px}
+.ay-err{background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.3);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--danger);display:grid;gap:4px;margin-bottom:10px}
+.ay-err small{opacity:.7}
+.ay-sv{border-bottom:1px solid var(--border);padding:10px 0;display:grid;gap:6px}
+.ay-svq{font-size:12px;font-weight:700;color:var(--text2)}
+#page-ai .ai-prompts{display:none!important}
