@@ -90,6 +90,10 @@ css/
   53-orders-plus.css       # অনলাইন অর্ডার প্লাস
   54-review-plus.css       # রিভিউ প্লাস
   55-sales-plus.css        # বিক্রয় ইতিহাস প্লাস
+  56-notif-plus.css        # নোটিফিকেশন প্লাস
+  57-due-plus.css          # বাকি প্লাস
+  58-expense-plus.css      # খরচ প্লাস
+  59-cashbook-plus.css     # ক্যাশবুক প্লাস
   splash.css
 js/
   01-data-store.js
@@ -160,5 +164,9 @@ js/
   66-orders-plus.js         # অনলাইন অর্ডার প্লাস
   67-review-plus.js         # রিভিউ প্লাস
   68-sales-plus.js          # বিক্রয় ইতিহাস প্লাস
+  69-notif-plus.js          # নোটিফিকেশন প্লাস
+  70-due-plus.js           # বাকি প্লাস
+  71-expense-plus.js       # খরচ প্লাস
+  72-cashbook-plus.js      # ক্যাশবুক প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
