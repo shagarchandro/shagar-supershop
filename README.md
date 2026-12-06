@@ -111,6 +111,7 @@ css/
   74-icons-plus.css        # অ্যাডমিন আইকন প্লাস
   75-product-plus.css      # পণ্যের বিস্তারিত প্লাস
   76-download-center.css   # ডাউনলোড সেন্টার
+  77-search-plus.css       # দ্রুত সার্চ প্লাস
   splash.css
 js/
   01-data-store.js
@@ -202,5 +203,6 @@ js/
   87-icons-plus.js         # অ্যাডমিন আইকন প্লাস
   88-product-plus.js       # পণ্যের বিস্তারিত প্লাস
   89-download-center.js    # ডাউনলোড সেন্টার (Excel/CSV)
+  90-search-plus.js        # দ্রুত সার্চ প্লাস (Ctrl+K)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
