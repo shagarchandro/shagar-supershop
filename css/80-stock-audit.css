@@ -1,0 +1,26 @@
+/* ══ স্টক গণনা ও ক্ষতি ══ */
+.sa-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sa-c{position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;overflow:hidden}
+.sa-c small{display:block;font-size:12px;color:var(--text2)}.sa-c b{font-size:21px;font-variant-numeric:tabular-nums}
+.sa-c.bad b{color:#e03131}
+.sa-c i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:#0b7a4b;border-radius:0 4px 0 0}
+.sa-bar{flex-wrap:wrap;gap:8px}.sa-bar input[type=search],.sa-bar select,.sa-scan{height:36px;min-width:0}.sa-bar input[type=search]{flex:1 1 170px;max-width:240px}.sa-scan{flex:1 1 190px;max-width:230px}
+.sa-chk{display:flex;gap:5px;align-items:center;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.sa-table td small{display:block;font-size:11px;color:var(--text2)}.sa-table td b{font-weight:600}
+.sa-in{width:92px;height:34px;text-align:center;font-weight:700;border-radius:9px}
+.sa-rs{height:34px;font-size:12.5px;max-width:170px}.sa-rs:disabled{opacity:.35}
+.sa-neg{color:#e03131;font-weight:700}.sa-pos{color:#0b7a4b;font-weight:700}.sa-m{color:#0b7a4b;font-size:12px}.sa-na{color:var(--text2)}
+tr.sa-ok td{background:rgba(11,122,75,.06)!important}tr.sa-bad td{background:rgba(224,49,49,.07)!important}
+tr.sa-flash td{background:rgba(250,204,21,.35)!important;transition:background .6s}
+.sa-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}.sa-h small{display:block;font-size:12px;color:var(--text2)}
+.sa-rsum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;font-size:12.5px}.sa-rsum span{background:rgba(224,49,49,.1);border-radius:99px;padding:2px 10px}.sa-rsum em{font-style:normal;font-weight:700;color:#e03131}
+@media(max-width:900px){.sa-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sa-bar input[type=search],.sa-scan{max-width:none}}
+@media(max-width:640px){
+  #page-stockaudit .table-wrap{border:0;box-shadow:none;background:none;overflow:visible}
+  .sa-table{min-width:0!important}.sa-table thead{display:none}.sa-table,.sa-table tbody,.sa-table tr,.sa-table td{display:block;width:100%}
+  .sa-table tr{border:1px solid var(--border);border-radius:14px;margin-bottom:10px;padding:8px 12px;background:var(--card)}
+  .sa-table td{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0!important;border:0!important;background:none!important}
+  .sa-table td::before{content:attr(data-l);font-size:11.5px;color:var(--text2);flex-shrink:0}
+  .sa-table td:first-child{display:block}.sa-table td:first-child::before{display:none}
+  .sa-in{width:110px}.sa-bar .btn{flex:1 1 auto}
+}
