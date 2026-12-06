@@ -113,6 +113,7 @@ css/
   76-download-center.css   # ডাউনলোড সেন্টার
   77-search-plus.css       # দ্রুত সার্চ প্লাস
   78-store-side.css        # ফ্রন্টএন্ড সাইডবার প্লাস
+  79-navbar-plus.css       # নেভবার প্লাস
   splash.css
 js/
   01-data-store.js
@@ -206,5 +207,6 @@ js/
   89-download-center.js    # ডাউনলোড সেন্টার (Excel/CSV)
   90-search-plus.js        # দ্রুত সার্চ প্লাস (Ctrl+K)
   91-store-side.js         # ফ্রন্টএন্ড সাইডবার প্লাস
+  92-navbar-plus.js        # নেভবার প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

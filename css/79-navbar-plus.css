@@ -1,0 +1,20 @@
+/* ══ নেভবার প্লাস ══ */
+#topbar{transition:box-shadow .2s}
+body.nb-scrolled #topbar{box-shadow:0 6px 22px rgba(0,0,0,.28)}
+body:not(.admin-mode) .store-search{position:relative}
+.nb-clear{position:absolute;right:100px;top:50%;transform:translateY(-50%);width:26px!important;height:26px;border-radius:50%!important;border:0;background:#e6ede9!important;color:#3a4a42!important;font-size:12px!important;cursor:pointer;display:grid;place-items:center;padding:0}
+.nb-clear[hidden]{display:none}
+body:not(.admin-mode) .store-search input[type=search]::-webkit-search-cancel-button{display:none}
+/* ক্রেতার নেভবার: ছোট স্ক্রিনে */
+@media(max-width:480px){
+  body:not(.admin-mode) #topbar .logo span{display:none}
+  body:not(.admin-mode) #topbar .logo{font-size:22px}
+  body:not(.admin-mode) #topbar .topnav button{min-width:38px}
+  .nb-clear{right:96px}
+}
+/* অ্যাডমিন নেভবার: জায়গা কম হলে ধাপে ধাপে গুটানো */
+body.admin-mode #topbar #custUserBtn,body.admin-mode #topbar #userBtn{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1180px){body.admin-mode #topbar #searchBtn::after{content:''}body.admin-mode #topbar #netStatusChip,body.admin-mode #topbar #shortcutBtn{display:none}body.admin-mode #topbar #dcBtn{font-size:0;padding:6px 10px}body.admin-mode #topbar #dcBtn::before{content:'⬇️';font-size:15px}}
+@media(max-width:820px){body.admin-mode #topbar #soundBtn,body.admin-mode #topbar #langBtn{display:none}}
+@media(max-width:600px){body.admin-mode #topbar #dcBtn{display:none}body.admin-mode #topbar #navShop .nl{display:none}body.admin-mode #topbar #custUserBtn,body.admin-mode #topbar #userBtn{max-width:96px}}
+@media(prefers-reduced-motion:reduce){.nb-sug{animation:none}#topbar{transition:none}}
