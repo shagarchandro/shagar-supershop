@@ -115,6 +115,7 @@ css/
   78-store-side.css        # ফ্রন্টএন্ড সাইডবার প্লাস
   79-navbar-plus.css       # নেভবার প্লাস
   80-stock-audit.css       # স্টক গণনা ও ক্ষতি
+  81-sales-target.css      # বিক্রয় লক্ষ্যমাত্রা
   splash.css
 js/
   01-data-store.js
@@ -210,5 +211,6 @@ js/
   91-store-side.js         # ফ্রন্টএন্ড সাইডবার প্লাস
   92-navbar-plus.js        # নেভবার প্লাস
   93-stock-audit.js        # স্টক গণনা ও ক্ষতি (নতুন পেজ)
+  94-sales-target.js       # বিক্রয় লক্ষ্যমাত্রা ট্র্যাকার (নতুন পেজ)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
