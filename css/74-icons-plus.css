@@ -1,0 +1,19 @@
+/* ══ অ্যাডমিন আইকন প্লাস ══ */
+/* সাইডবার: রঙিন টাইল */
+body.admin-mode #sidebar .sidebar-item .icon .adm-ic{width:100%;height:100%;padding:5px;border-radius:9px;background:color-mix(in srgb,var(--ic,#fff) 20%,transparent);color:var(--ic,#e8fff3);transition:transform .2s,background .2s}
+body.admin-mode #sidebar .sidebar-item:hover .icon .adm-ic{transform:scale(1.08);background:color-mix(in srgb,var(--ic,#fff) 32%,transparent)}
+body.admin-mode #sidebar .sidebar-item.active .icon{background:transparent}
+body.admin-mode #sidebar .sidebar-item.active .icon .adm-ic{background:var(--ic,#fff);color:#0b3a24;box-shadow:0 4px 12px color-mix(in srgb,var(--ic,#fff) 45%,transparent)}
+/* কার্ডের শিরোনাম আইকন: রঙিন ছোট টাইল */
+body.admin-mode #adminContent :is(h3,h4,h5,summary,.section-title,.chart-box h3) .adm-ic.gap{width:1.55em;height:1.55em;padding:.28em;border-radius:.5em;background:color-mix(in srgb,var(--ic,currentColor) 16%,transparent);color:color-mix(in srgb,var(--ic,currentColor) 72%,#000);margin-right:.5em;vertical-align:-.45em}
+/* স্ট্যাট কার্ডের আইকন */
+body.admin-mode .stat-card .icon .adm-ic{background:color-mix(in srgb,var(--ic,var(--adm)) 14%,transparent)!important;color:color-mix(in srgb,var(--ic,var(--adm)) 72%,#000)!important}
+body.admin-mode .dash-mini-card .dm-icon .adm-ic{color:color-mix(in srgb,var(--ic,currentColor) 72%,#000)}
+/* বাটনের আইকন: স্থির, মসৃণ রেখা */
+body.admin-mode #adminContent .btn .adm-ic{stroke-width:2.1}
+body.admin-mode #adminContent .btn:hover .adm-ic{transform:translateY(-1px)}
+.adm-ic{transition:transform .15s,color .15s}
+/* অ্যালার্ট/ব্যাজ আইকন রঙ মেনে চলে */
+body.admin-mode .badge .adm-ic,body.admin-mode .pay-badge .adm-ic{color:currentColor}
+@media(prefers-reduced-motion:reduce){.adm-ic{transition:none}}
+body.admin-mode:not(.light-theme) #adminContent :is(h3,h4,h5,summary,.section-title) .adm-ic.gap,body.admin-mode:not(.light-theme) .stat-card .icon .adm-ic{color:var(--ic,currentColor)!important}

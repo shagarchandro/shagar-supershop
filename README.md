@@ -106,6 +106,10 @@ css/
   69-exchange-plus.css     # এক্সপোর্ট/ইমপোর্ট প্লাস
   70-track-plus.css        # অর্ডার ট্র্যাক প্লাস
   71-auth-plus.css         # লগইন/নিবন্ধন প্লাস
+  72-auth-ui.css           # লগইন/নিবন্ধন UI পলিশ
+  73-bill-plus.css         # POS বিলের বিবরণ প্লাস
+  74-icons-plus.css        # অ্যাডমিন আইকন প্লাস
+  75-product-plus.css      # পণ্যের বিস্তারিত প্লাস
   splash.css
 js/
   01-data-store.js
@@ -192,5 +196,9 @@ js/
   82-exchange-plus.js      # এক্সপোর্ট/ইমপোর্ট প্লাস
   83-track-plus.js         # অর্ডার ট্র্যাক প্লাস
   84-auth-plus.js          # লগইন/নিবন্ধন প্লাস
+  85-auth-ui.js            # লগইন/নিবন্ধন UI পলিশ
+  86-bill-plus.js          # POS বিলের বিবরণ প্লাস
+  87-icons-plus.js         # অ্যাডমিন আইকন প্লাস
+  88-product-plus.js       # পণ্যের বিস্তারিত প্লাস
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

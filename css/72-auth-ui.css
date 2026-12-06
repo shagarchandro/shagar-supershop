@@ -1,0 +1,33 @@
+/* ══ লগইন/নিবন্ধন UI পলিশ ══ */
+#custAuthModal.au-modal{background:rgba(8,20,14,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px!important}
+#custAuthModal .au-box{max-width:430px!important;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;border-radius:22px!important;box-shadow:0 24px 70px rgba(0,0,0,.35);animation:auIn .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes auIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.au-head{position:relative;text-align:center;padding:26px 20px 56px;color:#fff;background:linear-gradient(135deg,#0b7a4b,#14a46a 60%,#1fbf7d);flex-shrink:0}
+.au-logo{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;border:1px solid rgba(255,255,255,.3)}
+.au-title{font-size:20px;font-weight:800;line-height:1.3}.au-sub{font-size:12.5px;opacity:.9;margin-top:4px;line-height:1.5}
+.au-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.2);color:#fff;font-size:15px;cursor:pointer}.au-x:hover{background:rgba(255,255,255,.35)}
+#custAuthModal .au-tabs{margin:-26px 18px 0;position:relative;z-index:1;display:flex;background:var(--card);border:1px solid var(--border)!important;border-radius:14px;padding:4px;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.12);flex-shrink:0}
+#custAuthModal .au-tabs button{border:none!important;border-radius:10px;padding:10px 6px!important;color:var(--text2)!important;background:none!important;transition:.2s;font-size:13.5px!important}
+#custAuthModal .au-tabs button.on{background:#0b7a4b!important;color:#fff!important;box-shadow:0 3px 10px rgba(11,122,75,.35)}
+#custAuthModal .au-body{padding:18px 20px 20px!important;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+#custAuthModal .au-body input:not([type=checkbox]){border-radius:12px;padding:12px 14px;font-size:15px;min-height:46px}
+#custAuthModal .au-body input:focus{border-color:#0b7a4b;box-shadow:0 0 0 3px rgba(11,122,75,.18);outline:none}
+#custAuthModal .form-group{margin-bottom:12px}#custAuthModal .form-group label{font-size:12.5px;font-weight:600;margin-bottom:5px;display:block}
+#custAuthModal .pass-eye{right:4px;width:40px;height:40px;display:grid;place-items:center;font-size:16px}
+#custAuthModal .btn-full{min-height:48px;border-radius:12px;font-size:15px;font-weight:700}
+#custAuthModal .btn-primary.btn-full{background:linear-gradient(135deg,#0b7a4b,#14a46a)!important;color:#fff;box-shadow:0 6px 16px rgba(11,122,75,.3)}
+.au-switch{text-align:center;font-size:13px;color:var(--text2);margin-top:14px}.au-switch a{color:#0b7a4b;font-weight:700;text-decoration:none}
+.au-perks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}.au-perks span{font-size:11px;padding:4px 9px;border-radius:20px;background:rgba(11,122,75,.1);color:var(--text2)}
+#auDeco.au-caps{border-radius:10px}
+/* নিবন্ধন: বড় স্ক্রিনে ফোন+ইমেইল ও পাসওয়ার্ড জোড়ায় */
+@media(min-width:520px){#authRegForm{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#authRegForm>*{grid-column:1/-1}#authRegForm>.form-group:nth-of-type(2),#authRegForm>.form-group:nth-of-type(3),#authRegForm>.form-group:nth-of-type(4),#authRegForm>.form-group:nth-of-type(5){grid-column:auto}#authRegForm[style*="display: none"]{display:none!important}}
+@media(max-width:520px){
+  #custAuthModal.au-modal{align-items:flex-end!important;padding:0!important}
+  #custAuthModal .au-box{max-width:none!important;width:100%;max-height:94dvh;border-radius:22px 22px 0 0!important;animation:auUp .3s ease}
+  @keyframes auUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+  .au-head{padding:20px 16px 50px}.au-logo{width:44px;height:44px;font-size:22px;margin-bottom:6px}.au-title{font-size:18px}
+  #custAuthModal .au-body{padding:16px 16px calc(18px + env(safe-area-inset-bottom))!important}
+  #custAuthModal .au-body input:not([type=checkbox]){font-size:16px}
+}
+@media(max-height:560px){.au-logo,.au-sub{display:none}.au-head{padding:14px 16px 44px}}
+@media(prefers-reduced-motion:reduce){#custAuthModal .au-box{animation:none}}
