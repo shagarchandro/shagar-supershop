@@ -1,0 +1,11 @@
+/* ══ লগইন/নিবন্ধন প্লাস ══ */
+.au-chk{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--text2);margin:6px 0 10px;cursor:pointer}
+.au-caps{background:rgba(255,170,0,.14);border:1px solid rgba(255,170,0,.4);border-radius:8px;padding:5px 10px;font-size:12px;margin-bottom:8px}
+.au-hint{display:block;font-size:11px;margin-top:3px;min-height:0}.au-hint.ok{color:var(--success)}.au-hint.bad{color:var(--danger)}
+.au-meter{display:flex;gap:4px;align-items:center;margin-top:6px}.au-meter:empty{display:none}.au-meter i{flex:1;height:4px;border-radius:2px;background:rgba(127,127,127,.25)}
+.au-meter small{font-size:11px;color:var(--text2);margin-left:6px;min-width:56px}
+.au-meter.l1 i:nth-child(-n+1){background:#e94560}.au-meter.l2 i:nth-child(-n+2){background:#f5a623}.au-meter.l3 i:nth-child(-n+3){background:#7bc043}.au-meter.l4 i{background:#0b7a4b}
+.au-sec{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13px}.au-sec summary{cursor:pointer;font-weight:600}.au-sec[open] summary{margin-bottom:8px}
+.au-danger summary{color:var(--danger)}
+.au-info{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:11px;color:var(--text2)}
+.au-code{font-size:34px;font-weight:800;letter-spacing:8px;padding:12px;background:var(--card2);border-radius:12px;margin-bottom:10px}
