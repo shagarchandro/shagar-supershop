@@ -119,6 +119,7 @@ css/
   82-staff-rank.css        # স্টাফ র‍্যাংকিং
   83-reorder-plan.css      # রিঅর্ডার পরিকল্পনা
   84-admin-suite.css       # লাভ-ক্ষতি, কুপন, PO, সেগমেন্ট, ক্যাশ, অডিট, ব্যাকআপ
+  85-calc-plus.css         # ক্যালকুলেটর প্লাস
   splash.css
 js/
   01-data-store.js
@@ -225,5 +226,6 @@ js/
   102-cash-count.js        # ক্যাশ মেলানো
   103-audit-log.js         # অডিট লগ
   104-backup-center.js     # ব্যাকআপ কেন্দ্র
+  105-calc-plus.js         # ক্যালকুলেটর প্লাস (ব্যবসার হিসাবসহ)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
