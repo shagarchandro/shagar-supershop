@@ -1,0 +1,20 @@
+/* ══ অ্যাডমিন সুইট ২ (v84) ══ */
+.tw-in{display:flex;align-items:center;gap:8px;max-width:520px;margin-bottom:10px}.tw-in span{font-size:26px;font-weight:700}.tw-in input{flex:1;min-width:0;height:48px;font-size:22px;padding:0 12px}
+.tw-hist{font-size:12px;color:var(--text2);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.tw-hist button{border:1px solid var(--border);background:var(--card2);border-radius:99px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--text)}
+.tw-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;max-width:720px}.tw-card small{color:var(--text2)}
+.tw-w{font-size:22px;font-weight:700;line-height:1.5;margin:4px 0 10px;word-break:break-word}.tw-w.en{font-size:17px;font-weight:600}
+.sc-strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.sc-d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;background:var(--card);border:1px solid var(--border);border-radius:10px;min-height:76px}
+.sc-d small{font-size:10.5px;color:var(--text2)}.sc-d b{font-size:15px}.sc-d span{font-size:10px;font-weight:700;color:#b86e00;word-break:break-all;text-align:center}
+.sc-d.has{border-color:#f59f00;background:rgba(245,159,0,.1)}.sc-d.late{border-color:#e03131;background:rgba(224,49,49,.1)}.sc-d.late span{color:#e03131}
+.cb-off{opacity:.6}.cb-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.cb-nums small{display:block;font-size:11px;color:var(--text2)}.cb-nums b{font-size:13.5px}
+.cb-w{padding:6px 10px;margin:4px 0;font-size:12px}
+.ds-msg{white-space:pre-wrap;background:var(--card);border:1px solid var(--border);border-left:5px solid #25d366;border-radius:14px;padding:14px 16px;max-width:560px;line-height:1.7;font-size:14px}
+.as-tbl input[type=date]{height:34px;min-width:0}
+@media(max-width:900px){.sc-strip{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:640px){
+  #page-duereminder .table-wrap,#page-suppcal .table-wrap,#page-pricehist .table-wrap{border:0;box-shadow:none;background:none;overflow:visible}
+  .tw-in input{font-size:19px}.tw-w{font-size:19px}.cb-nums{grid-template-columns:repeat(2,1fr)}
+  .toolbar input[type=tel]{flex:1 1 140px;width:auto!important}
+}
+.po-f{flex-wrap:wrap}.po-f .as-act{flex:1;justify-content:flex-end}

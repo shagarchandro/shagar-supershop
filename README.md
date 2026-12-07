@@ -120,6 +120,8 @@ css/
   83-reorder-plan.css      # রিঅর্ডার পরিকল্পনা
   84-admin-suite.css       # লাভ-ক্ষতি, কুপন, PO, সেগমেন্ট, ক্যাশ, অডিট, ব্যাকআপ
   85-calc-plus.css         # ক্যালকুলেটর প্লাস
+  86-admin-suite2.css      # টাকা কথায়, বাকি রিমাইন্ডার, সাপ্লায়ার ক্যালেন্ডার, দাম ইতিহাস, কম্বো, দৈনিক সারসংক্ষেপ
+  87-profile-plus.css      # ক্রেতার প্রোফাইল প্লাস
   splash.css
 js/
   01-data-store.js
@@ -227,5 +229,12 @@ js/
   103-audit-log.js         # অডিট লগ
   104-backup-center.js     # ব্যাকআপ কেন্দ্র
   105-calc-plus.js         # ক্যালকুলেটর প্লাস (ব্যবসার হিসাবসহ)
+  106-taka-words.js        # টাকা কথায়
+  107-due-reminder.js      # বাকি আদায় রিমাইন্ডার
+  108-supplier-calendar.js # সাপ্লায়ার পেমেন্ট ক্যালেন্ডার
+  109-price-history.js     # দাম ও মার্জিন নজরদারি
+  110-combo-manager.js     # কম্বো ম্যানেজার (কম্বো বিক্রিতে স্টক কাটা)
+  111-daily-summary.js     # দৈনিক সারসংক্ষেপ বার্তা
+  112-profile-plus.js      # ক্রেতার প্রোফাইল (লয়্যালটি, ঠিকানার বই, জন্মদিন)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
