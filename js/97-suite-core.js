@@ -12,7 +12,7 @@ function asInit(){
       const ref=document.querySelector(`#sidebar [onclick*="'${c.after}'"]`)||document.querySelector(`#sidebar [data-label="${c.after}"]`)||document.querySelector('#sidebar [onclick*="\'sales\'"]');
       if(ref){ref.insertAdjacentHTML('afterend',`<button class="sidebar-item" onclick="showPage('${c.id}',this)" data-label="${c.label}"><span class="icon">${c.icon}</span> ${c.title}</button>`);try{refreshAdminIcons();}catch(e){}}
     }
-    if(!c.staff)try{['cashier','pos'].forEach(r=>{const a=ROLE_PERMISSIONS[r]&&ROLE_PERMISSIONS[r].hideSidebarPages;if(a&&!a.includes(c.id))a.push(c.id);});}catch(e){}
+    if(!c.staff)try{const ov=_asLS('ss_role_over',{});['cashier','pos'].forEach(r=>{const a=ROLE_PERMISSIONS[r]&&ROLE_PERMISSIONS[r].hideSidebarPages;if(a&&!a.includes(c.id)&&!((ov[r]||{})[c.id]))a.push(c.id);});}catch(e){}
   });
 }
 function asBody(id){return $('as-'+id);}

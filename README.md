@@ -236,5 +236,7 @@ js/
   110-combo-manager.js     # কম্বো ম্যানেজার (কম্বো বিক্রিতে স্টক কাটা)
   111-daily-summary.js     # দৈনিক সারসংক্ষেপ বার্তা
   112-profile-plus.js      # ক্রেতার প্রোফাইল (লয়্যালটি, ঠিকানার বই, জন্মদিন)
+  113-admin-health.js      # ক্রয়দাম পূরণ, রোল অনুমতি, ড্যাশবোর্ড উইজেট, কম্বো ফেরত
+  114-i18n-en-suite.js     # নতুন পেজের ইংরেজি অনুবাদ
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```

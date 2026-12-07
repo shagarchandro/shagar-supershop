@@ -29,6 +29,13 @@ function dsWa(){const ph=localStorage.getItem('ss_sum_phone')||DB.settings.phone
 function _dsRender(box){
   _ds.d=_ds.d||today();const t=_dsText(_ds.d),ph=localStorage.getItem('ss_sum_phone')||DB.settings.phone||'';
   box.innerHTML=`<div class="toolbar"><input type="date" value="${_ds.d}" max="${today()}" onchange="dsSet(this.value)" aria-label="তারিখ"><button class="btn btn-ghost btn-sm" onclick="dsSet(today())">আজ</button><button class="btn btn-ghost btn-sm" onclick="dsSet(localDate(new Date(Date.now()-864e5)))">গতকাল</button><div class="spacer"></div><input type="tel" value="${_asE(ph)}" placeholder="আপনার WhatsApp নম্বর" onchange="dsPhone(this.value)" aria-label="WhatsApp নম্বর" style="width:170px"><button class="btn btn-primary btn-sm" onclick="dsWa()">💬 WhatsApp</button><button class="btn btn-ghost btn-sm" onclick="dsCopy()">📋 কপি</button></div>
-  <div class="ds-msg">${_asE(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')}</div><p class="pf-n">দিনের শেষে এই বার্তা নিজের নম্বরে পাঠিয়ে রাখলে হিসাবের রেকর্ড WhatsApp-এই থাকবে।</p>`;
+  <div class="ds-msg">${_asE(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')}</div><p class="pf-n">দিনের শেষে এই বার্তা নিজের নম্বরে পাঠিয়ে রাখলে হিসাবের রেকর্ড WhatsApp-এই থাকবে।</p>${_dsRemHtml()}`;
 }
 asReg({id:'dailysum',icon:'📝',label:'দৈনিক সারসংক্ষেপ',title:'দৈনিক সারসংক্ষেপ',sub:'দিনের বিক্রি, খরচ ও লাভ এক বার্তায় — কপি করুন বা নিজের WhatsApp-এ পাঠান',after:'cashcount',render:_dsRender});
+
+/* অটো-রিমাইন্ডার: নির্দিষ্ট সময়ের পর দিনে একবার */
+const _dsRem=()=>Object.assign({on:false,hour:20},_asLS('ss_ds_rem',{}));
+function _dsRemHtml(){const r=_dsRem();return `<div class="ds-rem"><label><input type="checkbox" ${r.on?'checked':''} onchange="dsRemSet('on',this.checked)"> 🔔 প্রতিদিন সারসংক্ষেপের রিমাইন্ডার দিন</label><select onchange="dsRemSet('hour',+this.value)" aria-label="সময়">${[18,19,20,21,22].map(h=>`<option value="${h}" ${h===r.hour?'selected':''}>রাত ${_asBn(h>12?h-12:h)}টার পর</option>`).join('')}</select></div>`;}
+function dsRemSet(k,v){const r=_dsRem();r[k]=v;_asSv('ss_ds_rem',r);toast('সেভ হয়েছে ✅','success');}
+setInterval(()=>{try{const r=_dsRem();if(!r.on||typeof isAdmin==='undefined'||!isAdmin)return;const n=new Date();if(n.getHours()<r.hour)return;const t=today();if(localStorage.getItem('ss_ds_last')===t)return;
+  localStorage.setItem('ss_ds_last',t);const c=_dsCalc(t);addNotif('📝 আজকের সারসংক্ষেপ','বিক্রি '+Math.round(c.rev)+' টাকা, '+c.bills+'টি বিল — দৈনিক সারসংক্ষেপ পেজ থেকে পাঠান','info');toast('📝 আজকের সারসংক্ষেপ তৈরি — "দৈনিক সারসংক্ষেপ" পেজ থেকে পাঠান','info');}catch(e){}},60000);
