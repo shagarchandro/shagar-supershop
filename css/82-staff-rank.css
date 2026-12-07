@@ -1,0 +1,14 @@
+/* ══ স্টাফ র‍্যাংকিং ══ */
+.sr-tabs{display:inline-flex;background:var(--border);border-radius:11px;padding:3px;gap:2px}
+.sr-tabs button{border:0;background:none;color:var(--text2);padding:6px 14px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.sr-tabs button.on{background:var(--card);color:var(--text);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sr-top{font-size:16px!important;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-list{display:flex;flex-direction:column;gap:10px}
+.sr-row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.sr-rk{width:36px;text-align:center;font-size:24px;font-weight:700;color:var(--text2);flex-shrink:0}
+.sr-main{flex:1;min-width:0}
+.sr-nm{display:flex;justify-content:space-between;gap:10px}.sr-nm b{overflow:hidden;text-overflow:ellipsis}.sr-nm strong{font-variant-numeric:tabular-nums}
+.sr-bar{height:7px;border-radius:99px;background:var(--border);margin:7px 0;overflow:hidden}.sr-bar i{display:block;height:100%;background:#0b7a4b;border-radius:99px}
+.sr-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--text2)}
+.sr-empty{padding:40px 16px;text-align:center;color:var(--text2);background:var(--card);border:1px dashed var(--border);border-radius:14px}
+@media(max-width:640px){.sr-tabs{width:100%}.sr-tabs button{flex:1;padding:6px 4px}.sr-rk{width:28px;font-size:20px}.sr-row{padding:10px}}

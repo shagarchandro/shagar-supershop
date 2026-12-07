@@ -116,6 +116,9 @@ css/
   79-navbar-plus.css       # নেভবার প্লাস
   80-stock-audit.css       # স্টক গণনা ও ক্ষতি
   81-sales-target.css      # বিক্রয় লক্ষ্যমাত্রা
+  82-staff-rank.css        # স্টাফ র‍্যাংকিং
+  83-reorder-plan.css      # রিঅর্ডার পরিকল্পনা
+  84-admin-suite.css       # লাভ-ক্ষতি, কুপন, PO, সেগমেন্ট, ক্যাশ, অডিট, ব্যাকআপ
   splash.css
 js/
   01-data-store.js
@@ -212,5 +215,15 @@ js/
   92-navbar-plus.js        # নেভবার প্লাস
   93-stock-audit.js        # স্টক গণনা ও ক্ষতি (নতুন পেজ)
   94-sales-target.js       # বিক্রয় লক্ষ্যমাত্রা ট্র্যাকার (নতুন পেজ)
+  95-staff-rank.js         # স্টাফ বিক্রয় র‍্যাংকিং (নতুন পেজ)
+  96-reorder-plan.js       # স্টক পূর্বাভাস ও রিঅর্ডার তালিকা (নতুন পেজ)
+  97-suite-core.js         # অ্যাডমিন সুইটের সাধারণ কাঠামো
+  98-profit-report.js      # মাসিক লাভ-ক্ষতি রিপোর্ট
+  99-coupon-center.js      # কুপন কেন্দ্র
+  100-purchase-orders.js   # পারচেজ অর্ডার
+  101-customer-segments.js # কাস্টমার সেগমেন্ট
+  102-cash-count.js        # ক্যাশ মেলানো
+  103-audit-log.js         # অডিট লগ
+  104-backup-center.js     # ব্যাকআপ কেন্দ্র
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
