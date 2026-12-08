@@ -208,10 +208,21 @@ function renderShop(){
     const rtP0=$('rtProductCount');if(rtP0) rtP0.textContent=DB.products.filter(p=>p.stock>0).length;return;
   }
   if(!products.length){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="ei">🔍</div><p>কোনো পণ্য পাওয়া যায়নি</p><button type="button" class="btn btn-primary" onclick="resetShopFilters()">সব পণ্য দেখুন</button></div>';return;}
-  grid.innerHTML=products.map(p=>_productCardHtml(p)).join('');
+  window._shopList=products;
+  const lim=products.length>240?120:products.length; // বড় ক্যাটালগে ধাপে ধাপে দেখানো (গতির জন্য)
+  grid.innerHTML=products.slice(0,lim).map(p=>_productCardHtml(p)).join('')+(lim<products.length?`<div class="shop-more" style="grid-column:1/-1;text-align:center;padding:12px"><button type="button" class="btn btn-ghost" onclick="shopShowMore(this)">আরও দেখুন (${products.length-lim}টি বাকি)</button></div>`:'');
   // Update realtime bar
   const rtP=$('rtProductCount');
   if(rtP) rtP.textContent=DB.products.filter(p=>p.stock>0).length;
+}
+
+function shopShowMore(btn){
+  const w=btn.closest('.shop-more'),g=$('productGrid'),L=window._shopList||[];
+  const n=g.children.length-1;
+  w.insertAdjacentHTML('beforebegin',L.slice(n,n+120).map(p=>_productCardHtml(p)).join(''));
+  const left=L.length-(g.children.length-1);
+  if(left>0)btn.textContent='আরও দেখুন ('+left+'টি বাকি)';else w.remove();
+  try{if(typeof syncCardActions==='function')syncCardActions();}catch(e){}
 }
 
 // ══════════════════════════════════════

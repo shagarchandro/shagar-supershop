@@ -17,8 +17,13 @@
   // ── অনুবাদের মূল ফাংশন ──
   const dict=window.I18N_EN||{};
   const buckets={};
-  Object.keys(dict).forEach(k=>{(buckets[k[0]]||(buckets[k[0]]=[])).push(k);});
-  Object.values(buckets).forEach(a=>a.sort((x,y)=>y.length-x.length));
+  function buildBuckets(){
+    Object.keys(buckets).forEach(k=>delete buckets[k]);
+    Object.keys(dict).forEach(k=>{(buckets[k[0]]||(buckets[k[0]]=[])).push(k);});
+    Object.values(buckets).forEach(a=>a.sort((x,y)=>y.length-x.length));
+  }
+  buildBuckets();
+  window.I18N_REBUILD=buildBuckets;
   function tr(text){
     if(L!=='en'||typeof text!=='string'||!BN.test(text)) return text;
     let out='',i=0;const n=text.length;
