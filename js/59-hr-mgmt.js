@@ -35,11 +35,11 @@ function _atBar(list){
   const day=_attTodayKey(),en=_hrEn();
   const people=[{id:'owner',name:DB.adminUser||'Owner'},...(DB.staff||[]).filter(s=>s.active!==false).map(s=>({id:s.id,name:s.name}))];
   const rec=id=>DB.attendance.find(a=>a.staffId===id&&a.date===day);
-  const present=people.filter(p=>rec(p.id)),late=present.filter(p=>rec(p.id).checkIn&&_attIsLate(rec(p.id).checkIn));
+  const present=people.filter(p=>rec(p.id)),late=present.filter(p=>rec(p.id).checkIn&&_attIsLate(rec(p.id).checkIn,p.id));
   const absent=people.length-present.length;
   let ms=0,days=new Set();list.forEach(a=>{if(a.checkIn&&a.checkOut){ms+=new Date(a.checkOut)-new Date(a.checkIn);days.add(a.staffId+a.date);}});
   const hrs=ms/3600000,avg=days.size?hrs/days.size:0;
-  const chip=p=>{const r=rec(p.id),st=!r?'absent':(r.checkIn&&_attIsLate(r.checkIn)?'late':(r.checkOut?'done':'in'));
+  const chip=p=>{const r=rec(p.id),st=!r?'absent':(r.checkIn&&_attIsLate(r.checkIn,p.id)?'late':(r.checkOut?'done':'in'));
     const lbl={absent:en?'Not in':'আসেননি',late:en?'Late':'দেরি',done:en?'Left':'ছুটি হয়েছে',in:en?'Working':'কাজে আছেন'}[st];
     return `<span class="hr-who ${st}">${_hrAv(p.name)}<span><b data-no-i18n>${_esc(p.name)}</b><small>${lbl}${r?' · '+_attFmtTime(r.checkIn):''}</small></span></span>`;};
   const chp=(k,l)=>`<button type="button" class="${_at.range===k?'on':''}" aria-pressed="${_at.range===k}" onclick="atRange('${k}')">${l}</button>`;

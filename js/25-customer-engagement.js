@@ -469,7 +469,7 @@ function getStaffPerformanceDetailed(){
     const target=targets[s.id]||0;
     const targetPct=target>0?Math.min(999,(total/target)*100):null;
     const monthAtt=(DB.attendance||[]).filter(a=>a.staffId===s.id&&a.date.slice(0,7)===thisMonth);
-    const lateCount=monthAtt.filter(a=>a.checkIn&&_attIsLate(a.checkIn)).length;
+    const lateCount=monthAtt.filter(a=>a.checkIn&&_attIsLate(a.checkIn,a.staffId)).length;
     const presentDays=monthAtt.length;
     const punctualityPct=presentDays>0?Math.round(((presentDays-lateCount)/presentDays)*100):null;
     const leaveDays=leaveBalanceThisYear(s.id);

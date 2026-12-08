@@ -33,7 +33,7 @@ function showStaffProfile(id){
   const monthSales=(DB.sales||[]).filter(x=>(x.staffId||'owner')===id&&localMonth(x.time)===thisMonth);
   const salesTotal=monthSales.reduce((a,x)=>a+x.total,0);
   const monthAtt=(DB.attendance||[]).filter(a=>a.staffId===id&&a.date.slice(0,7)===thisMonth);
-  const lateCount=monthAtt.filter(a=>a.checkIn&&_attIsLate(a.checkIn)).length;
+  const lateCount=monthAtt.filter(a=>a.checkIn&&_attIsLate(a.checkIn,a.staffId)).length;
   const leaveDays=leaveBalanceThisYear(id);
   const pendingLeave=(DB.leaves||[]).filter(l=>l.staffId===id&&l.status==='pending').length;
   const thisPayroll=(DB.payroll||[]).find(p=>p.staffId===id&&p.month===thisMonth);
@@ -175,91 +175,15 @@ function saveAttendanceRules(){
   save(KEYS.settings,DB.settings);
   toast('🕒 হাজিরা নিয়ম সেভ হয়েছে');
 }
-function _attIsLate(checkInIso){
-  const exp=DB.settings.expectedCheckIn||'09:00';
-  const grace=DB.settings.lateGraceMinutes??15;
+function _attIsLate(checkInIso,staffId){
+  let exp=DB.settings.expectedCheckIn||'09:00';
+  let grace=DB.settings.lateGraceMinutes??15;
+  try{const sh=staffId&&JSON.parse(localStorage.getItem('ss_att_shift')||'{}')[staffId];if(sh&&sh.in)exp=sh.in;}catch(e){}
   const [eh,em]=exp.split(':').map(Number);
   const d=new Date(checkInIso);
   const limitMinutes=eh*60+em+grace;
   const actualMinutes=d.getHours()*60+d.getMinutes();
   return actualMinutes>limitMinutes;
-}
-function openManualAttendanceModal(id){
-  const rec=id?(DB.attendance||[]).find(a=>a.id===id):null;
-  const staffOptions=[{id:'owner',name:DB.adminUser||'Owner'},...(DB.staff||[]).map(s=>({id:s.id,name:s.name}))];
-  const dateVal=rec?rec.date:_attTodayKey();
-  const inTimeVal=rec?.checkIn?new Date(rec.checkIn).toTimeString().slice(0,5):'09:00';
-  const outTimeVal=rec?.checkOut?new Date(rec.checkOut).toTimeString().slice(0,5):'';
-  openModal(id?'✏️ হাজিরা এডিট করুন':'➕ ম্যানুয়াল হাজিরা এন্ট্রি',`
-    <div class="form-group"><label>স্টাফ *</label>
-      <select id="ma_staff" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px;border-radius:8px;width:100%" ${id?'disabled':''}>
-        ${staffOptions.map(s=>`<option value="${s.id}" ${rec?.staffId===s.id?'selected':''}>${s.name}</option>`).join('')}
-      </select>
-    </div>
-    <div class="form-group"><label>তারিখ *</label><input id="ma_date" type="date" value="${dateVal}"></div>
-    <div class="two-col">
-      <div class="form-group"><label>চেক-ইন সময়</label><input id="ma_in" type="time" value="${inTimeVal}"></div>
-      <div class="form-group"><label>চেক-আউট সময় (ঐচ্ছিক)</label><input id="ma_out" type="time" value="${outTimeVal}"></div>
-    </div>
-    <div class="form-group"><label>নোট (ঐচ্ছিক)</label><input id="ma_note" value="${rec?.note||''}" placeholder="যেমন: ম্যানুয়াল এন্ট্রি — নেট সমস্যার কারণে"></div>
-  `,`<button class="btn btn-ghost" onclick="closeModal()">বাতিল</button>
-     <button class="btn btn-primary" onclick="saveManualAttendance('${id||''}')">💾 সেভ করুন</button>`);
-}
-function saveManualAttendance(id){
-  const staffId=($('ma_staff')||{value:'owner'}).value;
-  const staffOptions=[{id:'owner',name:DB.adminUser||'Owner'},...(DB.staff||[]).map(s=>({id:s.id,name:s.name}))];
-  const staffName=staffOptions.find(s=>s.id===staffId)?.name||'Unknown';
-  const date=($('ma_date')||{value:''}).value;
-  const inTime=($('ma_in')||{value:''}).value;
-  const outTime=($('ma_out')||{value:''}).value;
-  const note=($('ma_note')||{value:''}).value.trim();
-  if(!date||!inTime){toast('তারিখ ও চেক-ইন সময় দিন','warn');return;}
-  const checkIn=new Date(`${date}T${inTime}:00`).toISOString();
-  const checkOut=outTime?new Date(`${date}T${outTime}:00`).toISOString():null;
-  if(!DB.attendance) DB.attendance=[];
-  if(id){
-    const rec=DB.attendance.find(a=>a.id===id);
-    if(rec){rec.date=date;rec.checkIn=checkIn;rec.checkOut=checkOut;rec.note=note;}
-  }else{
-    const dup=DB.attendance.find(a=>a.staffId===staffId&&a.date===date);
-    if(dup){toast('এই স্টাফের ওই তারিখে ইতিমধ্যে রেকর্ড আছে, এডিট করুন','warn');return;}
-    DB.attendance.push({id:`att${uid()}`,staffId,staffName,date,checkIn,checkOut,note:note||'ম্যানুয়াল এন্ট্রি'});
-  }
-  save(KEYS.attendance,DB.attendance);
-  closeModal();renderAttendance();
-  toast(id?'✅ হাজিরা আপডেট হয়েছে':'✅ ম্যানুয়াল হাজিরা যোগ হয়েছে','success');
-}
-function staffCheckIn(){
-  const who=_attWhoAmI();
-  const today=_attTodayKey();
-  if(!DB.attendance) DB.attendance=[];
-  const existing=DB.attendance.find(a=>a.staffId===who.id&&a.date===today);
-  if(existing){toast('আজকে ইতিমধ্যে চেক-ইন করা হয়েছে','warn');return;}
-  DB.attendance.push({id:`att${uid()}`,staffId:who.id,staffName:who.name,date:today,checkIn:new Date().toISOString(),checkOut:null,note:''});
-  save(KEYS.attendance,DB.attendance);
-  toast(`✅ চেক-ইন সফল — ${who.name}`,'success');
-  logActivity('🕒','চেক-ইন',`${who.name} — ${_attFmtTime(new Date().toISOString())}`);
-  renderAttendance();
-}
-function staffCheckOut(){
-  const who=_attWhoAmI();
-  const today=_attTodayKey();
-  const rec=(DB.attendance||[]).find(a=>a.staffId===who.id&&a.date===today);
-  if(!rec){toast('আগে চেক-ইন করুন','warn');return;}
-  if(rec.checkOut){toast('আজকে ইতিমধ্যে চেক-আউট করা হয়েছে','warn');return;}
-  rec.checkOut=new Date().toISOString();
-  save(KEYS.attendance,DB.attendance);
-  toast(`👋 চেক-আউট সফল — ${who.name}`,'success');
-  logActivity('🕒','চেক-আউট',`${who.name} — ${_attFmtTime(rec.checkOut)}`);
-  renderAttendance();
-}
-function deleteAttendance(id){
-  confirm2('এই হাজিরা রেকর্ড মুছে ফেলবেন?',()=>{
-    DB.attendance=(DB.attendance||[]).filter(x=>x.id!==id);
-    save(KEYS.attendance,DB.attendance);
-    renderAttendance();
-    toast('রেকর্ড মুছে ফেলা হয়েছে','warn');
-  });
 }
 function renderAttendance(){
   if(!DB.attendance) DB.attendance=[];
@@ -305,7 +229,7 @@ function renderAttendance(){
   if(statsEl){
     const presentToday=DB.attendance.filter(a=>a.date===today).length;
     const totalStaff=(DB.staff||[]).filter(s=>s.active!==false).length+1; // +1 owner
-    const lateToday=DB.attendance.filter(a=>a.date===today&&a.checkIn&&_attIsLate(a.checkIn)).length;
+    const lateToday=DB.attendance.filter(a=>a.date===today&&a.checkIn&&_attIsLate(a.checkIn,a.staffId)).length;
     let totalHoursMs=0;
     list.forEach(a=>{if(a.checkIn&&a.checkOut) totalHoursMs+=(new Date(a.checkOut)-new Date(a.checkIn));});
     statsEl.innerHTML=`
@@ -326,7 +250,7 @@ function renderAttendance(){
       list.forEach(a=>{
         if(!byStaff[a.staffId]) byStaff[a.staffId]={name:a.staffName,present:0,late:0,hoursMs:0};
         byStaff[a.staffId].present++;
-        if(a.checkIn&&_attIsLate(a.checkIn)) byStaff[a.staffId].late++;
+        if(a.checkIn&&_attIsLate(a.checkIn,a.staffId)) byStaff[a.staffId].late++;
         if(a.checkIn&&a.checkOut) byStaff[a.staffId].hoursMs+=(new Date(a.checkOut)-new Date(a.checkIn));
       });
       const rows=Object.values(byStaff).sort((a,b)=>b.present-a.present);
@@ -348,7 +272,7 @@ function renderAttendance(){
   const tb=$('attendanceBody');
   if(!tb) return;
   tb.innerHTML=list.length?list.map(a=>{
-    const late=a.checkIn&&_attIsLate(a.checkIn);
+    const late=a.checkIn&&_attIsLate(a.checkIn,a.staffId);
     return `<tr>
     <td style="font-weight:600">${a.staffName}</td>
     <td>${a.date}</td>

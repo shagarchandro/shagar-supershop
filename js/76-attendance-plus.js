@@ -7,11 +7,13 @@ const _axMonth=()=>_ax.month||(($('attFrom')||{}).value||today()).slice(0,7);
 const _axDays=m=>{const [y,mm]=m.split('-').map(Number);return new Date(y,mm,0).getDate();};
 const _axRec=(sid,d)=>(DB.attendance||[]).find(a=>a.staffId===sid&&a.date===d);
 const _axLeave=(sid,d)=>(DB.leaves||[]).some(l=>l.staffId===sid&&l.status==='approved'&&l.from<=d&&l.to>=d);
-const _axIsOff=d=>_ax.off.includes(new Date(d+'T00:00:00').getDay());
+const _axHol=()=>_axLS('ss_att_hol',[]);
+const _axH=sid=>{const o=_axLS('ss_att_shift',{})[sid];return o&&o.hrs?+o.hrs:_ax.hrs;};
+const _axIsOff=d=>_ax.off.includes(new Date(d+'T00:00:00').getDay())||_axHol().some(h=>h.d===d);
 const _axHrs=a=>a.checkIn&&a.checkOut?(new Date(a.checkOut)-new Date(a.checkIn))/3600000:0;
 function _axState(sid,d){
   const r=_axRec(sid,d),t=today();
-  if(r)return r.checkIn&&_attIsLate(r.checkIn)?'late':'p';
+  if(r)return r.checkIn&&_attIsLate(r.checkIn,sid)?'late':'p';
   if(_axLeave(sid,d))return 'l';
   if(_axIsOff(d))return 'o';
   return d<t?'a':'';
@@ -22,7 +24,7 @@ function _axStats(m){
   return _axPeople().map(p=>{
     let pr=0,late=0,ab=0,lv=0,hrs=0,ot=0,work=0,nocheck=0;
     for(let i=1;i<=n;i++){const d=m+'-'+String(i).padStart(2,'0'),s=_axState(p.id,d);if(!_axIsOff(d)&&d<=t)work++;
-      if(s==='p'||s==='late'){pr++;if(s==='late')late++;const r=_axRec(p.id,d),h=_axHrs(r);hrs+=h;if(h>_ax.hrs)ot+=h-_ax.hrs;if(r.checkIn&&!r.checkOut&&d<t)nocheck++;}
+      if(s==='p'||s==='late'){pr++;if(s==='late')late++;const r=_axRec(p.id,d),h=_axHrs(r);hrs+=h;if(h>_axH(p.id))ot+=h-_axH(p.id);if(r.checkIn&&!r.checkOut&&d<t)nocheck++;}
       else if(s==='a')ab++;else if(s==='l')lv++;}
     return {id:p.id,name:p.name,pr,late,ab,lv,hrs,ot,work,nocheck,pct:work?Math.round(pr/work*100):0};
   });

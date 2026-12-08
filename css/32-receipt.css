@@ -41,3 +41,4 @@
   #printArea.rc-print{padding:0!important;font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif!important;width:100%!important}
 }
 .rc p{margin:0}
+.rc-save{text-align:center;font-weight:700;font-size:.95em;margin:4px 0}.rc-pts{text-align:center;font-size:.9em;margin:3px 0}.rc-terms{font-size:.8em;text-align:center;margin:6px 0 2px;line-height:1.35;opacity:.85}
