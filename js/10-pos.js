@@ -66,6 +66,9 @@ function renderPOS(){
   if(_showFavorites){list=list.filter(p=>favIds.includes(p.id));}
   const inBill=new Set(posBill.map(x=>x.productId));
   const popIdsSet=new Set(_showPopular?getPopularProductIds(20):[]);
+  const _pk=q+'|'+_posCatFilter+'|'+_showPopular+'|'+_showFavorites;
+  if(window._posKey!==_pk){window._posKey=_pk;window._posLim=150;}
+  const _all=list.length;if(_all>(window._posLim||150))list=list.slice(0,window._posLim||150);
   if(pg) pg.innerHTML=list.length?list.map((p,idx)=>{
     const added=inBill.has(p.id);
     const qty=added?posBill.find(x=>x.productId===p.id).qty:0;
@@ -92,7 +95,7 @@ function renderPOS(){
       <span class="pos-added-badge">${qty}</span>
       ${outOfStock?'<div class="pos-out-label">স্টক শেষ</div>':''}
     </div>`;
-  }).join('')
+  }).join('')+(_all>list.length?`<div style="grid-column:1/-1;text-align:center;padding:10px"><button type="button" class="btn btn-ghost btn-sm" onclick="posShowMore()">আরও দেখুন (${_all-list.length}টি বাকি)</button></div>`:'')
   :`<div class="empty-state" style="grid-column:1/-1;padding:24px">
       <div class="ei">${q?'🔍':_showPopular?'🏆':'📦'}</div>
       <p>${q?`"${q}" পাওয়া যায়নি`:_showPopular?'এখনো কোনো বিক্রয় নেই':'কোনো পণ্য নেই'}</p>
@@ -102,6 +105,7 @@ function renderPOS(){
   if(pg&&savedScroll) requestAnimationFrame(()=>{pg.scrollTop=savedScroll;});
 }
 
+function posShowMore(){window._posLim=(window._posLim||150)+150;renderPOS();}
 function filterPOSCat(catId,btn){
   _posCatFilter=catId;
   document.querySelectorAll('.pos-cat-tab').forEach(b=>b.classList.remove('active'));

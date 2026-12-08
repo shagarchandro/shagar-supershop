@@ -27,6 +27,7 @@ function _xpTypes(rows){
     if(vals.every(v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v)))){out.push('date');continue;}
     if(!vals.every(_xpIsNum)){out.push('text');continue;}
     const strs=vals.map(v=>String(v));
+    if(/৳|টাকা|দাম|মূল্য|মোট|খরচ|লাভ|বেতন|ছাড়|Price|Total|Amount|Cost|Profit/i.test(String(rows[0][c]||''))&&!/সংখ্যা|পরিমাণ|স্টক|Qty|শতাংশ|%/i.test(String(rows[0][c]||''))){out.push('money');continue;}
     if(strs.every(s=>!s.includes('.'))) out.push('int');
     else if(strs.every(s=>!s.includes('.')||/\.\d{2}$/.test(s))&&strs.some(s=>s.includes('.'))) out.push('money');
     else out.push('num');
@@ -76,12 +77,13 @@ function _xlStyles(brand){
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
 <numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0.##"/><numFmt numFmtId="166" formatCode="dd\\-mmm\\-yyyy"/></numFmts>
-<fonts count="5">
+<fonts count="6">
 <font><sz val="12"/><name val="Times New Roman"/><family val="1"/></font>
 <font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/><family val="1"/></font>
-<font><b/><sz val="18"/><color rgb="FF${brand}"/><name val="Times New Roman"/><family val="1"/></font>
+<font><b/><sz val="20"/><color rgb="FF${brand}"/><name val="Times New Roman"/><family val="1"/></font>
 <font><sz val="11"/><color rgb="FF6B7F73"/><name val="Times New Roman"/><family val="1"/></font>
 <font><b/><sz val="12"/><color rgb="FF17281F"/><name val="Times New Roman"/><family val="1"/></font>
+<font><b/><sz val="13"/><color rgb="FF17281F"/><name val="Times New Roman"/><family val="1"/></font>
 </fonts>
 <fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FF${brand}"/><bgColor indexed="64"/></patternFill></fill>
@@ -91,7 +93,7 @@ function _xlStyles(brand){
 <border><left/><right/><top/><bottom style="thin"><color rgb="FFE3EBE6"/></bottom><diagonal/></border>
 <border><left/><right/><top style="thin"><color rgb="FF${brand}"/></top><bottom style="double"><color rgb="FF${brand}"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="18">
+<cellXfs count="19">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
 <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
@@ -110,11 +112,12 @@ function _xlStyles(brand){
 <xf numFmtId="3" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="165" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
 <xf numFmtId="166" fontId="0" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
 </cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>`;
 }
-const _XL_S={header:1,title:2,sub:3,text:4,money:5,int:6,num:7,date:8,tText:9,tMoney:10,tInt:11,tNum:12,zText:13,zMoney:14,zInt:15,zNum:16,zDate:17};
+const _XL_S={header:1,title:2,sub:3,text:4,money:5,int:6,num:7,date:8,tText:9,tMoney:10,tInt:11,tNum:12,zText:13,zMoney:14,zInt:15,zNum:16,zDate:17,rTitle:18};
 
 function _xlSheet(sh,sheetIdx){
   const rows=sh.rows,head=rows[0],body=rows.slice(1),ncol=head.length;
@@ -127,7 +130,7 @@ function _xlSheet(sh,sheetIdx){
     return Math.min(46,Math.max(10,Math.round(m*1.25+3)));
   });
   const shop=(DB.settings&&DB.settings.name)||'SuperShop';
-  const stamp=new Date().toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'});
+  const stamp=new Date().toLocaleString(window.LANG==='en'?'en-IN':'bn-BD',{dateStyle:'medium',timeStyle:'short'});
   const cell=(r,c,style,val,type)=>{
     const ref=_xlCol(c)+r;
     if(val===''||val===null||val===undefined) return `<c r="${ref}" s="${style}"/>`;
@@ -136,9 +139,11 @@ function _xlSheet(sh,sheetIdx){
     return `<c r="${ref}" s="${style}"><v>${+val}</v></c>`;
   };
   let x='';
-  x+=`<row r="1" ht="30" customHeight="1">${cell(1,0,_XL_S.title,`${shop} — ${sh.title||sh.name}`,'text')}</row>`;
-  x+=`<row r="2" ht="18" customHeight="1">${cell(2,0,_XL_S.sub,`তৈরি: ${stamp}  •  ${body.length.toLocaleString('bn-BD')}টি এন্ট্রি`,'text')}</row>`;
-  x+=`<row r="${HR}" ht="26" customHeight="1">${head.map((h,c)=>cell(HR,c,_XL_S.header,h,'text')).join('')}</row>`;
+  const en=window.LANG==='en',addr=[(DB.settings&&DB.settings.addr)||'',(DB.settings&&DB.settings.phone)||''].filter(Boolean).join('  |  ');
+  x+=`<row r="1" ht="34" customHeight="1">${cell(1,0,_XL_S.title,shop,'text')}</row>`;
+  x+=`<row r="2" ht="22" customHeight="1">${cell(2,0,_XL_S.rTitle,sh.title||sh.name,'text')}</row>`;
+  x+=`<row r="3" ht="18" customHeight="1">${cell(3,0,_XL_S.sub,(addr?addr+'   •   ':'')+(en?'Generated: ':'তৈরি: ')+stamp+'   •   '+(en?body.length.toLocaleString('en-IN')+' entries':body.length.toLocaleString('bn-BD')+'টি এন্ট্রি'),'text')}</row>`;
+  x+=`<row r="${HR}" ht="30" customHeight="1">${head.map((h,c)=>cell(HR,c,_XL_S.header,h,'text')).join('')}</row>`;
   body.forEach((r,i)=>{
     const rn=first+i;
     x+=`<row r="${rn}">${head.map((_,c)=>{
@@ -161,9 +166,9 @@ function _xlSheet(sh,sheetIdx){
     }).join('')}</row>`;
   }
   const lastCol=_xlCol(ncol-1);
-  const merges=ncol>1?`<mergeCells count="2"><mergeCell ref="A1:${lastCol}1"/><mergeCell ref="A2:${lastCol}2"/></mergeCells>`:'';
+  const merges=ncol>1?`<mergeCells count="3"><mergeCell ref="A1:${lastCol}1"/><mergeCell ref="A2:${lastCol}2"/><mergeCell ref="A3:${lastCol}3"/></mergeCells>`:'';
   const xml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><tabColor rgb="FF${_xlBrand()}"/><pageSetUpPr fitToPage="1"/></sheetPr>
 <dimension ref="A1:${lastCol}${totalRow||Math.max(last,HR)}"/>
 <sheetViews><sheetView showGridLines="0" workbookViewId="0"${sheetIdx===0?' tabSelected="1"':''}><pane ySplit="${HR}" topLeftCell="A${first}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${first}" sqref="A${first}"/></sheetView></sheetViews>
 <sheetFormatPr defaultRowHeight="20"/>

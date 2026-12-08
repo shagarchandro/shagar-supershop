@@ -858,7 +858,7 @@
           <div class="pos-search-bar">
             <input type="text" id="posSearch"
               placeholder="🔍 পণ্যের নাম, বারকোড বা SKU..."
-              oninput="renderPOS()" onkeydown="posSearchKeydown(event)"
+              oninput="posSearchDeb()" onkeydown="posSearchKeydown(event)"
               autocomplete="off">
             <button class="pos-scanner-btn" id="scannerBtn" onclick="openScanner()" title="বারকোড স্ক্যান (Ctrl+B)">📷</button>
             <button class="pos-scanner-btn" id="voiceSearchBtn" onclick="toggleVoiceSearch()" title="ভয়েস সার্চ">🎤</button>
@@ -1901,6 +1901,7 @@
 <script src="js/119-delivery-alerts.js"></script>
 <script src="js/120-i18n-en-suite2.js"></script>
 <script src="js/121-perf-boost.js"></script>
+<script src="js/122-data-health.js"></script>
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 

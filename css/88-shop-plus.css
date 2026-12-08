@@ -34,3 +34,6 @@ body:has(#modalOverlay.show) .sp-tray,body:has(#cartSidebar.open) .sp-tray{displ
 /* v91 */
 .dls-none{padding:10px 12px;border-radius:10px;background:rgba(224,49,49,.1);color:#e03131;font-size:13px}
 .dls-form{display:flex;flex-direction:column;gap:12px;margin:12px 0 18px;max-width:560px}.dls-days{display:flex;flex-wrap:wrap;gap:8px}.dls-days label{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;cursor:pointer;font-size:13px}.dls-days input{width:18px;height:18px}
+.dh-bar{height:12px;border-radius:99px;background:var(--bg3,#e5e7eb);overflow:hidden;margin:6px 0 12px}.dh-bar i{display:block;height:100%;background:var(--success,#16a34a);border-radius:99px}.dh-bar i.warn{background:var(--warning,#f59e0b)}.dh-bar i.bad{background:var(--danger,#dc2626)}
+:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.pf-ok{padding:10px 14px;border-radius:10px;background:rgba(22,163,74,.12);color:var(--success,#16a34a);margin-top:10px}

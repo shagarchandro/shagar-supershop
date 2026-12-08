@@ -245,5 +245,6 @@ js/
   119-delivery-alerts.js   # ডেলিভারি সময়সূচি ও দাম কমলে জানানো
   120-i18n-en-suite2.js    # ইংরেজি অনুবাদ (নতুন পেজ, দ্বিতীয় অংশ)
   121-perf-boost.js        # বড় ডেটায় গতি (ক্যাশ)
+  122-data-health.js       # ডেটা ও জায়গা, আর্কাইভ, সিস্টেম চেক, a11y
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
