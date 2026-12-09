@@ -453,9 +453,10 @@ function posSearchKeydown(e){
     if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
     if(e.key==='Enter'){
       if(_scanBuffer.length>3){
+        if(window.bcScan)bcScan(_scanBuffer,'hw');else{
         const found=findProductByBarcode(_scanBuffer);
         if(found){addToPOS(found.id);toast(`📷 "${found.name}" স্ক্যান হয়েছে`);}
-        else toast(`বারকোড পাওয়া যায়নি: ${_scanBuffer}`,'warn');
+        else toast(`বারকোড পাওয়া যায়নি: ${_scanBuffer}`,'warn');}
       }
       _scanBuffer='';clearTimeout(_scanTimer);
     }else{
