@@ -94,3 +94,12 @@ body.sb-dense.admin-mode #sidebar .sidebar-label{padding-top:8px}
   body.sb-open .calc-fab,body.sb-open #calcWidget{display:none!important}
   .sbx-x{right:18px}.sbx-k{display:none}
 }
+/* ══ v117: সাইডবার প্লাস ৩ ══ */
+.sbx3-menu{position:absolute;left:12px;right:12px;top:150px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;border-radius:14px;background:var(--card,#fff);color:var(--text,#111);border:1px solid var(--border);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.sbx3-sw{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:2px solid transparent;border-radius:10px;background:none;color:inherit;cursor:pointer;font:inherit;font-size:11.5px}.sbx3-sw:hover{background:var(--card2)}.sbx3-sw.on{border-color:var(--adm,#0a7d43)}.sbx3-sw i{width:30px;height:30px;border-radius:50%;display:block}
+.sbx3-today{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px;margin:10px 12px 12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);margin-top:auto;flex:none}
+.sbx3-today small{display:block;font-size:10.5px;opacity:.75}.sbx3-today b{font-size:13.5px;font-variant-numeric:tabular-nums}.sbx3-today .hot b{color:#ffd27a}
+body.admin-mode.side-rail .sbx3-today{display:none}
+body.admin-mode #sidebar .sidebar-item:focus-visible{outline:2px solid #fff;outline-offset:-2px;background:rgba(255,255,255,.14)}
+@media(max-width:768px){.sbx3-today{margin-top:12px}.sbx-bar{margin-top:0}.sbx3-menu{top:140px}}
+@media(min-width:769px){.sbx3-today{position:sticky;bottom:10px;z-index:2;background:color-mix(in srgb,var(--side) 80%,#fff 20%);box-shadow:0 -8px 14px -6px var(--side)}}

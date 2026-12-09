@@ -2,7 +2,7 @@
 (function(){
   const en=()=>window.LANG==='en',L=(b,e)=>en()?e:b;
   const ACT=[['canDelete','মুছতে পারবে (পণ্য, অর্ডার, বিক্রি)','Can delete (products, orders, sales)'],['canRefund','রিফান্ড / রিটার্ন করতে পারবে','Can refund / return'],['canEditProduct','পণ্য যোগ ও সম্পাদনা','Add and edit products'],['canBatchPrice','একসাথে দাম বদলাতে পারবে','Bulk price change'],['canGRN','GRN / স্টক যোগ','GRN / add stock'],['canCashFloat','ক্যাশ ফ্লোট','Cash float'],['canFlashSale','ফ্ল্যাশ সেল','Flash sale'],['canUndo','ভুল বিল Undo','Undo wrong bill']];
-  const ROLES=()=>_RM_ROLES;
+  const ROLES=()=>_RM_ROLES;window._RP_ACT=ACT;
   let base=null,tab='pages',q='';
   function snap(){if(base)return;base={};ROLES().forEach(([r])=>{const R=ROLE_PERMISSIONS[r]||{};base[r]={};ACT.forEach(([k])=>base[r][k]=!!R[k]);});}
   function apply(){
