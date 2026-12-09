@@ -42,3 +42,12 @@
 }
 .rc p{margin:0}
 .rc-save{text-align:center;font-weight:700;font-size:.95em;margin:4px 0}.rc-pts{text-align:center;font-size:.9em;margin:3px 0}.rc-terms{font-size:.8em;text-align:center;margin:6px 0 2px;line-height:1.35;opacity:.85}
+/* ══ v112: টেমপ্লেট ও স্টাইল ══ */
+.rc.f-sans{font-family:system-ui,'Noto Sans Bengali','Hind Siliguri',sans-serif}.rc.f-serif{font-family:'Times New Roman','Noto Serif Bengali',serif}.rc.f-mono{font-family:'Courier New','Noto Sans Mono',monospace}
+.rc.dv-dotted .rc-dash{border-top-style:dotted}.rc.dv-solid .rc-dash{border-top-style:solid}.rc.dv-double .rc-dash{border-top-style:double;border-top-width:4px}
+.rc.al-left .rc-shop,.rc.al-left .rc-sub,.rc.al-left .rc-logo,.rc.al-left .rc-title{text-align:left;justify-content:flex-start}
+.rc.tt-outline .rc-total{background:#fff;color:#000;border:2px solid #000}.rc.tt-plain .rc-total{background:none;color:#000;border-top:1.5px solid #000;border-bottom:1.5px solid #000;border-radius:0;padding:5px 0}
+.rc.t-modern .rc-shop{background:#000;color:#fff;padding:7px 8px;border-radius:8px;margin-bottom:3px}.rc.t-modern .rc-title span{background:#000;color:#fff;border-radius:6px}.rc.t-modern .rc-head{background:#eee;padding:3px 5px;border-bottom:0;border-radius:4px}
+.rc.t-minimal .rc-title span{border:0;padding:0;letter-spacing:2px}.rc.t-minimal .rc-state{transform:none;border-width:1px}.rc.t-minimal .rc-item{border-bottom:0}
+.rc.rc-cmp .rc-item{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:2px 0}.rc.rc-cmp .rc-name{flex:1}.rc.rc-cmp .rc-calc{padding-left:0;white-space:nowrap;flex:0 0 auto}
+.rc-copy{text-align:center;font-size:11px;font-weight:700;margin:-2px 0 6px;letter-spacing:.5px}.rc-contact{margin-top:6px;text-align:center;font-size:11px;color:#222;overflow-wrap:anywhere}.rc-cut{margin-top:10px;text-align:center;font-size:11px;color:#555;letter-spacing:1px;overflow:hidden;white-space:nowrap}.rc-sq img{width:22mm;height:22mm}

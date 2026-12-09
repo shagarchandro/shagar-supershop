@@ -68,7 +68,7 @@
     openModal('📇 '+p.name,`<select onchange="ax3Prof(this.value)" style="width:100%;margin-bottom:8px" aria-label="${L('স্টাফ','Staff')}">${P.map(x=>`<option value="${_esc(x.id)}" ${x.id===id?'selected':''}>${_esc(x.name)}</option>`).join('')}</select>
       <div class="pp3x-k" data-no-i18n><div class="pp3x-c"><small>${L('এ মাসের উপস্থিতি','This month')}</small><b>${cur.pct}%</b></div><div class="pp3x-c"><small>${L('গড় আসা','Avg in')}</small><b>${f(avg(ins))}</b></div><div class="pp3x-c"><small>${L('গড় যাওয়া','Avg out')}</small><b>${f(avg(outs))}</b></div><div class="pp3x-c"><small>${L('টানা উপস্থিতি','Streak')}</small><b>${streak} ${L('দিন','d')}</b></div><div class="pp3x-c"><small>${L('দেরি / অনুপঃ / ছুটি','Late / Abs / Leave')}</small><b>${cur.late} / ${cur.ab} / ${cur.lv}</b></div><div class="pp3x-c"><small>${L('মোট কাজ / OT','Hours / OT')}</small><b>${cur.hrs.toFixed(0)}h / ${cur.ot.toFixed(1)}h</b></div></div>
       <h4 class="st-h">${m}</h4><div class="ax3-cal">${['র','সো','ম','বু','বৃ','শু','শ'].map(x=>`<b>${en()?'':x}</b>`).join('')}${cells.join('')}</div>
-      <h4 class="st-h">${L('গত ৬ মাসের উপস্থিতি %','Attendance % — last 6 months')}</h4><div class="sa2-m" data-no-i18n>${mo.map(([k,v,l])=>`<div title="${k}: ${v}% · ${l} late"><span style="height:${Math.max(4,v*0.6)}px;background:var(--primary)"></span><small>${k} · ${v}%</small></div>`).join('')}</div>`,
+      <h4 class="st-h">${L('গত ৬ মাসের উপস্থিতি %','Attendance % — last 6 months')}</h4><div class="sa2-m" data-no-i18n>${mo.map(([k,v,l])=>`<div title="${k}: ${v}% · ${l} late"><span style="height:${Math.max(4,v*0.6)}px;background:var(--adm,#0a7d43)"></span><small>${k} · ${v}%</small></div>`).join('')}</div>`,
       `<button class="btn btn-ghost" onclick="closeModal()">${L('বন্ধ','Close')}</button>`);
   };
 
@@ -81,7 +81,7 @@
     const inNow=rows.filter(x=>x.r&&x.r.checkIn&&!x.r.checkOut).length;
     openModal('📅 '+L('টিম ড্যাশবোর্ড — আজ','Team dashboard — today'),`<div class="sa2-k" data-no-i18n><div><small>${L('উপস্থিত','Present')}</small><b>${rows.filter(x=>x.s==='p'||x.s==='late').length}/${P.length}</b></div><div><small>${L('এখন কাজে','On shift now')}</small><b>${inNow}</b></div><div><small>${L('দেরি','Late')}</small><b>${rows.filter(x=>x.s==='late').length}</b></div></div>
       <div class="tbl-wrap"><table class="tbl" data-no-i18n><thead><tr><th>${L('স্টাফ','Staff')}</th><th>${L('অবস্থা','Status')}</th><th>${L('আসা','In')}</th><th>${L('যাওয়া','Out')}</th></tr></thead><tbody>${rows.map(({p,r,s})=>`<tr><td>${_esc(p.name)}</td><td>${tag[s]||''}</td><td>${r?tm(r.checkIn):'—'}</td><td>${r?tm(r.checkOut):'—'}</td></tr>`).join('')}</tbody></table></div>
-      <h4 class="st-h">${L('গত ১৪ দিনে দলের উপস্থিতি %','Team attendance % — last 14 days')}</h4><div class="sa2-m" data-no-i18n>${days.map(([k,v])=>`<div title="${k}${v==null?' (off)':': '+v+'%'}"><span style="height:${v==null?3:Math.max(4,v*0.6)}px;background:${v==null?'var(--border)':'var(--primary)'}"></span><small>${k.slice(8)}</small></div>`).join('')}</div>`,
+      <h4 class="st-h">${L('গত ১৪ দিনে দলের উপস্থিতি %','Team attendance % — last 14 days')}</h4><div class="sa2-m" data-no-i18n>${days.map(([k,v])=>`<div title="${k}${v==null?' (off)':': '+v+'%'}"><span style="height:${v==null?3:Math.max(4,v*0.6)}px;background:${v==null?'var(--border)':'var(--adm,#0a7d43)'}"></span><small>${k.slice(8)}</small></div>`).join('')}</div>`,
       `<button class="btn btn-ghost" onclick="closeModal()">${L('বন্ধ','Close')}</button>`);
   };
 

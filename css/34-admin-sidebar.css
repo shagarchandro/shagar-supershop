@@ -13,8 +13,8 @@ body.admin-mode #sidebar :is(.sidebar-label,.sidebar-item):focus-visible{outline
 #sideEmpty{margin:6px 20px;font-size:12.5px;color:rgba(255,255,255,.65)}
 #sideEmpty[hidden]{display:none}
 body.admin-mode #sidebarProfile{position:relative}
-#sideRailBtn{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid var(--sidebar,#fff);border-radius:50%;background:var(--adm,#0a7d43);color:#fff;cursor:pointer;z-index:2}
-body.admin-mode #sidebarProfile #sideRailBtn{width:26px;height:26px;background:var(--adm,#0a7d43)!important;border:2px solid var(--sidebar,#fff)!important}
+#sideRailBtn{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid var(--side,#fff);border-radius:50%;background:var(--adm,#0a7d43);color:#fff;cursor:pointer;z-index:2}
+body.admin-mode #sidebarProfile #sideRailBtn{width:26px;height:26px;background:var(--adm,#0a7d43)!important;border:2px solid var(--side,#fff)!important}
 #sideRailBtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 #sideToday{display:flex;align-items:center;gap:10px;width:calc(100% - 20px);margin:12px 10px 14px;padding:10px 12px;border:0;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.07));color:#fff;font:inherit;text-align:left;cursor:pointer}
 #sideToday .sb-t-ic{font-size:22px}
@@ -54,7 +54,7 @@ body.admin-mode #sidebar .sidebar-item:hover .sbp-pin,body.admin-mode #sidebar .
 .sbp-bd+.sbp-pin{margin-left:2px}
 #sbpTop:empty{display:none}.sbp-sec .sbp-l{cursor:default;pointer-events:none}.sbp-sec .sbp-l::after{display:none!important}.sbp-sec .sidebar-item{display:flex!important}
 .sbp-fold{display:flex;gap:6px;margin:0 12px 4px}.sbp-fold button{flex:1;padding:4px 6px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:transparent;color:inherit;font-size:11px;cursor:pointer;opacity:.75}.sbp-fold button:hover,.sbp-fold button:focus-visible{opacity:1;background:rgba(255,255,255,.08)}
-body.admin-mode .adm-side-search{position:sticky;top:0;z-index:3;background:var(--sidebar,inherit)}
+body.admin-mode .adm-side-search{position:sticky;top:0;z-index:3;background:var(--side,inherit)}
 body.admin-mode #sidebar{overscroll-behavior:contain;scrollbar-width:thin}
 @media(min-width:769px){body.admin-mode.side-rail #sbpFold,body.admin-mode.side-rail .sbp-pin,body.admin-mode.side-rail .sbp-bd{display:none}body.admin-mode.side-rail #sidebar .sbp-sec .sidebar-label{display:block}}
 @media(max-width:768px){
@@ -65,3 +65,32 @@ body.admin-mode #sidebar{overscroll-behavior:contain;scrollbar-width:thin}
   .sbp-pin{opacity:.6;padding:6px 8px;font-size:16px}
 }
 @media(max-height:480px) and (max-width:900px){body.admin-mode #sidebar .sidebar-item{min-height:38px}#sideToday{display:none}}
+/* ══ v113: সাইডবার প্লাস ২ ══ */
+body.admin-mode .adm-side-search{position:sticky;padding:10px 12px 6px}
+.sbx-s{display:flex;align-items:center;position:sticky;top:0}
+body.admin-mode #sidebarSearch{width:100%;box-sizing:border-box;padding:9px 34px 9px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.1)!important;color:#fff!important;font-size:13px;transition:background .15s,border-color .15s,box-shadow .15s}
+body.admin-mode #sidebarSearch::placeholder{color:rgba(255,255,255,.7)}
+body.admin-mode #sidebarSearch:focus{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.55);outline:0;box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.sbx-x,.sbx-k{position:absolute;right:20px;top:50%;transform:translateY(-50%)}
+.sbx-x{width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:11px;cursor:pointer;padding:0}.sbx-x:hover{background:rgba(255,255,255,.3)}.sbx-x[hidden],.sbx-k[hidden]{display:none}
+.sbx-k{font:600 11px/1 system-ui,sans-serif;padding:3px 7px;border:1px solid rgba(255,255,255,.35);border-radius:6px;color:rgba(255,255,255,.8);pointer-events:none}
+.sbx-n{margin-left:auto;margin-right:8px;font-style:normal;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.sbx-d{width:7px;height:7px;border-radius:50%;background:var(--accent,#f5a623);margin-left:6px;box-shadow:0 0 0 3px rgba(245,166,35,.25);flex:none}
+body.admin-mode #sidebar .sidebar-label{justify-content:flex-start}
+body.admin-mode #sidebar .sidebar-label::after{margin-left:0}
+.sbx-den{flex:0 0 34px!important;font-size:15px!important;line-height:1}.sbx-den[aria-pressed=true]{background:rgba(255,255,255,.18)!important;opacity:1!important}
+body.sb-dense.admin-mode #sidebar .sidebar-item{padding-top:6px;padding-bottom:6px;min-height:0;font-size:13px}
+body.sb-dense.admin-mode #sidebar .sidebar-item .icon{transform:scale(.88)}
+body.sb-dense.admin-mode #sidebar .sidebar-label{padding-top:8px}
+.sbx-close,.sbx-bar{display:none}
+@media(min-width:769px){body.admin-mode.side-rail .sbx-n,body.admin-mode.side-rail .sbx-d,body.admin-mode.side-rail .sbx-bar,body.admin-mode.side-rail .sbx-den{display:none}body.admin-mode.side-rail .sbx-bar{display:none}}
+@media(max-width:768px){
+  .sbx-close{display:grid;place-items:center;position:absolute;right:8px;top:8px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:15px;cursor:pointer;z-index:2}
+  body.admin-mode #sidebarProfile .sbx-close~*{}
+  body.admin-mode #sidebarProfile button[onclick*=logout]{margin-right:36px}
+  .sbx-bar{display:flex;gap:8px;position:sticky;bottom:0;margin-top:auto;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:var(--side,#0d4a2b);border-top:1px solid rgba(255,255,255,.14);z-index:3}
+  .sbx-bar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer;min-height:46px}
+  .sbx-bar button span{font-size:11px;opacity:.85}.sbx-bar button:active{background:rgba(255,255,255,.2)}
+  body.sb-open .calc-fab,body.sb-open #calcWidget{display:none!important}
+  .sbx-x{right:18px}.sbx-k{display:none}
+}

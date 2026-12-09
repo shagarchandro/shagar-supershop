@@ -59,7 +59,7 @@
   }
 
   // ── বিশ্লেষণ মডাল ──
-  function spark(a){const mx=Math.max(1,...a),w=22,h=44;return `<svg viewBox="0 0 ${a.length*w} ${h}" width="100%" height="${h}" role="img" aria-label="${L('গত ৮ সপ্তাহের বিক্রি','Sales over last 8 weeks')}">${a.map((v,i)=>{const bh=Math.max(v?3:1,v/mx*(h-4));return `<rect x="${i*w+3}" y="${h-bh}" width="${w-6}" height="${bh}" rx="2" fill="var(--primary)" opacity="${v?1:.25}"><title>${v}</title></rect>`;}).join('')}</svg>`;}
+  function spark(a){const mx=Math.max(1,...a),w=22,h=44;return `<svg viewBox="0 0 ${a.length*w} ${h}" width="100%" height="${h}" role="img" aria-label="${L('গত ৮ সপ্তাহের বিক্রি','Sales over last 8 weeks')}">${a.map((v,i)=>{const bh=Math.max(v?3:1,v/mx*(h-4));return `<rect x="${i*w+3}" y="${h-bh}" width="${w-6}" height="${bh}" rx="2" fill="var(--adm,#0a7d43)" opacity="${v?1:.25}"><title>${v}</title></rect>`;}).join('')}</svg>`;}
   window.pp3xOpen=function(id){
     const p=DB.products.find(x=>x.id===id);if(!p)return;const i=info(p),wk=i.wk.slice().reverse(),h=_asLS(PH,{})[id]||[];
     const margin=p.price>0&&p.cost>0?((p.price-p.cost)/p.price*100).toFixed(1)+'%':'—',val=(+p.stock||0)*(p.cost>0?p.cost:p.price||0);
