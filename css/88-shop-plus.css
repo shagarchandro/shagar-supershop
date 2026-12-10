@@ -164,3 +164,28 @@ i.in{background:var(--adm,#0a7d43)}i.out{background:var(--danger,#d92d20)}
   #page-cashbook #cashbookBody td{border:0!important;padding:3px 0!important}
   #page-cashbook #cashbookBody td.hide-xs{display:none}
 }
+/* ══ v133: অনলাইন অর্ডার প্লাস ৩ ══ */
+.ox3{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin:0 0 14px}
+.ox3-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;min-width:0}.ox3-c h4{margin:0 0 10px;font-size:14px}.ox3-c h4 small{font-weight:400;color:var(--text2)}
+.ox3-b{display:flex;gap:4px;align-items:flex-end;height:96px}.ox3-b>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.ox3-b i{display:block;width:100%;background:var(--card2);border-radius:5px 5px 2px 2px;min-height:2px}.ox3-b i.on{background:var(--adm,#0a7d43)}.ox3-b small{font-size:9.5px;color:var(--text2)}
+.ox3-k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ox3-k h4{grid-column:1/-1;margin:0}.ox3-k div{background:var(--card2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.ox3-k small{color:var(--text2);font-size:11px}.ox3-k b{font-size:15px}.ox3-k b.bad{color:var(--danger,#d92d20)}
+.ox3-wa{margin-right:2px}
+@media(max-width:900px){.ox3{grid-template-columns:1fr}}
+/* ══ v136: রিভিউ প্লাস ══ */
+.rv5{margin:12px 0}
+.rv5-u{display:block;width:100%;text-align:left;background:rgba(217,45,32,.1);border:1px solid var(--danger,#d92d20);color:var(--text);border-radius:12px;padding:10px 14px;margin-bottom:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.rv5-u u{margin-left:8px;color:var(--danger,#d92d20)}
+.rv5-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:10px}
+.rv5-t,.rv5-p{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;min-width:0}
+.rv5 h4{margin:0 0 8px;font-size:14px}.rv5 h4 small{color:var(--text2);font-weight:400;margin-left:6px}
+.rv5-b{display:flex;align-items:flex-end;gap:3px;height:90px}.rv5-b i{flex:1;background:var(--adm,#0a7d43);border-radius:3px 3px 1px 1px;min-width:3px}.rv5-b i.z{background:var(--border)}
+.rv5-p>div{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-top:1px dashed var(--border);font-size:13px}.rv5-p>div:first-of-type{border-top:0}.rv5-p>div small{color:var(--text2);grid-column:1/3}.rv5-p>div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rv5-p b{color:var(--adm,#0a7d43)}.rv5-p.lo b{color:var(--danger,#d92d20)}
+@media(max-width:800px){.rv5-g{grid-template-columns:1fr}}
+/* ══ v137: বিক্রয় ইতিহাস প্লাস ৩ ══ */
+.sx3{margin:10px 0}
+.sx3-s{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.sx3-s label{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0 12px}.sx3-s input{flex:1;border:0;background:none;padding:9px 0;color:var(--text);font:inherit;outline:none}
+.sx3-g{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.sx3-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;min-width:0}.sx3-c h4{margin:0 0 8px;font-size:14px}.sx3-c h4 small{color:var(--text2);font-weight:400;margin-left:6px}
+.sx3-b{display:flex;align-items:flex-end;gap:2px;height:110px}.sx3-b button{flex:1;height:100%;display:flex;align-items:flex-end;background:none;border:0;padding:0;cursor:pointer;min-width:3px}.sx3-b i{display:block;width:100%;background:var(--adm,#0a7d43);opacity:.75;border-radius:3px 3px 1px 1px}.sx3-b button:hover i,.sx3-b button:focus-visible i{opacity:1}.sx3-b .best i{background:#16a34a;opacity:1}.sx3-b .worst i{background:var(--danger,#d92d20);opacity:1}
+.sx3-n{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--text2)}.sx3-n b{color:var(--text)}
+.sx3-cu{display:grid;grid-template-columns:22px 1fr auto;gap:0 8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px dashed var(--border);padding:7px 0;font:inherit;color:var(--text);cursor:pointer}.sx3-cu:first-of-type{border-top:0}.sx3-cu small{grid-column:2;color:var(--text2);font-size:11.5px}.sx3-cu em{font-style:normal;color:var(--adm,#0a7d43);font-weight:700;grid-row:1/3;grid-column:3}.sx3-cu span{grid-row:1/3;color:var(--text2)}
+@media(max-width:800px){.sx3-g{grid-template-columns:1fr}}

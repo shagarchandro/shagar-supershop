@@ -162,3 +162,39 @@
 .ds3-t{list-style:decimal;margin:0;padding-left:20px}.ds3-t li{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:13px}.ds3-t li+li{border-top:1px dashed var(--border)}.ds3-t li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds3-t small{color:var(--text2)}.ds3-t b{color:var(--adm,#0a7d43)}
 .ds3-msgbar{margin-bottom:12px}.ds3-o{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}.ds3-o label{display:flex;gap:6px;align-items:center;cursor:pointer}
 @media(max-width:900px){.ds3-k{grid-template-columns:repeat(2,1fr)}.ds3-g{grid-template-columns:1fr}}
+/* ══ v132: দাম কমার তালিকা প্লাস ══ */
+.pd3-hero{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--text2);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.pd3-hero.hot{border-left-color:var(--adm,#0a7d43);background:linear-gradient(100deg,color-mix(in srgb,var(--adm,#0a7d43) 13%,var(--card)),var(--card))}
+.pd3-hero h3{margin:0 0 3px;font-size:16px}.pd3-hero p{margin:0;font-size:12.5px;color:var(--text2)}
+.pd3-card.drop{border-left:4px solid var(--adm,#0a7d43)}.pd3-card.sent{opacity:.85}
+.pd3-pr{display:inline-flex;align-items:center;gap:6px}.pd3-dp{background:rgba(10,125,67,.14);color:var(--adm,#0a7d43);font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
+.pd3-sub{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--text2);margin:2px 0 6px}.pd3-hot{color:var(--warning,#e08a00);font-weight:700}.pd3-ok{color:var(--adm,#0a7d43);font-weight:600}
+.pd3-g{color:var(--adm,#0a7d43)}
+.pd3-q{max-height:55vh;overflow:auto}.pd3-qr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)}.pd3-qr small{display:block;color:var(--text2)}
+/* ══ v134: ডেলিভারি বয় প্লাস ২ ══ */
+.rd4{margin:0 0 14px}
+.rd4-late{display:block;width:100%;text-align:left;background:rgba(224,138,0,.12);border:1px solid var(--warning,#e08a00);color:var(--text);border-radius:12px;padding:10px 14px;margin-bottom:10px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.rd4-late u{margin-left:8px;color:var(--warning,#e08a00)}
+.rd4-kp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.rd4-kp span{background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 14px;font-size:12.5px}.rd4-kp b{color:var(--adm,#0a7d43)}.rd4-kp b.bad{color:var(--danger,#d92d20)}
+.rd4-g{display:grid;grid-template-columns:1.8fr 1fr;gap:12px}
+.rd4-b,.rd4-lb{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px 14px;min-width:0}
+.rd4-r{display:flex;align-items:center;gap:10px;padding:8px 0}.rd4-r+.rd4-r{border-top:1px dashed var(--border)}
+.rd4-i{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.rd4-i small{color:var(--text2);font-size:11.5px}.rd4-i em{font-style:normal;color:var(--danger,#d92d20);font-weight:700}
+.rd4-ld{height:6px;border-radius:99px;background:var(--card2);overflow:hidden}.rd4-ld i{display:block;height:100%;background:var(--adm,#0a7d43);border-radius:99px}.rd4-ld i.full{background:var(--warning,#e08a00)}
+.rd4-a{display:flex;gap:4px}.rd4-a .btn{text-decoration:none}
+.rd4-lb h4{margin:4px 0 8px;font-size:14px}.rd4-lb>div{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;padding:6px 0}.rd4-lb>div+div{border-top:1px dashed var(--border)}.rd4-lb>div span{font-size:20px;grid-row:1/3}.rd4-lb small{color:var(--text2)}
+.rd4-q{max-height:55vh;overflow:auto}.rd4-qr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)}.rd4-qr small{display:block;color:var(--text2)}
+@media(max-width:800px){.rd4-g{grid-template-columns:1fr}}
+/* ══ v135: ডেলিভারি সময়সূচি প্লাস ══ */
+.dx5{margin:0 0 16px}
+.dx5-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}.dx5-kp>div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 14px}.dx5-kp small{display:block;color:var(--text2);font-size:12px}.dx5-kp b{font-size:24px;color:var(--adm,#0a7d43)}.dx5-kp .w b{color:var(--danger,#d92d20)}
+.dx5-late{background:rgba(224,138,0,.12);border:1px solid var(--warning,#e08a00);border-radius:12px;padding:9px 14px;margin-bottom:10px;font-size:13px}
+.dx5-ch{display:grid;grid-template-columns:repeat(14,minmax(46px,1fr));gap:6px;overflow-x:auto;padding-bottom:4px}
+.dx5-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 4px;min-height:140px;font:inherit;color:var(--text);cursor:pointer}
+.dx5-c i{display:block;width:60%;background:var(--adm,#0a7d43);border-radius:6px 6px 2px 2px}.dx5-c b{font-size:13px}.dx5-c span{font-size:10.5px;color:var(--text2);text-align:center;line-height:1.25}
+.dx5-c.off{opacity:.5;background:var(--card2)}.dx5-c.off i{background:var(--text2)}.dx5-c.full i{background:var(--danger,#d92d20)}.dx5-c.sel{outline:2px solid var(--adm,#0a7d43)}.dx5-c em{position:absolute;top:2px;right:3px;font-size:10px;font-style:normal}
+.dx5-ls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:6px 14px;margin:10px 0}.dx5-lh{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}.dx5-lh span{flex:1;color:var(--text2);font-size:13px}
+.dx5-o{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)}.dx5-o>span:first-child{flex:1;min-width:0}.dx5-o small{display:block;color:var(--text2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis}
+.dx5-off{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dx5-off input{padding:6px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text)}.dx5-off>div{display:flex;flex-wrap:wrap;gap:6px}
+.dx5-ch2{background:var(--card2);border:1px solid var(--border);border-radius:99px;padding:3px 6px 3px 12px;font-size:12.5px}.dx5-ch2 button{border:0;background:none;color:var(--danger,#d92d20);cursor:pointer;padding:2px 6px}
+.dx5-act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:700px){.dx5-kp{grid-template-columns:repeat(2,1fr)}}
