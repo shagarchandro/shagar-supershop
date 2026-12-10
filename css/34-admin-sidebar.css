@@ -103,3 +103,16 @@ body.admin-mode.side-rail .sbx3-today{display:none}
 body.admin-mode #sidebar .sidebar-item:focus-visible{outline:2px solid #fff;outline-offset:-2px;background:rgba(255,255,255,.14)}
 @media(max-width:768px){.sbx3-today{margin-top:12px}.sbx-bar{margin-top:0}.sbx3-menu{top:140px}}
 @media(min-width:769px){.sbx3-today{position:sticky;bottom:10px;z-index:2;background:color-mix(in srgb,var(--side) 80%,#fff 20%);box-shadow:0 -8px 14px -6px var(--side)}}
+/* ══ v119: স্থির স্ক্রল ও আরও সুন্দর সাইডবার ══ */
+body.admin-mode #sidebar{overflow-anchor:none;scroll-behavior:auto;scrollbar-width:thin}
+body.admin-mode #sidebar::-webkit-scrollbar{width:6px}body.admin-mode #sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:6px}body.admin-mode #sidebar::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.4)}
+@media(min-width:769px){
+  body.admin-mode #sidebar.sbs-top .adm-side-search{box-shadow:0 10px 14px -10px rgba(0,0,0,.55)}
+}
+body.admin-mode #sidebar .sidebar-item{position:relative;border-radius:12px;transition:background .18s,transform .18s,box-shadow .18s}
+body.admin-mode #sidebar .sidebar-item:hover:not(.active){background:rgba(255,255,255,.09);transform:translateX(2px)}
+body.admin-mode #sidebar .sidebar-item:active{transform:scale(.985)}
+body.admin-mode #sidebar .sidebar-item.active{box-shadow:0 6px 16px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35) inset}
+body.admin-mode #sidebar .sidebar-item.active::before{content:'';position:absolute;left:-10px;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:var(--cta,#e8710a);box-shadow:0 0 10px var(--cta,#e8710a)}
+body.admin-mode #sidebar .sidebar-label{border-radius:10px;transition:background .15s}body.admin-mode #sidebar .sidebar-label:hover{background:rgba(255,255,255,.07)}
+@media(prefers-reduced-motion:reduce){body.admin-mode #sidebar .sidebar-item{transition:none}body.admin-mode #sidebar .sidebar-item:hover:not(.active){transform:none}}

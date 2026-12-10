@@ -70,3 +70,47 @@ body:has(#modalOverlay.show) .sp-tray,body:has(#cartSidebar.open) .sp-tray{displ
 .bcx-bar{position:relative;display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;height:24px}.bcx-bar span{position:relative;z-index:1;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78%}.bcx-bar b{position:absolute;left:0;top:0;bottom:0;background:rgba(10,125,67,.2);border-radius:6px}.bcx-bar em{position:relative;z-index:1;margin-left:auto;padding-right:8px;font-style:normal;font-weight:700}
 @media(max-width:600px){.sr-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}.sr-tabs button{white-space:nowrap;flex:0 0 auto}.bcx-cfg input{width:100%}.bcx-cfg label{flex:1 1 120px}}
 .tbl-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+/* ══ v121: বেতন প্লাস ৩ ══ */
+.pyx-ban{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;border-radius:14px;margin-bottom:12px;font-size:13.5px;font-weight:600;border:1px solid var(--border);border-left:5px solid var(--adm,#0a7d43);background:var(--card)}
+.pyx-ban.mid{border-left-color:var(--warning,#e08a00);background:linear-gradient(90deg,rgba(224,138,0,.1),var(--card))}.pyx-ban.bad{border-left-color:var(--danger,#d92d20);background:linear-gradient(90deg,rgba(217,45,32,.1),var(--card))}.pyx-ban.ok{background:linear-gradient(90deg,rgba(10,125,67,.08),var(--card))}
+.pyx-ban label{font-weight:400;font-size:12px;color:var(--text2)}.pyx-ban select{padding:3px 6px;border:1px solid var(--border);border-radius:8px;background:var(--card2);color:var(--text)}
+#page-payroll .toolbar .btn{border-radius:999px}
+.pyx-wa{font-size:14px}
+@media(max-width:700px){
+  #page-payroll .table-wrap table,#page-payroll .table-wrap tbody,#page-payroll .table-wrap tr,#page-payroll .table-wrap td{display:block;width:100%}
+  #page-payroll #payrollBody tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+  #page-payroll #payrollBody td{border:0!important;padding:3px 0!important}
+  #page-payroll .table-wrap thead{display:none}
+  #page-payroll #payrollBody td:last-child{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:6px}
+}
+/* ══ v122: কাস্টমার প্লাস ৩ ══ */
+.cpx-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.cpx-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.cpx-card h4{margin:0 0 10px;font-size:14px}
+.cpx-top-r{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}.cpx-top-r+.cpx-top-r{border-top:1px dashed var(--border)}
+.cpx-m{font-size:18px}.cpx-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpx-top-r b{color:var(--adm,#0a7d43)}
+.cpx-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;background:var(--card2)}.cpx-bar i{display:block;min-width:6px}
+.cpx-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--text2)}.cpx-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.cpx-leg b{color:var(--text)}
+.cpx-tg{display:inline-flex;margin-left:auto;border:1px solid var(--border);border-radius:99px;overflow:hidden;background:var(--card)}
+.cpx-tg button{border:0;background:transparent;color:var(--text2);padding:6px 13px;cursor:pointer;font-size:15px}.cpx-tg button.on{background:var(--adm,#0a7d43);color:#fff}
+.cpx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.cpx-cust{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.cpx-h{display:flex;align-items:center;gap:10px}.cpx-id{flex:1;min-width:0;display:flex;flex-direction:column}.cpx-id b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpx-id small{color:var(--text2)}
+.cpx-t{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.cpx-s{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;background:var(--card2);border-radius:12px;padding:9px 4px}
+.cpx-s b{display:block;font-size:13px}.cpx-s small{color:var(--text2);font-size:11px}
+.cpx-a{display:flex;gap:6px;flex-wrap:wrap}.cpx-a .btn{text-decoration:none}
+.pg-sub.cpx-sleep{color:var(--warning,#e08a00)}.pg-sub.cpx-lost{color:var(--danger,#d92d20)}
+#page-customers thead th{position:sticky;top:0;z-index:2}
+@media(max-width:700px){.cpx-top{grid-template-columns:1fr}.cpx-grid{grid-template-columns:1fr}}
+/* ══ v124: অ্যাপয়েন্টমেন্ট প্লাস ২ ══ */
+.az3-rev{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.az3-rev span{background:var(--card);border:1px solid var(--border);border-radius:99px;padding:5px 13px;font-size:12.5px}.az3-rev b{color:var(--adm,#0a7d43)}
+.az3-btn.on{background:var(--adm,#0a7d43);color:#fff;border-color:var(--adm,#0a7d43)}
+.az3-m{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
+.az3-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.az3-lg{font-size:11.5px;color:var(--text2)}.az3-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 8px}
+.az3-g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.az3-g>small{text-align:center;color:var(--text2);font-weight:600;padding:4px 0}
+.az3-d{min-height:68px;border:1px solid var(--border);border-radius:12px;background:var(--card2);color:var(--text);cursor:pointer;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit}
+.az3-d.has{background:color-mix(in srgb,var(--adm,#0a7d43) 8%,var(--card))}.az3-d.today{border-color:var(--adm,#0a7d43);border-width:2px}.az3-d.sel{box-shadow:0 0 0 2px var(--adm,#0a7d43)}
+.az3-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.az3-dots span{color:#fff;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+.az3-e{display:block}
+@media(max-width:560px){.az3-d{min-height:54px;padding:4px 2px}.az3-g{gap:4px}.az3-dots span{min-width:15px;height:15px;font-size:9.5px}}

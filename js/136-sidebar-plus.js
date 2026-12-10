@@ -93,7 +93,13 @@
   try{mq.addEventListener('change',autoRail);}catch(e){}
 
   // ── সক্রিয় আইটেম দৃশ্যমান ──
-  function reveal(){const a=document.querySelector('#sidebar .sidebar-item.active');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}
+  function reveal(){
+    // সবার আগে মূল সেকশনের সক্রিয় আইটেম (উপরের পিন/সাম্প্রতিক চিপ নয়) — আর দেখা গেলে স্ক্রল নয়
+    const sb=$('sidebar');if(!sb)return;const all=[...sb.querySelectorAll('.sidebar-item.active')].filter(x=>x.offsetParent!==null);if(!all.length)return;
+    const r=sb.getBoundingClientRect(),vis=x=>{const q=x.getBoundingClientRect();return q.top>=r.top&&q.bottom<=r.bottom;};
+    if(all.some(vis))return;
+    const a=all.find(x=>!x.closest('#sbpTop,.sbp-top'))||all[0];if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});
+  }
 
   const of=window.filterSidebar;if(typeof of==='function')window.filterSidebar=function(q){const r=of.apply(this,arguments);try{const t=$('sbpTop');if(t)t.style.display=(q||'').trim()?'none':'';}catch(e){}return r;};
 
