@@ -114,3 +114,53 @@ body:has(#modalOverlay.show) .sp-tray,body:has(#cartSidebar.open) .sp-tray{displ
 .az3-dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.az3-dots span{color:#fff;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .az3-e{display:block}
 @media(max-width:560px){.az3-d{min-height:54px;padding:4px 2px}.az3-g{gap:4px}.az3-dots span{min-width:15px;height:15px;font-size:9.5px}}
+/* ══ v125: বাকি প্লাস ৩ ══ */
+.dx3{display:grid;grid-template-columns:1.1fr 1.6fr 1fr;gap:12px;margin:0 0 14px}
+.dx3-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;min-width:0}
+.dx3-c h4{margin:0 0 8px;font-size:13.5px}.dx3-c small{display:block;color:var(--text2);font-size:12px;margin-top:2px}.dx3-c small b{color:var(--text)}
+.dx3-r{display:flex;align-items:center;gap:14px}
+.dx3-bars{display:flex;align-items:flex-end;gap:4px;height:70px}.dx3-bars i{flex:1;background:var(--card2);border-radius:5px 5px 2px 2px;min-height:3px}.dx3-bars i.on{background:var(--adm,#0a7d43)}
+.dx3-o b{font-size:15px}.dx3-o{display:flex;flex-direction:column}
+@media(max-width:900px){.dx3{grid-template-columns:1fr}}
+@media(max-width:700px){
+  #page-due .table-wrap table,#page-due .table-wrap tbody,#page-due .table-wrap tr,#page-due .table-wrap td{display:block;width:100%}
+  #page-due .table-wrap thead{display:none}
+  #page-due #dueTableBody tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+  #page-due #dueTableBody td{border:0!important;padding:3px 0!important}
+  #page-due #dueTableBody td.hide-xs{display:none}
+}
+/* ══ v127: খরচ প্লাস ২ ══ */
+.ex3{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:0 0 14px}.ex3:has(.ex3-c:only-child){grid-template-columns:1fr}
+.ex3-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;min-width:0}
+.ex3-c h4{margin:0 0 10px;font-size:14px}.ex3-c h4 small{font-weight:400;color:var(--text2);font-size:11.5px;margin-left:6px}
+.ex3-st{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;background:var(--card2);margin-bottom:10px}.ex3-st i{display:block;min-width:5px}
+.ex3-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.ex3-l button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 7px;text-align:left;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:12px;padding:7px 10px;cursor:pointer;font:inherit;font-size:12.5px}
+.ex3-l button i{width:10px;height:10px;border-radius:50%}.ex3-l button small{grid-column:2/4;color:var(--text2);font-size:11px}.ex3-l button.on{border-color:var(--adm,#0a7d43);box-shadow:0 0 0 2px var(--adm,#0a7d43)}
+.ex3-chips{display:flex;flex-wrap:wrap;gap:6px}.ex3-chips button{display:flex;flex-direction:column;align-items:flex-start;border:1px dashed var(--border);background:var(--card2);color:var(--text);border-radius:12px;padding:6px 11px;cursor:pointer;font:inherit;font-size:12.5px}.ex3-chips button small{color:var(--adm,#0a7d43);font-weight:700}.ex3-chips button:hover{border-style:solid;border-color:var(--adm,#0a7d43)}
+@media(max-width:900px){.ex3{grid-template-columns:1fr}}
+@media(max-width:700px){
+  #page-expenses .table-wrap table,#page-expenses .table-wrap tbody,#page-expenses .table-wrap tr,#page-expenses .table-wrap td{display:block;width:100%}
+  #page-expenses .table-wrap thead{display:none}
+  #page-expenses #expBody tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+  #page-expenses #expBody td{border:0!important;padding:3px 0!important}
+  #page-expenses #expBody td.hide-xs{display:none}
+}
+/* ══ v128: ক্যাশবুক প্লাস ২ ══ */
+.cb3{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:0 0 14px}
+.cb3-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;min-width:0}.cb3-c h4{margin:0 0 10px;font-size:14px}
+.cb3-bars{display:flex;gap:4px;align-items:flex-end;height:96px}.cb3-bars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%}
+.cb3-bars span{flex:1;width:100%;display:flex;align-items:flex-end;gap:1px}.cb3-bars span i{flex:1;border-radius:3px 3px 0 0;min-height:0}
+.cb3-bars small{font-size:9.5px;color:var(--text2)}
+i.in{background:var(--adm,#0a7d43)}i.out{background:var(--danger,#d92d20)}
+.cb3-lg{font-size:11.5px;color:var(--text2);margin-top:8px}.cb3-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 8px}
+.cb3-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cb3-k h4{grid-column:1/-1;margin:0}
+.cb3-k div{background:var(--card2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.cb3-k small{color:var(--text2);font-size:11px}.cb3-k b{font-size:14px}.cb3-k b.up{color:var(--adm,#0a7d43)}.cb3-k b.dn{color:var(--danger,#d92d20)}
+@media(max-width:900px){.cb3{grid-template-columns:1fr}}
+@media(max-width:700px){
+  #page-cashbook .table-wrap table,#page-cashbook .table-wrap tbody,#page-cashbook .table-wrap tr,#page-cashbook .table-wrap td{display:block;width:100%}
+  #page-cashbook .table-wrap thead{display:none}
+  #page-cashbook #cashbookBody tr{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+  #page-cashbook #cashbookBody td{border:0!important;padding:3px 0!important}
+  #page-cashbook #cashbookBody td.hide-xs{display:none}
+}
