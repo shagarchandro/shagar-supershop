@@ -211,3 +211,31 @@ i.in{background:var(--adm,#0a7d43)}i.out{background:var(--danger,#d92d20)}
 .ct5-v{font-size:12px;font-weight:600}.ct5-v.bad{color:var(--danger,#d92d20)}.ct5-v.warn{color:#b45309}.ct5-v.ok{color:var(--adm,#0a7d43)}
 .ct5-ft{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:13px}
 @media(max-width:800px){.ct5-r{grid-template-columns:1fr 70px;grid-template-areas:"n p" "b b" "v v"}.ct5-n{grid-area:n}.ct5-p{grid-area:p}.ct5-b{grid-area:b}.ct5-v{grid-area:v}}
+
+/* v163 dashboard summary */
+.d5{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:0 0 18px}
+.d5-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.d5-head span{font-size:12px;color:var(--text2)}
+.d5-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:stretch}
+.d5-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.d5-k{background:var(--card2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.d5-k span{font-size:12px;color:var(--text2)}.d5-k b{font-size:18px}
+.d5-k em{font-style:normal;font-size:12px;font-weight:600}.d5-k em.up{color:var(--success,#0a7d43)}.d5-k em.down{color:var(--danger,#d33)}
+.d5-chart{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;background:var(--card2);border-radius:10px;padding:12px}
+.d5-bars{display:flex;align-items:flex-end;gap:4px;height:90px}
+.d5-b{flex:1;height:100%;display:flex;align-items:flex-end}.d5-b i{display:block;width:100%;background:var(--adm,#0a7d43);opacity:.45;border-radius:3px 3px 0 0}
+.d5-b.now i{opacity:1}.d5-chart small{font-size:11px;color:var(--text2)}
+.d5-ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:12px}
+.d5-i{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card2);border-left:3px solid var(--border)}
+.d5-i p{margin:0;font-size:13px}.d5-i.warn{border-left-color:var(--warning,#e8a100)}.d5-i.bad{border-left-color:var(--danger,#d33)}.d5-i.good{border-left-color:var(--success,#0a7d43)}.d5-i.info{border-left-color:var(--adm,#0a7d43)}
+@media(max-width:760px){.d5-grid{grid-template-columns:1fr}}
+
+/* v164 POS bill assistant */
+.pos5{margin:8px 12px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px;background:var(--card2);display:flex;flex-direction:column;gap:6px;font-size:13px}
+.pos5-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pos5-row:first-child b{color:var(--success,#0a7d43)}.pos5-row:first-child b.neg{color:var(--danger,#d33)}
+.pos5-row.sm{font-size:12px;color:var(--text2);justify-content:flex-start;flex-wrap:wrap}.pos5-row.sm b{color:var(--text);margin-right:10px}
+.pos5-w{padding:5px 8px;border-radius:8px;font-size:12px}.pos5-w.bad{background:rgba(220,50,50,.12);color:var(--danger,#d33)}.pos5-w.warn{background:rgba(232,161,0,.14)}
+.pos5-add small{color:var(--text2);font-size:11px}.pos5-add div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pos5-add button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+.pos5-add button b{color:var(--adm,#0a7d43);margin-left:4px}.pos5-add button:hover{border-color:var(--adm,#0a7d43)}

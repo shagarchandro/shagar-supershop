@@ -396,3 +396,24 @@ button.qa5-c{padding:3px 10px;border:1px solid var(--border);background:var(--ca
 .or5-info{font-size:12.5px;color:var(--text2);margin:2px 0 8px}.or5-risk{margin-top:6px;padding:6px 10px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--text);font-size:12.5px}.or5-ct{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 #or5-list{display:flex;flex-direction:column;gap:12px}
 @media(max-width:800px){.or5-top{grid-template-columns:1fr 1fr}}
+/* ══ v161: স্টক গণনা প্লাস ২ ══ */
+.sa5{display:flex;flex-direction:column;gap:12px;margin:0 0 12px}
+.sa5-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;min-width:0}.sa5-c h4{margin:0 0 8px;font-size:14px;text-align:left;justify-content:flex-start}
+.sa5-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.sa5-h h4{margin:0}
+.sa5-pr{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;font-size:13px}.sa5-pr>div{height:12px;background:var(--card2);border-radius:6px;overflow:hidden}.sa5-pr i{display:block;height:100%;background:var(--adm,#0a7d43);border-radius:6px}
+.sa5-ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sa5-chip{padding:4px 12px;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:999px;cursor:pointer;font:inherit;font-size:12.5px}.sa5-chip b{color:var(--text2);font-size:12px}.sa5-chip.full{border-color:var(--adm,#0a7d43)}.sa5-chip.full b{color:var(--adm,#0a7d43)}.sa5-chip.on{background:var(--adm,#0a7d43);border-color:var(--adm,#0a7d43);color:#fff}.sa5-chip.on b{color:#fff}
+.sa5-al{background:rgba(10,125,67,.08);border:1px solid rgba(10,125,67,.3);border-radius:12px;padding:8px 12px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sa5-r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--border);font-size:13px}.sa5-r:first-of-type{border-top:0}.sa5-r small{color:var(--text2)}.sa5-bad{color:var(--danger,#d92d20)}
+@media(max-width:800px){.sa5-pr{grid-template-columns:1fr auto}.sa5-pr>div{grid-column:1/3;order:3}.sa5-pr b{text-align:right}}
+/* ══ v162: কম্বো ম্যানেজার প্লাস ══ */
+.cb5{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.cb5-c{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;min-width:0}.cb5-c h4{margin:0 0 8px;font-size:14px;text-align:left;justify-content:flex-start}
+.cb5-b{display:grid;grid-template-columns:160px 1fr 90px;gap:10px;align-items:center;padding:4px 0;font-size:13px}.cb5-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cb5-b>div{height:12px;background:var(--card2);border-radius:6px;overflow:hidden}.cb5-b i{display:block;height:100%;background:var(--adm,#0a7d43);border-radius:6px}.cb5-b b{text-align:right}
+.cb5-i{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--border);font-size:13px}.cb5-i:first-of-type{border-top:0}.cb5-i small{color:var(--text2)}
+.cb5-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cb5-bar>span{display:flex;flex-wrap:wrap;gap:6px}.cb5-bar input{flex:1 1 180px;height:36px;min-width:0}
+.cb5-ch{padding:5px 12px;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:999px;cursor:pointer;font:inherit;font-size:13px}.cb5-ch.on{background:var(--adm,#0a7d43);border-color:var(--adm,#0a7d43);color:#fff}
+.cb5-in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.cb5-t{font-size:12.5px;color:var(--text2)}
+#cb5-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;grid-column:1/-1}
+@media(max-width:800px){#cb5-list{grid-template-columns:1fr}}
+@media(max-width:800px){.cb5-b{grid-template-columns:100px 1fr 74px}}
