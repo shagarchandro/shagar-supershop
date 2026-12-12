@@ -239,3 +239,23 @@ i.in{background:var(--adm,#0a7d43)}i.out{background:var(--danger,#d92d20)}
 .pos5-add small{color:var(--text2);font-size:11px}.pos5-add div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .pos5-add button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
 .pos5-add button b{color:var(--adm,#0a7d43);margin-left:4px}.pos5-add button:hover{border-color:var(--adm,#0a7d43)}
+
+/* v165 sidebar to-do + quick add */
+.sb5{margin:6px 12px 10px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.04);position:relative}
+.sb5-top{display:flex;align-items:center;gap:4px;padding:2px 4px 2px 0;position:relative}
+.sb5-h{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--text);font:inherit;font-size:13px;font-weight:600;padding:8px 10px;cursor:pointer;text-align:left}
+.sb5-h b{margin-left:auto;min-width:22px;text-align:center;border-radius:999px;padding:1px 7px;font-size:11px;background:var(--card2);color:var(--text2)}
+.sb5-h b.has{background:var(--danger,#d33);color:#fff}.sb5-h i{font-style:normal;color:var(--text2);font-size:11px}
+.sb5-plus{width:28px;height:28px;border-radius:8px;border:0;background:var(--adm,#0a7d43);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.sb5-list{display:flex;flex-direction:column;padding:0 6px 6px}
+.sb5-r{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--text);padding:6px 8px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;text-align:left;border-left:3px solid transparent}
+.sb5-r:hover{background:var(--card2)}.sb5-r em{font-style:normal;flex:1}.sb5-r b{font-size:12px}
+.sb5-r.bad{border-left-color:var(--danger,#d33)}.sb5-r.warn{border-left-color:var(--warning,#e8a100)}.sb5-r.info{border-left-color:var(--adm,#0a7d43)}
+.sb5-ok{padding:4px 10px 10px;font-size:12px;color:var(--text2)}
+.sb5-m{position:absolute;right:4px;top:36px;z-index:50;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:4px;min-width:150px}
+.sb5-m button{display:flex;gap:8px;width:100%;background:none;border:0;color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px;text-align:left}
+.sb5-m button:hover{background:var(--card2)}.sb5-m em{font-style:normal}
+body.admin-mode #sidebar .sb5-h,body.admin-mode #sidebar .sb5-r{color:#eaf3ee}
+body.admin-mode #sidebar .sb5-h b{background:rgba(255,255,255,.14);color:#eaf3ee}body.admin-mode #sidebar .sb5-h b.has{background:#e0364f;color:#fff}
+body.admin-mode #sidebar .sb5-h i,body.admin-mode #sidebar .sb5-ok{color:#b9cbc1}
+body.admin-mode #sidebar .sb5-r:hover{background:rgba(255,255,255,.08)}
