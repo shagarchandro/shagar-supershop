@@ -1,0 +1,73 @@
+/* ══ v175: সব ডিভাইসে রেসপনসিভ — সেফটি-নেট ও বড়/ছোট স্ক্রিনের মার্জিত বিন্যাস ══ */
+/* ১) সাধারণ সুরক্ষা */
+img,video,canvas,svg,iframe{max-width:100%}
+input,select,textarea{max-width:100%;min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.modal,.modal-box,.modal-content{max-width:calc(100vw - 16px)}
+h1,h2,h3,h4,p,small,label,td,th,li,.card{overflow-wrap:anywhere}
+button,.btn{overflow-wrap:normal}
+/* গ্রিডের সন্তান সঙ্কুচিত হতে পারবে (min-content দিয়ে ঠেলে বের করবে না) */
+.ft8-in>*,.ft8-trust>*,.ft8-sub>*,.d5-grid>*,.iv5>*,.ro5-set>*,.bx6-kp>*,.sa-cards>*,.stat-grid>*,.chart-grid>*{min-width:0}
+/* ফুটার ট্রাস্ট স্ট্রিপ (v173 ফিক্স) */
+.ft8-in{min-width:0}.ft8-f input{width:100%}
+@media(max-width:480px){.ft8-trust{grid-template-columns:minmax(0,1fr)}.ft8-t small{white-space:normal}.ft8-f{flex-wrap:nowrap}}
+/* POS হেডার ও কিছু ইনপুট ছোট স্ক্রিনে */
+#posShopNameDisplay,#posKbdHints,.px-today{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#sx3Prod,#page-deadstock input,#page-sales input{max-width:100%;width:100%}
+/* ২) ফোন: iOS জুম ঠেকাতে ইনপুট ১৬px, টাচ টার্গেট, সেফ-এরিয়া, ডায়নামিক ভিউপোর্ট */
+@media(max-width:768px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px}
+  .btn,button{min-height:38px}
+  .btn-sm{min-height:34px}
+  .modal,.modal-box{max-height:92dvh}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  #topbar{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+}
+@supports(height:100dvh){@media(max-width:768px){.modal,.modal-box{max-height:92dvh}#storeSide,#sidebar{height:100dvh}}}
+/* ৩) অতি ছোট ফোন (≤360px) */
+@media(max-width:360px){
+  body{font-size:14px}
+  .page{padding-left:10px;padding-right:10px}
+  .sa-cards,.as-cards,.d5-kpis{grid-template-columns:minmax(0,1fr)}
+  .page-title,.page-header h2{font-size:18px}
+}
+/* ৪) ল্যান্ডস্কেপ ফোন (কম উচ্চতা) */
+@media(max-height:480px) and (orientation:landscape){
+  #topbar{height:48px}
+  .modal,.modal-box{max-height:96dvh}
+  .nb7,.ft8{display:none}
+}
+/* ৫) ট্যাবলেট */
+@media(min-width:769px) and (max-width:1100px){
+  .iv5,.d5-grid{grid-template-columns:minmax(0,1fr)}
+  .ft8-in{grid-template-columns:minmax(0,1fr)}
+  .ft8-trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ৬) বড় ডেস্কটপ / TV: কনটেন্ট মাঝখানে, অতিরিক্ত ছড়ানো নয় */
+@media(min-width:1700px){
+  body:not(.admin-mode) .page,body:not(.admin-mode) .footer-main,body:not(.admin-mode) .footer-help{max-width:1680px;margin-left:auto;margin-right:auto}
+  body.admin-mode .page{max-width:1700px;margin-left:auto;margin-right:auto}
+}
+@media(min-width:2200px){
+  html{font-size:112.5%}
+  body:not(.admin-mode) .page,body:not(.admin-mode) .footer-main{max-width:2000px}
+  body.admin-mode .page{max-width:2000px}
+}
+/* ৭) ছাপার সময় এই লেয়ার নীরব */
+@media print{.nb7,.nb6,.ft8,.sb5{display:none!important}}
+/* ৮) অ্যাডমিন টপবার: ছোট স্ক্রিনে সব বাটন দৃশ্যমান */
+@media(max-width:900px){
+  body.admin-mode #topbar .topnav{gap:4px;scrollbar-width:none}
+  body.admin-mode #topbar .topnav::-webkit-scrollbar{display:none}
+  body.admin-mode #topbar #logoutBtn{padding:6px 9px;font-size:12px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+  body.admin-mode #topbar #dcBtn{flex:0 0 auto}
+}
+@media(max-width:480px){
+  body.admin-mode #topbar #logoutBtn{max-width:84px}
+}
+/* ৯) অ্যাক্টিভিটি লগ ছোট স্ক্রিন */
+@media(max-width:400px){
+  .lg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lg-row>*{min-width:0!important;max-width:100%}
+  .lg-row select,.lg-row input{width:100%;flex:1 1 100%}
+}
