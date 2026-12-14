@@ -87,6 +87,10 @@ function exportAllData(){
     custCreditLimits:DB.settings.custCreditLimits,
     writeOffs:DB.settings.writeOffs,
   };
+  // v191: বাকি সব ss_* ডেটা (ব্যাচ, কুরিয়ার, ওয়ারেন্টি ইত্যাদি) + অক্ষত থাকার চেকসাম
+  backup.version=4;
+  try{if(typeof _bkExtras==='function')backup.extras=_bkExtras();}catch(e){console.error(e);}
+  try{if(typeof _h53==='function')backup.checksum=_h53(JSON.stringify(backup),3);}catch(e){}
   const json=JSON.stringify(backup,null,2);
   const blob=new Blob([json],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -146,6 +150,7 @@ function _importAllDataRun(input,file){
       if(data.favProducts) localStorage.setItem('ss_fav_products',JSON.stringify(data.favProducts));
       if(data.heldBills) localStorage.setItem('ss_held_bills',JSON.stringify(data.heldBills));
       if(data.labelPrefs) localStorage.setItem('ss_label_prefs',JSON.stringify(data.labelPrefs));
+      try{if(data.extras&&typeof _bkRestoreExtras==='function')_bkRestoreExtras(data.extras);}catch(e){console.error(e);}
       toast('✅ ডেটা রিস্টোর সম্পন্ন হয়েছে! পেজ রিফ্রেশ হচ্ছে...');
       logActivity('💾','ডেটা রিস্টোর','ব্যাকআপ ফাইল থেকে ডেটা পুনরুদ্ধার করা হয়েছে');
       setTimeout(()=>location.reload(),1500);

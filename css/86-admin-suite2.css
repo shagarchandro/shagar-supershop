@@ -443,3 +443,12 @@ button.qa5-c{padding:3px 10px;border:1px solid var(--border);background:var(--ca
 .iv5-w{width:100%;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#fff;position:relative}
 .iv5-pv{width:794px;height:1123px;border:0;transform-origin:0 0;background:#fff}
 @media(max-width:900px){.iv5{grid-template-columns:1fr}}
+
+/* v191 backup plus 3 */
+.bk3-row{grid-template-columns:1fr}
+.bk3-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.bk3-chips span{border:1px solid var(--border);background:var(--card2);border-radius:99px;padding:5px 12px;font-size:12px}
+.bk3-chips span.g{border-color:var(--adm,#0a7d43)}
+.bk3-cov details{margin-top:6px;font-size:12.5px}.bk3-cov summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.bk3-keys{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:6px;color:var(--text2);font-size:11.5px}
+.bkv-meta{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;color:var(--text2);margin:8px 0}

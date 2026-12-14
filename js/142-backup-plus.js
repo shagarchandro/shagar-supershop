@@ -90,4 +90,5 @@
     <h4 class="st-h">${L('ব্যাকআপের ইতিহাস','Backup history')}</h4>${hist.length?`<div class="tbl-wrap"><table class="tbl"><tbody>${hist.slice(0,10).map(h=>`<tr><td>${loc(h.t)}</td><td>${h.e?'🔐 ':''}${h.p} ${L('পণ্য','products')} · ${h.s} ${L('বিক্রি','sales')} · ${h.o||0} ${L('অর্ডার','orders')}</td></tr>`).join('')}</tbody></table></div>`:`<p class="pf-n">${L('এই পেজ থেকে নেওয়া ব্যাকআপ এখানে দেখা যাবে।','Backups taken from this page will be listed here.')}</p>`}`;
   }
   const pg=_asPages.find(x=>x.id==='backupcenter');if(pg)pg.render=render;
+  window._bkx={snap,list,tx,capture,openFile,cfg,loc,kb};
 })();

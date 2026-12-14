@@ -1,5 +1,5 @@
 // ফাইল যোগ/বাদ দিলে ASSETS তালিকা ও CACHE-এর ভার্সন আপডেট করুন
-const CACHE='supershop-v206';
+const CACHE='supershop-v209';
 const ASSETS=[
   "./",
   "index.html",
@@ -256,6 +256,9 @@ const ASSETS=[
   "js/211-perf-plus.js",
   "js/212-a11y-plus.js",
   "js/213-pwa-plus.js",
+  "js/214-barcode-plus3.js",
+  "js/215-settings-plus3.js",
+  "js/216-backup-plus3.js",
   "js/135-attendance-plus3.js",
   "js/136-sidebar-plus.js",
   "js/137-audit-plus.js",

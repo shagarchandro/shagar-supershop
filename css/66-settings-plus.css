@@ -19,3 +19,39 @@
 .sg-h{border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px}
 .sg-ht{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.sg-ht small{color:var(--text2)}.sg-ht button{margin-left:auto}
 .sg-hc{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}.sg-hc span{color:var(--text2);min-width:90px}.sg-hc s{opacity:.6}
+
+/* v190 settings plus 3 */
+.sc3{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}
+.sc3-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.sc3-head small{display:block;color:var(--text2);font-size:12px;margin-top:2px}
+.sc3-ring{--p:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;background:conic-gradient(var(--c,#2ecc71) calc(var(--p)*1%),var(--border) 0)}
+.sc3-ring::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--card2)}
+.sc3-ring b{position:relative;font-size:12px}.sc3-ring.g{--c:var(--success,#2ecc71)}.sc3-ring.y{--c:var(--warning,#f1c40f)}.sc3-ring.r{--c:var(--danger,#e74c3c)}
+.sc3-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sc3-list li{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 0;border-top:1px solid var(--border)}
+.sc3-list li:first-child{border-top:0}.sc3-t{flex:1;min-width:0}.sc3-list li.ok .sc3-t{color:var(--text2)}
+.pw3{margin:6px 0 4px;font-size:12px}.pw3 small{color:var(--text2)}
+.pw3-bar{height:6px;border-radius:99px;background:var(--border);overflow:hidden}
+.pw3-bar i{display:block;height:100%;border-radius:99px;transition:width .25s}
+.pw3-bar i.s0,.pw3-bar i.s1{background:var(--danger,#e74c3c)}.pw3-bar i.s2{background:#e67e22}.pw3-bar i.s3{background:var(--warning,#f1c40f)}.pw3-bar i.s4,.pw3-bar i.s5{background:var(--success,#2ecc71)}
+.pw3-l{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.pw3-ok{color:var(--success,#2ecc71)}.pw3-no{color:var(--danger,#e74c3c)}
+.pw3-r{display:flex;gap:10px;flex-wrap:wrap;color:var(--text2);margin-top:3px}.pw3-r .y{color:var(--success,#2ecc71)}
+.ds3{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.ds3-n{font-size:11.5px;color:var(--text2);margin:0}
+.ds3-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ds3-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.ds3-seg button{background:var(--card);color:var(--text);border:0;border-right:1px solid var(--border);padding:8px 14px;min-height:40px;font-size:13px;cursor:pointer}
+.ds3-seg button:last-child{border-right:0}.ds3-seg button.on{background:var(--adm,#ff4d6d);color:#fff;font-weight:700}
+.sm3{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-top:12px}
+.sm3-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}
+.sm3-bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.sm3-bar i{display:block;height:100%;border-radius:99px}.sm3-bar.g i{background:var(--success,#2ecc71)}.sm3-bar.y i{background:var(--warning,#f1c40f)}.sm3-bar.r i{background:var(--danger,#e74c3c)}
+.sm3-keys{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--text2)}.sm3-w{margin-top:8px}
+#sg3Float{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:880;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--text);border:1px solid var(--warning,#f1c40f);border-radius:99px;padding:6px 8px 6px 16px;box-shadow:0 10px 28px rgba(0,0,0,.3);font-size:13px;font-weight:600;white-space:nowrap}
+#sg3Float[hidden]{display:none}
+@media(min-width:900px){#sg3Float{bottom:22px}}
+body.ui-fs1 #adminPanel .page{zoom:1.1}body.ui-fs2 #adminPanel .page{zoom:1.22}
+body.ui-compact #adminPanel td,body.ui-compact #adminPanel th{padding:5px 8px!important}
+body.ui-compact #adminPanel .form-group{margin-bottom:8px}
+body.ui-nomo *,body.ui-nomo *::before,body.ui-nomo *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

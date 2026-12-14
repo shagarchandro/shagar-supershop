@@ -446,3 +446,23 @@ img.lz-w{opacity:.01;background:linear-gradient(100deg,var(--card2) 30%,var(--ca
 img[data-lz]{transition:opacity .35s}
 @keyframes lzs{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){img.lz-w{animation:none}img[data-lz]{transition:none}}
+
+/* v189 barcode tools 3 */
+.bx3-ov{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.bx3-cov{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px}
+.bx3-top{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.bx3-bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.bx3-bar i{display:block;height:100%;background:var(--success,#2ecc71);border-radius:99px;transition:width .4s}
+.bx3-cov small{color:var(--text2);font-size:11.5px}
+.bx3-act{display:flex;gap:8px;flex-wrap:wrap}
+.bx3-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.bx3-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+.bx3-c{display:flex;flex-direction:column;min-width:120px}.bx3-c small{color:var(--text2);font-size:11px}
+.bx3-row input{flex:1;min-width:150px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.bx3-ta{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:monospace;font-size:12.5px;resize:vertical}
+.bx3-sum{display:flex;gap:12px;flex-wrap:wrap;font-weight:700;font-size:13px;margin:10px 0}.bx3-sum .g{color:var(--success,#2ecc71)}.bx3-sum .r{color:var(--danger,#e74c3c)}
+.bx3-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.bx3-chips button{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:99px;padding:6px 12px;min-height:34px;font-size:12px;cursor:pointer}
+.bx3-chips button.on{background:var(--adm,#ff4d6d);border-color:var(--adm,#ff4d6d);color:#fff}
+.bx3-chips span{margin-left:auto;font-size:11.5px;color:var(--text2)}
+@media(max-width:600px){.bx3-row{flex-direction:column;align-items:stretch}.bx3-row .btn{width:100%}.bx3-act{width:100%}.bx3-act .btn{flex:1}}
