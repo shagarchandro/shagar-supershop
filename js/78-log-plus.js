@@ -10,7 +10,7 @@ const _lgImp=l=>_LG_RISK.test((l.title||'')+(l.icon||''));
 function logActivity(icon,title,detail=''){
   const by=currentStaff?currentStaff.name:(DB.adminUser||'Owner');
   DB.actLog.unshift({icon,title,detail,time:new Date().toISOString(),by});
-  if(DB.actLog.length>500)DB.actLog=DB.actLog.slice(0,500);
+  if(DB.actLog.length>1500)DB.actLog=DB.actLog.slice(0,1500);
   save(KEYS.actLog,DB.actLog);
 }
 function alSet(k,v){_lg[k]=v;if(k!=='limit')_lg.limit=60;_lgRender();}
@@ -59,7 +59,7 @@ function _lgRender(){
   const hrs=Array(24).fill(0);list.forEach(l=>hrs[new Date(l.time).getHours()]++);const hm=Math.max(1,...hrs);
   const ucount={};list.forEach(l=>{const u=l.by||'?';ucount[u]=(ucount[u]||0)+1;});const ut=Object.entries(ucount).sort((a,b)=>b[1]-a[1]).slice(0,4);
   const focus=document.activeElement&&document.activeElement.id==='lgQ';const pos=focus?document.activeElement.selectionStart:0;
-  bar.innerHTML=`<div class="lg-cards"><div class="lg-c"><b>${all.length}</b><small>মোট (সর্বোচ্চ ৫০০)</small></div><div class="lg-c ok"><b>${todayN}</b><small>আজ</small></div><div class="lg-c ${risk?'bad':''}"><b>${risk}</b><small>আজ গুরুত্বপূর্ণ</small></div><div class="lg-c"><b>${users.length}</b><small>ব্যবহারকারী</small></div></div>
+  bar.innerHTML=`<div class="lg-cards"><div class="lg-c"><b>${all.length}</b><small>মোট (সর্বোচ্চ ১৫০০)</small></div><div class="lg-c ok"><b>${todayN}</b><small>আজ</small></div><div class="lg-c ${risk?'bad':''}"><b>${risk}</b><small>আজ গুরুত্বপূর্ণ</small></div><div class="lg-c"><b>${users.length}</b><small>ব্যবহারকারী</small></div></div>
   <div class="lg-row"><input type="search" id="lgQ" value="${_lgEsc(_lg.q)}" placeholder="🔍 কার্যক্রম, বিবরণ বা নাম খুঁজুন..." aria-label="লগ খুঁজুন" oninput="alSet('q',this.value)">
    <select aria-label="ব্যবহারকারী" onchange="alSet('by',this.value)"><option value="">সব ব্যবহারকারী</option>${users.map(u=>`<option value="${_lgEsc(u)}"${_lg.by===u?' selected':''}>${_lgEsc(u)}</option>`).join('')}</select></div>
   <div class="lg-chips" role="group" aria-label="সময়">${R.map(([k,l])=>`<button type="button" class="${_lg.range===k?'on':''}" aria-pressed="${_lg.range===k}" onclick="alSet('range','${k}')">${l}</button>`).join('')}${_lg.range==='custom'?`<input type="date" value="${_lg.from}" aria-label="শুরু" onchange="alSet('from',this.value)"><input type="date" value="${_lg.to}" aria-label="শেষ" onchange="alSet('to',this.value)">`:''}</div>
