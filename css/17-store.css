@@ -133,3 +133,25 @@ body:not(.admin-mode) #backToTopBtn{position:fixed;right:16px;bottom:18px;z-inde
   #cartSidebar.open{visibility:visible}
   #cartSidebar .cart-footer{border-radius:0}
 }
+/* v180 ভাসমান ক্যাটাগরি চিপ (মোবাইল/ট্যাবলেট) */
+#hc3Bar{display:none}
+@media(max-width:1000px){
+  #hc3Bar{position:fixed;left:0;right:0;top:var(--hc3-top,0px);z-index:300;display:block;transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s,top .15s;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  body.hc3-on #hc3Bar{transform:none;opacity:1;pointer-events:auto}
+  #hc3Bar .hc3-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 10px}
+  #hc3Bar .hc3-in::-webkit-scrollbar{display:none}
+  #hc3Bar .cat-chip{flex:0 0 auto;white-space:nowrap}
+  #shopPanel .cat-chips{scrollbar-width:none}
+  #shopPanel .cat-chip{flex:0 0 auto;white-space:nowrap}
+}
+@media print{#hc3Bar{display:none!important}}
+#hc3Bar .cat-chip{border:1px solid var(--border);border-radius:99px;padding:7px 14px;min-height:36px;background:var(--card2);color:var(--text);font-size:13px;font-family:inherit;cursor:pointer}
+#hc3Bar .cat-chip[aria-pressed="true"]{background:var(--leaf,#0a7d43);border-color:var(--leaf,#0a7d43);color:#fff;font-weight:700}
+/* v181 দ্রুত ফিল্টার */
+.qf3{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 2px;flex-wrap:nowrap}
+.qf3::-webkit-scrollbar{display:none}
+.qf3 button{flex:0 0 auto;white-space:nowrap;min-height:34px;padding:0 13px;border-radius:99px;border:1px dashed var(--border);background:var(--card);color:var(--text2);font-size:12.5px;cursor:pointer;font-family:inherit}
+.qf3 button:hover{border-color:var(--leaf,#0a7d43);color:var(--text)}
+.qf3 button[aria-pressed="true"]{border-style:solid;border-color:var(--leaf,#0a7d43);background:color-mix(in srgb,var(--leaf,#0a7d43) 14%,var(--card));color:var(--leaf-dark,var(--leaf,#0a7d43));font-weight:700}
+@media(min-width:1001px){.qf3{flex-wrap:wrap;overflow:visible}}
+@media print{.qf3{display:none!important}}

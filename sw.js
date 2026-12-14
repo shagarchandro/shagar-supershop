@@ -1,10 +1,15 @@
 // ফাইল যোগ/বাদ দিলে ASSETS তালিকা ও CACHE-এর ভার্সন আপডেট করুন
-const CACHE='supershop-v195';
+const CACHE='supershop-v206';
 const ASSETS=[
   "./",
   "index.html",
   "manifest.webmanifest",
   "icons/icon.svg",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/apple-touch-icon.png",
+  "offline.html",
   "css/01-base.css",
   "css/02-components.css",
   "css/03-pos.css",
@@ -242,6 +247,15 @@ const ASSETS=[
   "js/202-navbar-plus3.js",
   "js/203-customer-edit-plus.js",
   "js/204-track-plus2.js",
+  "js/205-product-plus3.js",
+  "js/206-home-plus3.js",
+  "js/207-search-plus3.js",
+  "js/208-cart-plus3.js",
+  "js/209-account-plus3.js",
+  "js/210-foryou-plus.js",
+  "js/211-perf-plus.js",
+  "js/212-a11y-plus.js",
+  "js/213-pwa-plus.js",
   "js/135-attendance-plus3.js",
   "js/136-sidebar-plus.js",
   "js/137-audit-plus.js",
@@ -335,7 +349,7 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   if(url.origin===location.origin){
     // নিজের ফাইল: আগে নেটওয়ার্ক (নতুন আপডেট সাথে সাথে), অফলাইনে cache
-    e.respondWith(fetch(req).then(r=>store(req,r)).catch(async()=>(await caches.match(req,{ignoreSearch:true}))||Response.error()));
+    e.respondWith(fetch(req).then(r=>store(req,r)).catch(async()=>(await caches.match(req,{ignoreSearch:true}))||(req.mode==='navigate'?await caches.match('offline.html'):null)||Response.error()));
   }else if(CDN_HOSTS.includes(url.hostname)){
     e.respondWith(caches.match(req).then(c=>c||fetch(req).then(r=>store(req,r))));
   }
