@@ -50,6 +50,10 @@ function renderCustomers(){
   if(sortBy==='spend_asc') window._custList.sort((a,b)=>a.spent-b.spent);
   else if(sortBy==='name') window._custList.sort((a,b)=>a.name.localeCompare(b.name));
   else if(sortBy==='recent') window._custList.sort((a,b)=>(b.last||'').localeCompare(a.last||''));
+  else if(sortBy==='orders') window._custList.sort((a,b)=>b.orders-a.orders||b.spent-a.spent);
+  else if(sortBy==='oldest') window._custList.sort((a,b)=>(a.last||'').localeCompare(b.last||''));
+  else if(sortBy==='due'){const dm={};getDueSales().forEach(x=>{const k=x.custPhone||x.custName;dm[k]=(dm[k]||0)+(+x.dueAmount||0);});window._custList.sort((a,b)=>(dm[b.phone||b.name]||0)-(dm[a.phone||a.name]||0)||b.spent-a.spent);}
+  else if(sortBy==='avg') window._custList.sort((a,b)=>(b.orders?b.spent/b.orders:0)-(a.orders?a.spent/a.orders:0));
   else window._custList.sort((a,b)=>b.spent-a.spent);
   // Compute segment thresholds dynamically based on data spread
   const spends=window._custList.map(c=>c.spent).filter(s=>s>0).sort((a,b)=>b-a);
