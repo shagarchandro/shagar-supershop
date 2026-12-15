@@ -633,3 +633,12 @@ tr.sg3-hide{display:none}.sg3-link{cursor:pointer;text-decoration:underline dott
 .dx4-b{height:7px;border-radius:9px;background:var(--card2);overflow:hidden}.dx4-b i{display:block;height:100%;border-radius:9px;background:#2b8cff}.dx4-b i.o{background:var(--danger,#d92d20)}
 .dx4-lr{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}.dx4-lr input{width:120px}.dx4-ll{max-height:40vh;overflow:auto}.dx4-ll>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);font-size:13px}.dx4-ll small{color:var(--text2)}.dx4-ll input{width:110px}
 @media(max-width:800px){.dx4{grid-template-columns:1fr}}
+
+/* v204 attendance plus 5 */
+.ax5{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:12px 0}.ax5-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.ax5-h h4{margin:0;font-size:14px}.ax5-s{font-size:12.5px;color:var(--text2)}
+.ax5-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.ax5-p{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:7px 10px}.ax5-p.absent{border-color:var(--danger,#d92d20)}.ax5-p.in{border-color:var(--success,#16a34a)}
+.ax5-n{flex:1;min-width:0}.ax5-n b,.ax5-n small{display:block}.ax5-n small{font-size:11.5px;color:var(--text2)}.ax5-n u{text-decoration:none;color:var(--warning,#e08a00);font-weight:600}
+.ax5-w{margin-top:10px;border:1px solid var(--warning,#e08a00);border-radius:12px;padding:8px 12px;background:color-mix(in srgb,var(--warning,#e08a00) 8%,var(--card))}.ax5-w>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12.5px}.ax5-w span{flex:1;min-width:150px}
+
+/* v205 payroll plus 4 */
+.pyx4{background:var(--card);border:1px solid var(--warning,#e08a00);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:12.5px;display:grid;gap:6px}.pyx4>b{font-size:13px}.pyx4>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pyx4 small{color:var(--text2)}

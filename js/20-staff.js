@@ -166,6 +166,7 @@ function _attFmtDur(inIso,outIso){
   const end=outIso?new Date(outIso):new Date();
   const ms=end-new Date(inIso);
   if(ms<0) return '—';
+  if(!outIso&&ms>20*3600000) return '—'; // চেক-আউট ভুলে গেলে সময় অনন্ত বাড়তে থাকবে না
   const h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
   return `${h} ঘণ্টা ${m} মিনিট`;
 }
@@ -185,11 +186,99 @@ function _attIsLate(checkInIso,staffId){
   const actualMinutes=d.getHours()*60+d.getMinutes();
   return actualMinutes>limitMinutes;
 }
+function openManualAttendanceModal(id){
+  const rec=id?(DB.attendance||[]).find(a=>a.id===id):null;
+  const staffOptions=[{id:'owner',name:DB.adminUser||'Owner'},...(DB.staff||[]).map(s=>({id:s.id,name:s.name}))];
+  const dateVal=rec?rec.date:_attTodayKey();
+  const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const inTimeVal=rec?.checkIn?hm(new Date(rec.checkIn)):'09:00';
+  const outTimeVal=rec?.checkOut?hm(new Date(rec.checkOut)):'';
+  openModal(id?'✏️ হাজিরা এডিট করুন':'➕ ম্যানুয়াল হাজিরা এন্ট্রি',`
+    <div class="form-group"><label>স্টাফ *</label>
+      <select id="ma_staff" style="background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px;border-radius:8px;width:100%" ${id?'disabled':''}>
+        ${staffOptions.map(s=>`<option value="${_esc(s.id)}" ${rec?.staffId===s.id?'selected':''}>${_esc(s.name)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group"><label>তারিখ *</label><input id="ma_date" type="date" max="${_attTodayKey()}" value="${dateVal}"></div>
+    <div class="two-col">
+      <div class="form-group"><label>চেক-ইন সময় *</label><input id="ma_in" type="time" value="${inTimeVal}"></div>
+      <div class="form-group"><label>চেক-আউট সময় (ঐচ্ছিক)</label><input id="ma_out" type="time" value="${outTimeVal}"></div>
+    </div>
+    <p style="font-size:11px;color:var(--text2);margin:-4px 0 8px">চেক-আউট সময় চেক-ইনের আগে হলে পরের দিনের ধরা হবে (রাতের শিফট)।</p>
+    <div class="form-group"><label>নোট (ঐচ্ছিক)</label><input id="ma_note" value="${_esc(rec?.note||'')}" placeholder="যেমন: ম্যানুয়াল এন্ট্রি — নেট সমস্যার কারণে"></div>
+  `,`<button class="btn btn-ghost" onclick="closeModal()">বাতিল</button>
+     <button class="btn btn-primary" onclick="saveManualAttendance('${id||''}')">💾 সেভ করুন</button>`);
+}
+function saveManualAttendance(id){
+  const staffId=($('ma_staff')||{value:'owner'}).value;
+  const staffOptions=[{id:'owner',name:DB.adminUser||'Owner'},...(DB.staff||[]).map(s=>({id:s.id,name:s.name}))];
+  const staffName=staffOptions.find(s=>s.id===staffId)?.name||'Unknown';
+  const date=($('ma_date')||{value:''}).value;
+  const inTime=($('ma_in')||{value:''}).value;
+  const outTime=($('ma_out')||{value:''}).value;
+  const note=($('ma_note')||{value:''}).value.trim();
+  if(!date||!inTime){toast('তারিখ ও চেক-ইন সময় দিন','warn');return;}
+  if(date>_attTodayKey()){toast('ভবিষ্যতের তারিখে হাজিরা দেওয়া যাবে না','warn');return;}
+  const inD=new Date(`${date}T${inTime}:00`);
+  if(isNaN(inD)){toast('সময় ঠিক নয়','warn');return;}
+  let outD=null;
+  if(outTime){outD=new Date(`${date}T${outTime}:00`);if(outD<=inD)outD.setDate(outD.getDate()+1);}
+  if(outD&&outD-inD>20*3600000){toast('একটানা ২০ ঘণ্টার বেশি হতে পারে না — সময় আবার দেখুন','warn');return;}
+  const checkIn=inD.toISOString(),checkOut=outD?outD.toISOString():null;
+  if(!DB.attendance) DB.attendance=[];
+  if(id){
+    const rec=DB.attendance.find(a=>a.id===id);
+    if(rec){rec.date=date;rec.checkIn=checkIn;rec.checkOut=checkOut;rec.note=note;}
+  }else{
+    const dup=DB.attendance.find(a=>a.staffId===staffId&&a.date===date);
+    if(dup){toast('এই স্টাফের ওই তারিখে ইতিমধ্যে রেকর্ড আছে, এডিট করুন','warn');return;}
+    DB.attendance.push({id:`att${uid()}`,staffId,staffName,date,checkIn,checkOut,note:note||'ম্যানুয়াল এন্ট্রি'});
+  }
+  save(KEYS.attendance,DB.attendance);
+  closeModal();renderAttendance();
+  toast(id?'✅ হাজিরা আপডেট হয়েছে':'✅ ম্যানুয়াল হাজিরা যোগ হয়েছে','success');
+}
+function staffCheckIn(){
+  const who=_attWhoAmI();
+  const today=_attTodayKey();
+  if(!DB.attendance) DB.attendance=[];
+  const existing=DB.attendance.find(a=>a.staffId===who.id&&a.date===today);
+  if(existing){toast('আজকে ইতিমধ্যে চেক-ইন করা হয়েছে','warn');return;}
+  const stale=DB.attendance.find(a=>a.staffId===who.id&&a.date<today&&!a.checkOut);
+  DB.attendance.push({id:`att${uid()}`,staffId:who.id,staffName:who.name,date:today,checkIn:new Date().toISOString(),checkOut:null,note:''});
+  save(KEYS.attendance,DB.attendance);
+  toast(`✅ চেক-ইন সফল — ${who.name}`,'success');
+  if(stale) setTimeout(()=>toast(`⚠️ ${stale.date} তারিখের চেক-আউট বাকি আছে — এডিট করে সময় দিন`,'warn'),1200);
+  logActivity('🕒','চেক-ইন',`${who.name} — ${_attFmtTime(new Date().toISOString())}`);
+  renderAttendance();
+}
+function staffCheckOut(){
+  const who=_attWhoAmI();
+  const today=_attTodayKey();
+  const rec=(DB.attendance||[]).find(a=>a.staffId===who.id&&a.date===today)
+    ||(DB.attendance||[]).filter(a=>a.staffId===who.id&&!a.checkOut&&a.checkIn&&(Date.now()-new Date(a.checkIn))<20*3600000).sort((a,b)=>b.checkIn.localeCompare(a.checkIn))[0]; // রাতের শিফট: গতকালের খোলা রেকর্ড
+  if(!rec){toast('আগে চেক-ইন করুন','warn');return;}
+  if(rec.checkOut){toast('আজকে ইতিমধ্যে চেক-আউট করা হয়েছে','warn');return;}
+  rec.checkOut=new Date().toISOString();
+  save(KEYS.attendance,DB.attendance);
+  toast(`👋 চেক-আউট সফল — ${who.name}`,'success');
+  logActivity('🕒','চেক-আউট',`${who.name} — ${_attFmtTime(rec.checkOut)}`);
+  renderAttendance();
+}
+function deleteAttendance(id){
+  confirm2('এই হাজিরা রেকর্ড মুছে ফেলবেন?',()=>{
+    DB.attendance=(DB.attendance||[]).filter(x=>x.id!==id);
+    save(KEYS.attendance,DB.attendance);
+    renderAttendance();
+    toast('রেকর্ড মুছে ফেলা হয়েছে','warn');
+  });
+}
 function renderAttendance(){
   if(!DB.attendance) DB.attendance=[];
   const who=_attWhoAmI();
   const today=_attTodayKey();
-  const todayRec=DB.attendance.find(a=>a.staffId===who.id&&a.date===today);
+  const todayRec=DB.attendance.find(a=>a.staffId===who.id&&a.date===today)
+    ||DB.attendance.find(a=>a.staffId===who.id&&!a.checkOut&&a.checkIn&&a.date<today&&(Date.now()-new Date(a.checkIn))<20*3600000); // রাতের শিফট চলছে
 
   // Check-in/out box
   const statusEl=$('attStatusText'), btnsEl=$('attActionBtns');
@@ -277,7 +366,7 @@ function renderAttendance(){
     <td style="font-weight:600">${a.staffName}</td>
     <td>${a.date}</td>
     <td>${_attFmtTime(a.checkIn)}${late?' <span class="badge badge-warn" style="font-size:9px">দেরি</span>':''}</td>
-    <td>${a.checkOut?_attFmtTime(a.checkOut):'<span class="badge badge-warn">চলমান</span>'}</td>
+    <td>${a.checkOut?_attFmtTime(a.checkOut):(a.date===today?'<span class="badge badge-warn">চলমান</span>':'<span class="badge badge-danger">চেক-আউট বাকি</span>')}</td>
     <td>${_attFmtDur(a.checkIn,a.checkOut)}</td>
     <td class="hide-xs" style="font-size:11px;color:var(--text2)">${a.note||'—'}</td>
     <td style="display:flex;gap:4px">
