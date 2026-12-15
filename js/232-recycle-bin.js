@@ -1,7 +1,9 @@
 /* ══ ♻️ রিসাইকেল বিন (v206): মুছে ফেলা পণ্য, বিক্রয়, অর্ডার, খরচ, স্টাফ ইত্যাদি ৩০ দিন পর্যন্ত জমা থাকে — এক ক্লিকে ফেরত ══ */
 (function(){
   'use strict';
-  const BK='ss_recycle',DAYS=30,CAP=300,GRACE=2500,CTX_MS=120000;
+  const BK='ss_recycle',CAP=300,GRACE=2500,CTX_MS=120000;
+  const dd=()=>{const v=+localStorage.getItem('ss_rb_days');return [7,15,30,60,90].includes(v)?v:30;};
+  let DAYS=dd();
   const en=()=>window.LANG==='en',L=(b,e)=>en()?e:b;
   const E=s=>_esc(String(s==null?'':s));
   const raw=Storage.prototype.setItem;
@@ -34,7 +36,7 @@
 
   const ld=()=>{try{const v=JSON.parse(localStorage.getItem(BK));return Array.isArray(v)?v:[];}catch(e){return[];}};
   function sv(a){
-    const cut=Date.now()-DAYS*864e5;a=a.filter(r=>r.t>cut).slice(0,CAP);
+    DAYS=dd();const cut=Date.now()-DAYS*864e5;a=a.filter(r=>r.t>cut).slice(0,CAP);
     for(let i=0;i<6;i++){try{raw.call(localStorage,BK,JSON.stringify(a));return a;}catch(e){a=a.slice(0,Math.floor(a.length/2));}}
     return a;
   }
@@ -52,7 +54,7 @@
       const gone=[];a.forEach((x,idx)=>{const i=idOf(x),c=left.get(i)||0;if(c>0)left.set(i,c-1);else gone.push({c:n,idx,d:x});});
       if(!gone.length||gone.length>25)return; // বড় মাপের মোছা (রিস্টোর/রিসেট) বিনে যায় না
       const now=Date.now();
-      if(!(rec&&rec.evt===ctx.evt&&now-rec.last<GRACE)){rec={id:'rb'+now.toString(36)+Math.random().toString(36).slice(2,5),t:now,evt:ctx.evt,fn:ctx.fn,items:[],last:now};const all=ld();all.unshift(rec);sv(all);setTimeout(()=>{try{toast(L('♻️ রিসাইকেল বিনে রাখা হয়েছে — ভুল হলে ফেরানো যাবে','♻️ Moved to Recycle Bin — you can restore it'),'info');}catch(e){}},400);}
+      if(!(rec&&rec.evt===ctx.evt&&now-rec.last<GRACE)){rec={id:'rb'+now.toString(36)+Math.random().toString(36).slice(2,5),t:now,evt:ctx.evt,fn:ctx.fn,by:(typeof currentStaff!=='undefined'&&currentStaff)?currentStaff.name:(DB.adminUser||'Admin'),items:[],last:now};const all=ld();all.unshift(rec);sv(all);const nr=rec;setTimeout(()=>{try{if(window._rbNew)window._rbNew(nr);else toast(L('♻️ রিসাইকেল বিনে রাখা হয়েছে — ভুল হলে ফেরানো যাবে','♻️ Moved to Recycle Bin — you can restore it'),'info');}catch(e){}},400);}
       rec.items.push(...gone);rec.last=now;
       const all=ld(),i=all.findIndex(r=>r.id===rec.id);if(i>=0){all[i]=rec;sv(all);}
     });
@@ -79,14 +81,14 @@
     return true;
   }
   const RENDER=['renderProducts','renderShop','renderCats','renderOrders','renderSales','renderExp','renderStaffTable','renderAttendance','renderCashbook','renderAppointments','renderSuppliersTable','renderCoupons','renderLeaves','renderCustomers','updateDueSidebarBadge'];
-  window.rbRestore=function(id){
+  window.rbRestore=function(id,silent){
     if(!own()&&!(typeof canDo==='function'&&canDo('canDelete'))){toast(L('⛔ ফেরানোর অনুমতি নেই','⛔ No permission to restore'),'warn');return;}
     const all=ld(),r=all.find(x=>x.id===id);if(!r)return;let n=0;
     r.items.slice().sort((a,b)=>a.idx-b.idx).forEach(it=>{try{if(putBack(it.c,it.d,it.idx))n++;}catch(e){console.error(e);}});
     sv(all.filter(x=>x.id!==id));
     RENDER.forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(e){}});
     try{logActivity('♻️','রিসাইকেল বিন থেকে ফেরত',recTitle(r));}catch(e){}
-    toast(L(`✅ ফিরিয়ে আনা হয়েছে (${n}টি)`,`✅ Restored (${n})`),'success');asRender('recyclebin');
+    if(silent)return n;toast(L(`✅ ফিরিয়ে আনা হয়েছে (${n}টি)`,`✅ Restored (${n})`),'success');asRender('recyclebin');return n;
   };
   window.rbPurge=function(id){
     confirm2(L('এটি চিরতরে মুছে ফেলবেন? আর ফেরানো যাবে না।','Delete it forever? This cannot be undone.'),()=>{sv(ld().filter(x=>x.id!==id));toast(L('চিরতরে মুছে গেছে','Deleted forever'),'warn');asRender('recyclebin');});
@@ -95,6 +97,7 @@
     const n=ld().length;if(!n)return;
     confirm2(L(`বিনের ${n}টি এন্ট্রিই চিরতরে মুছে ফেলবেন? আর ফেরানো যাবে না।`,`Delete all ${n} bin entries forever? This cannot be undone.`),()=>{sv([]);toast(L('বিন খালি হয়েছে','Bin emptied'),'warn');asRender('recyclebin');});
   };
+  window._rb={C,ld,sv,days:()=>DAYS,title:r=>recTitle(r),own};
   const S={f:'',q:''};
   window.rbF=function(v){S.f=S.f===v?'':v;asRender('recyclebin');};
   window.rbQ=function(v){S.q=v;asRender('recyclebin');const i=$('rbQ');if(i){i.focus();i.setSelectionRange(v.length,v.length);}};

@@ -1,0 +1,101 @@
+/* ══ v209 UI পলিশ: বাটন, ফর্ম/ইনপুট, এডিট-আইকন — থিম-সচেতন + অ্যানিমেশন ══ */
+:root{--ui-ease:cubic-bezier(.2,.8,.2,1);--ui-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* ── বাটন ── */
+.btn{border-radius:11px;letter-spacing:.1px;position:relative;isolation:isolate;
+  transition:transform .22s var(--ui-spring),box-shadow .25s var(--ui-ease),background-color .2s,border-color .2s,color .2s,background-position .45s var(--ui-ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px color-mix(in srgb,var(--text,#000) 12%,transparent)}
+.btn:active{transform:translateY(0) scale(.96);box-shadow:none;transition-duration:.08s}
+.btn:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--accent,#ff4d6d);outline-offset:2px}
+.btn-sm{border-radius:9px}
+.btn-primary{background-size:180% 100%;background-position:0 0}
+.btn-primary:hover{background-position:100% 0;box-shadow:0 8px 22px color-mix(in srgb,var(--accent,#ff4d6d) 42%,transparent)}
+.btn-ghost:hover{border-color:var(--text3,currentColor)}
+.btn-danger:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--danger,#ff4d6d) 38%,transparent)}
+.btn-success:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--success,#00d4a8) 38%,transparent)}
+.btn-info:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--info,#748ffc) 38%,transparent)}
+.btn-warn:hover{box-shadow:0 6px 16px color-mix(in srgb,var(--warning,#ffd166) 40%,transparent)}
+.btn:disabled,.btn[disabled]{filter:saturate(.6)}
+/* লোডিং অবস্থা: .btn.is-loading */
+.btn.is-loading{pointer-events:none;color:transparent!important}
+.btn.is-loading::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text,#fff) 30%,transparent);border-top-color:var(--text,#fff);animation:uiSpin .7s linear infinite}
+.btn-primary.is-loading::after{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+@keyframes uiSpin{to{transform:rotate(360deg)}}
+/* রিপল */
+.ui-rw{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:-1}
+.ui-rip{position:absolute;border-radius:50%;background:color-mix(in srgb,currentColor 22%,transparent);transform:scale(0);animation:uiRip .6s var(--ui-ease) forwards}
+@keyframes uiRip{to{transform:scale(1);opacity:0}}
+
+/* ── আইকন-বাটন (এডিট / মুছুন / দেখুন…) ── */
+.btn.ui-ic,.icon-btn{display:inline-grid;place-items:center}
+.btn.ui-ic{padding:0;width:34px;min-width:34px;height:34px;min-height:34px;border-radius:10px;gap:0}
+.btn.ui-ic.btn-sm{width:32px;min-width:32px;height:32px;min-height:32px}
+.btn.ui-ic .adm-ic{width:16px;height:16px;margin:0;transition:transform .3s var(--ui-spring)}
+.icon-btn{border-radius:10px;transition:transform .22s var(--ui-spring),background .2s,color .2s}
+.icon-btn:hover{transform:scale(1.12);background:color-mix(in srgb,var(--accent,#ff4d6d) 12%,transparent);color:var(--text)}
+.icon-btn:active{transform:scale(.9)}
+/* আইকন অনুযায়ী ছোট অ্যানিমেশন */
+.btn:hover .adm-ic{transform:scale(1.14)}
+.btn:hover .adm-ic[data-ic="pencil"],.btn:hover .adm-ic[data-ic="pen"],.btn:hover .adm-ic[data-ic="square-pen"]{animation:uiWig .5s ease}
+.btn:hover .adm-ic[data-ic="trash-2"],.btn:hover .adm-ic[data-ic="trash"]{animation:uiShake .45s ease}
+.btn:hover .adm-ic[data-ic="download"],.btn:hover .adm-ic[data-ic="arrow-down-to-line"]{animation:uiDown .6s ease}
+.btn:hover .adm-ic[data-ic="upload"]{animation:uiUp .6s ease}
+.btn:hover .adm-ic[data-ic="refresh-cw"],.btn:hover .adm-ic[data-ic="rotate-cw"],.btn:hover .adm-ic[data-ic="rotate-ccw"]{animation:uiSpin .7s ease}
+.btn:hover .adm-ic[data-ic="plus"]{animation:uiTurn .4s var(--ui-spring)}
+.btn:hover .adm-ic[data-ic="copy"],.btn:hover .adm-ic[data-ic="printer"],.btn:hover .adm-ic[data-ic="eye"],.btn:hover .adm-ic[data-ic="save"]{animation:uiPop .4s var(--ui-spring)}
+.btn:hover .adm-ic[data-ic="check"]{animation:uiPop .4s var(--ui-spring)}
+@keyframes uiWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg) scale(1.14)}60%{transform:rotate(12deg) scale(1.14)}}
+@keyframes uiShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+@keyframes uiDown{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes uiUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes uiTurn{from{transform:rotate(-90deg) scale(.7)}to{transform:rotate(0) scale(1.14)}}
+@keyframes uiPop{0%{transform:scale(1)}50%{transform:scale(1.32)}100%{transform:scale(1.14)}}
+/* মেনুর ভেতরের বাটন: হোভারে একটু ডানে */
+.btn[role="menuitem"]{border-radius:9px;justify-content:flex-start}.btn[role="menuitem"]:hover{transform:translateX(3px);box-shadow:none}
+
+/* ── ফর্ম / ইনপুট ── */
+.form-group label{transition:color .2s,transform .2s var(--ui-ease)}
+.form-group:focus-within>label{color:var(--accent,#ff4d6d);transform:translateX(2px)}
+.form-group input,.form-group select,.form-group textarea,
+.modal-body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),.modal-body select,.modal-body textarea{
+  border-radius:12px;transition:border-color .2s,box-shadow .28s var(--ui-ease),background-color .2s,transform .2s var(--ui-ease)}
+.form-group input:hover,.form-group select:hover,.form-group textarea:hover{border-color:color-mix(in srgb,var(--accent,#ff4d6d) 45%,var(--border2,#888))}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus,
+.modal-body input:focus,.modal-body select:focus,.modal-body textarea:focus{
+  border-color:var(--accent,#ff4d6d)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#ff4d6d) 16%,transparent),0 6px 18px color-mix(in srgb,var(--accent,#ff4d6d) 10%,transparent)!important;animation:uiFocus .35s var(--ui-ease)}
+@keyframes uiFocus{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent,#ff4d6d) 40%,transparent)}}
+.form-group input::placeholder,.form-group textarea::placeholder{transition:opacity .25s,transform .25s}
+.form-group input:focus::placeholder,.form-group textarea:focus::placeholder{opacity:.35;transform:translateX(5px)}
+/* ভুল মান: লাল + কাঁপুনি */
+.form-group input:user-invalid,.form-group select:user-invalid,.form-group textarea:user-invalid{border-color:var(--danger,#ff4d6d)!important;animation:uiShakeX .4s ease}
+@keyframes uiShakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* সিলেক্টের তীর */
+.form-group select{-webkit-appearance:none;appearance:none;padding-right:34px;background-repeat:no-repeat;background-position:right 12px center;background-size:14px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa8c0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")}
+.form-group select:focus{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4d6d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m18 15-6-6-6 6'/></svg>")}
+
+/* পেজের সাধারণ ড্রপডাউন (কম অগ্রাধিকার — পেজের নিজস্ব স্টাইল থাকলে সেটাই চলবে) */
+:where(.page) select:where(:not([multiple]):not([size])){border-radius:10px;font-family:inherit;cursor:pointer;transition:border-color .2s,box-shadow .25s var(--ui-ease)}
+:where(.page) select:where(:not([multiple]):not([size])):hover{border-color:color-mix(in srgb,var(--accent,#ff4d6d) 45%,var(--border2,#888))}
+:where(.page) select:where(:not([multiple]):not([size])):focus{border-color:var(--accent,#ff4d6d);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,#ff4d6d) 16%,transparent)}
+/* চেকবক্স / রেডিও / রেঞ্জ */
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--accent,#ff4d6d)}
+input[type=checkbox],input[type=radio]{cursor:pointer;transition:transform .18s var(--ui-spring)}
+input[type=checkbox]:active,input[type=radio]:active{transform:scale(.85)}
+input[type=checkbox]:checked,input[type=radio]:checked{animation:uiPop2 .3s var(--ui-spring)}
+@keyframes uiPop2{50%{transform:scale(1.25)}}
+/* ফাইল-ইনপুট বাটন */
+input[type=file]::file-selector-button{border:1px solid var(--border2,#888);background:var(--card2,#222);color:var(--text,#fff);border-radius:9px;padding:6px 12px;margin-right:10px;cursor:pointer;font-family:inherit;font-weight:600;transition:background .2s,transform .2s}
+input[type=file]::file-selector-button:hover{background:var(--card3,#333);transform:translateY(-1px)}
+/* মডালের ফর্ম ঢোকার অ্যানিমেশন */
+.modal-body .form-group{animation:uiIn .4s var(--ui-ease) backwards}
+.modal-body .form-group:nth-child(2){animation-delay:.04s}.modal-body .form-group:nth-child(3){animation-delay:.08s}.modal-body .form-group:nth-child(4){animation-delay:.12s}.modal-body .form-group:nth-child(5){animation-delay:.16s}.modal-body .form-group:nth-child(n+6){animation-delay:.2s}
+@keyframes uiIn{from{opacity:0;transform:translateY(8px)}}
+/* সেভ হওয়ার সফল পালস (JS .ui-ok) */
+.btn.ui-ok{animation:uiOk .6s var(--ui-ease)}
+@keyframes uiOk{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--success,#00d4a8) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+
+@media(prefers-reduced-motion:reduce){
+  .btn,.icon-btn,.form-group *,.modal-body .form-group,input[type=checkbox],input[type=radio]{animation:none!important;transition-duration:.01s!important}
+  .btn:hover,.btn[role=menuitem]:hover,.icon-btn:hover{transform:none}.btn:hover .adm-ic{animation:none;transform:none}.ui-rip{display:none}
+}

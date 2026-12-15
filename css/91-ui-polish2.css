@@ -1,0 +1,84 @@
+/* ══ v210 UI পলিশ ২: টেবিল, কার্ড, ট্যাব/চিপ, ব্যাজ, সাইডবার, স্ক্রলবার, টুলটিপ, স্কেলেটন ══ */
+html{scroll-behavior:smooth}
+::selection{background:color-mix(in srgb,var(--accent,#ff4d6d) 30%,transparent)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text3,#888) 70%,transparent);transition:background .2s}
+::-webkit-scrollbar-thumb:hover{background:var(--accent,#ff4d6d)}
+
+/* ── টেবিল ── */
+.table-wrap{border-radius:14px;transition:box-shadow .25s}
+.table-wrap:hover{box-shadow:0 10px 30px color-mix(in srgb,var(--text,#000) 9%,transparent)}
+thead th{position:sticky;top:0;z-index:2;backdrop-filter:blur(6px)}
+tbody tr{transition:background-color .18s,box-shadow .18s,transform .18s var(--ui-ease,ease)}
+tbody tr:hover{background:color-mix(in srgb,var(--accent,#ff4d6d) 6%,transparent);box-shadow:inset 3px 0 0 var(--accent,#ff4d6d)}
+tbody tr:hover td:first-child{transition:padding .2s}
+tbody td .btn,tbody td .icon-btn{opacity:.88;transition:opacity .2s,transform .22s var(--ui-spring,ease),box-shadow .25s}
+tbody tr:hover td .btn,tbody tr:hover td .icon-btn{opacity:1}
+/* প্রথম কয়েকটি সারি ধাপে ধাপে ঢোকে */
+tbody tr:nth-child(-n+10){animation:uiRow .38s var(--ui-ease,ease) backwards}
+tbody tr:nth-child(2){animation-delay:.03s}tbody tr:nth-child(3){animation-delay:.06s}tbody tr:nth-child(4){animation-delay:.09s}tbody tr:nth-child(5){animation-delay:.12s}tbody tr:nth-child(6){animation-delay:.15s}tbody tr:nth-child(7){animation-delay:.18s}tbody tr:nth-child(8){animation-delay:.21s}tbody tr:nth-child(9){animation-delay:.24s}tbody tr:nth-child(10){animation-delay:.27s}
+@keyframes uiRow{from{opacity:0;transform:translateY(8px)}}
+
+/* ── কার্ড ── */
+.stat-card,.sa-c,.po-card,.dash-mini-card,.pf-hero,.pos-card{transition:transform .28s var(--ui-spring,ease),box-shadow .28s,border-color .2s}
+.stat-card:hover,.sa-c:hover,.po-card:hover,.dash-mini-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px color-mix(in srgb,var(--text,#000) 12%,transparent)}
+.stat-card:active,.sa-c:active,.po-card:active{transform:translateY(-1px) scale(.99)}
+.sa-cards>*,.stats-grid>*{animation:uiCard .45s var(--ui-ease,ease) backwards}
+.sa-cards>*:nth-child(2),.stats-grid>*:nth-child(2){animation-delay:.05s}.sa-cards>*:nth-child(3),.stats-grid>*:nth-child(3){animation-delay:.1s}.sa-cards>*:nth-child(4),.stats-grid>*:nth-child(4){animation-delay:.15s}.sa-cards>*:nth-child(n+5),.stats-grid>*:nth-child(n+5){animation-delay:.2s}
+@keyframes uiCard{from{opacity:0;transform:translateY(12px) scale(.97)}}
+
+/* ── ট্যাব ও চিপ ── */
+.sr-tabs button,.ac-chips button,.pos-cat-tab,.pay-method-btn{transition:background-color .2s,color .2s,border-color .2s,transform .22s var(--ui-spring,ease),box-shadow .25s}
+.sr-tabs button:hover,.ac-chips button:hover,.pos-cat-tab:hover{transform:translateY(-1px)}
+.sr-tabs button:active,.ac-chips button:active,.pos-cat-tab:active,.pay-method-btn:active{transform:scale(.95)}
+.sr-tabs button.on,.ac-chips button.on{animation:uiPick .35s var(--ui-spring,ease)}
+@keyframes uiPick{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* ── ব্যাজ ── */
+.badge{transition:transform .2s var(--ui-spring,ease),box-shadow .2s}
+.badge:hover{transform:scale(1.06)}
+.badge-danger{animation:uiBadge 2.4s ease-in-out infinite}
+@keyframes uiBadge{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--danger,#ff4d6d) 0%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--danger,#ff4d6d) 18%,transparent)}}
+.sidebar-item .badge,#sidebar [class*=badge]{animation:none}
+
+/* ── সাইডবার ── */
+.sidebar-item{transition:background-color .2s,color .2s,transform .22s var(--ui-ease,ease),padding .2s}
+.sidebar-item:hover{transform:translateX(3px)}
+.sidebar-item:active{transform:translateX(1px) scale(.98)}
+.sidebar-item .icon{transition:transform .3s var(--ui-spring,ease)}
+.sidebar-item:hover .icon{transform:scale(1.12) rotate(-4deg)}
+
+/* ── মডাল ── */
+.modal-overlay.show .modal,.modal-overlay.show #modalBox{animation:uiModal .34s var(--ui-spring,ease)}
+@keyframes uiModal{from{opacity:0;transform:translateY(18px) scale(.95)}}
+.modal-header .icon-btn,.modal-close{transition:transform .3s var(--ui-spring,ease),background .2s}
+.modal-header .icon-btn:hover,.modal-close:hover{transform:rotate(90deg) scale(1.1)}
+
+/* ── প্রগ্রেস বার: ভরার অ্যানিমেশন ── */
+[class*=bar] > i,[class*=prog] > i,.progress-fill{transition:width .7s var(--ui-ease,ease)}
+
+/* ── খালি অবস্থা ── */
+.empty-state,.rb-e,[class*=empty]{animation:uiIn .5s var(--ui-ease,ease) backwards}
+.empty-state .icon,.empty-icon{display:inline-block;animation:uiFloat 3.2s ease-in-out infinite}
+@keyframes uiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ── টুলটিপ: data-tip="লেখা" ── */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px) scale(.94);background:var(--text,#222);color:var(--card,#fff);font-size:11.5px;font-weight:500;padding:5px 9px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .22s var(--ui-spring,ease);z-index:900}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0) scale(1)}
+
+/* ── স্কেলেটন লোডিং: class="ui-skel" ── */
+.ui-skel{position:relative;overflow:hidden;background:var(--card2,#222);border-radius:10px;min-height:14px}
+.ui-skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text,#fff) 10%,transparent),transparent);transform:translateX(-100%);animation:uiShim 1.3s infinite}
+@keyframes uiShim{to{transform:translateX(100%)}}
+
+/* ── সার্চ বক্স: ফোকাসে সামান্য বড় ── */
+input[type=search]{transition:box-shadow .25s,border-color .2s,transform .22s var(--ui-ease,ease)}
+input[type=search]:focus{transform:scale(1.01)}
+a{transition:color .2s,opacity .2s}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  tbody tr,.sa-cards>*,.stats-grid>*,.sr-tabs button,.ac-chips button,.badge-danger,.empty-state,.empty-state .icon,.modal-overlay.show .modal,.modal-overlay.show #modalBox,.ui-skel::after{animation:none!important}
+  .stat-card:hover,.sa-c:hover,.po-card:hover,.sidebar-item:hover{transform:none}
+}
