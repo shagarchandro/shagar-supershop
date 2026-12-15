@@ -642,3 +642,7 @@ tr.sg3-hide{display:none}.sg3-link{cursor:pointer;text-decoration:underline dott
 
 /* v205 payroll plus 4 */
 .pyx4{background:var(--card);border:1px solid var(--warning,#e08a00);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:12.5px;display:grid;gap:6px}.pyx4>b{font-size:13px}.pyx4>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pyx4 small{color:var(--text2)}
+
+/* v206 recycle bin */
+.rb-n{font-size:12px;color:var(--text2);margin:6px 0 10px}.rb-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.rb-bar input{flex:1;min-width:140px;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:9px}
+.rb-r{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:9px 12px;margin-bottom:8px}.rb-ic{font-size:22px}.rb-m{flex:1;min-width:0}.rb-m b,.rb-m small{display:block;overflow-wrap:anywhere}.rb-m small{font-size:11.5px;color:var(--text2)}.rb-e{text-align:center;color:var(--text2);padding:28px 0}
