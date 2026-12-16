@@ -1,0 +1,37 @@
+/* ══ ক্রেতার রিভিউ (স্টোর) v221 ══ */
+.rvx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.rvx-c{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card);font-size:12.5px;color:var(--text2)}
+.rvx-c b{color:var(--text)}
+.rvx-c i{font-style:normal}
+.rvx-c.g{background:#e3f6ea;border-color:#b6e4c8;color:#0b5b32}.rvx-c.g b{color:#0b5b32}
+/* সারাংশ কার্ড */
+.rv-summary{background:linear-gradient(125deg,color-mix(in srgb,var(--star,#f5a623) 11%,var(--card)),var(--card) 60%);border-radius:20px}
+.rv-score b{background:linear-gradient(160deg,#f5a623,#e0701a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rv-bars u{background:linear-gradient(90deg,#f5a623,#ffc95a);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+/* কার্ড: রেটিং অনুযায়ী রঙিন কিনারা, ঝুলে থাকা উদ্ধৃতি-চিহ্ন */
+.rv-card{position:relative;border-radius:18px;transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.rv-card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--rc,var(--border))}
+.rv-card[data-r=hi]{--rc:linear-gradient(90deg,#16a34a,#7bd88f)}
+.rv-card[data-r=mid]{--rc:linear-gradient(90deg,#f5a623,#ffd27a)}
+.rv-card[data-r=lo]{--rc:linear-gradient(90deg,#dc2626,#f59a9a)}
+.rv-card:hover{transform:translateY(-3px);box-shadow:0 16px 26px -20px rgba(0,0,0,.5)}
+.rv-text{position:relative}
+.rv-card .rv-text::before{content:'“';position:absolute;left:-2px;top:-14px;font-size:34px;line-height:1;color:var(--star,#f5a623);opacity:.35;pointer-events:none}
+.rv-card .rv-text{padding-top:4px}
+.rvx-clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rvx-more{align-self:flex-start;padding:0;border:0;background:none;color:var(--leaf,#0a7d43);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.rv-bought{font-weight:700}
+.rv-reply{border-left:3px solid var(--leaf,#0a7d43)}
+.rv-avatar{box-shadow:0 0 0 3px var(--card),0 0 0 4px color-mix(in srgb,var(--text) 10%,transparent)}
+/* হোমের ছোট শিরোনাম */
+.rv-home-head h2{font-size:21px}
+/* "ক্রেতারা কী বলছেন" উদ্ধৃতি-কার্ড */
+.voice-card{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--leaf,#0a7d43) 8%,var(--card)),var(--card) 55%);transition:transform .25s,box-shadow .25s}
+.voice-card:hover{transform:translateY(-3px);box-shadow:0 16px 26px -20px rgba(0,0,0,.5)}
+.voice-card::after{content:'”';position:absolute;right:14px;bottom:-22px;font-size:110px;line-height:1;color:var(--leaf,#0a7d43);opacity:.08;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .rvx-in{animation:rvxin .5s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*70ms)}
+}
+@keyframes rvxin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.rvx-c{font-size:12px;padding:6px 11px}}
+@media(prefers-reduced-motion:reduce){.rv-bars u,.rv-card,.voice-card{transition:none}}

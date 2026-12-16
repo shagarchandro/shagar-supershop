@@ -1,0 +1,40 @@
+/* ══ অনলাইন অর্ডার (অ্যাডমিন) v224 ══ */
+#page-orders .ox4-cu{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#page-orders .ox4-cu>small{flex-basis:100%}
+.ox4-av{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;font-weight:700;font-size:14px;color:var(--t);background:color-mix(in srgb,var(--t) 15%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--t) 25%,transparent)}
+.ox4-stp{display:flex;gap:4px;align-items:center;margin-top:5px}
+.ox4-stp i{width:22px;height:5px;border-radius:5px;background:var(--border)}
+.ox4-stp i.done{background:#16a34a}
+.ox4-stp i.cur{background:linear-gradient(90deg,#16a34a,#7bd88f)}
+.ox4-stp i.cur{box-shadow:0 0 0 2px color-mix(in srgb,#16a34a 25%,transparent)}
+.ox4-stp.x{font-size:11px;font-weight:700;color:#b91c1c}
+.ox4-tel{color:var(--text);text-decoration:none;white-space:nowrap}
+.ox4-tel:hover{color:var(--accent)}
+#ordersBody tr{transition:background .2s}
+#ordersBody tr:hover{background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+/* মোবাইল: টেবিল → কার্ড */
+@media(max-width:720px){
+  #page-orders .table-wrap{overflow:visible;border:0;background:none;box-shadow:none}
+  #page-orders .table-wrap table,#page-orders .table-wrap tbody{display:block;width:100%;min-width:0!important}
+  #page-orders .table-wrap thead{display:none}
+  #ordersBody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;max-width:100%;min-width:0;box-sizing:border-box;grid-template-areas:"ck id st" "cu cu cu" "mt mt mt" "act act act";gap:6px 10px;align-items:center;margin:0 0 12px;padding:12px 14px;border:1px solid var(--border);border-radius:18px;background:var(--card);box-shadow:0 8px 20px -16px rgba(0,0,0,.4);position:relative}
+  #ordersBody tr td{display:block;white-space:normal!important;overflow-wrap:anywhere;max-width:100%;padding:0!important;border:0!important;width:auto!important;min-width:0;background:none!important}
+  #ordersBody tr td:nth-child(1){grid-area:ck}
+  #ordersBody tr td:nth-child(2){grid-area:id}
+  #ordersBody tr td:nth-child(6){grid-area:st;justify-self:end}
+  #ordersBody tr td:nth-child(3){grid-area:cu;min-width:0}
+  #ordersBody tr td:nth-child(4),#ordersBody tr td:nth-child(5),#ordersBody tr td:nth-child(7){grid-area:mt;display:inline-block!important}
+  #ordersBody tr td:nth-child(8){grid-area:act;display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 0 2px!important;border-top:1px dashed var(--border)!important;-webkit-overflow-scrolling:touch}
+  #ordersBody tr td:nth-child(8) .btn{flex:0 0 auto}
+  #ordersBody tr td:nth-child(8){max-width:100%;min-width:0}
+  #page-orders .table-wrap{max-width:100%;overflow-x:clip}
+  /* মোট/ফোন/সময় এক সারিতে */
+  #ordersBody tr td:nth-child(4){grid-row:3;grid-column:1/2}
+  #ordersBody tr td:nth-child(5){grid-row:3;grid-column:2/3;justify-self:center;font-weight:700;font-size:15px}
+  #ordersBody tr td:nth-child(7){grid-row:3;grid-column:3/4;justify-self:end;text-align:right}
+  #ordersBody tr td.hide-xs{display:block!important}
+  #ordersBody tr td code{font-size:12px!important}
+  #ordersBody tr td:nth-child(6) select{max-width:130px}
+  #ordersBody tr td .om-sub{display:block}
+}
+@media(prefers-reduced-motion:reduce){#ordersBody tr{transition:none}}
