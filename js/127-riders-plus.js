@@ -6,7 +6,7 @@
   const isCod=o=>!o.payMethod||o.payMethod==='COD';
   const who=()=>(typeof _opWho==='function'?_opWho():'admin');
   let st={tab:'assign',m:asMonths(1)[0][0],q:''};
-  window.rp3Tab=k=>{st.tab=k;asRender('riders');};
+  window.rdTab3=k=>{st.tab=k;asRender('riders');};
   window.rp3M=v=>{st.m=v;asRender('riders');};
   window.rp3Q=v=>{st.q=v.toLowerCase();asRender('riders');setTimeout(()=>{const i=$('rp3q');if(i){i.focus();i.setSelectionRange(v.length,v.length);}},0);};
   const open_=o=>!['Delivered','Cancelled'].includes(o.status);
@@ -96,7 +96,7 @@
 
   function render(box){
     const R=RD(),A=R.filter(act);
-    let h=`<div class="toolbar">${asTabs([['assign',L('অ্যাসাইন','Assign')],['riders',L('ডেলিভারি বয় ও হিসাব','Riders & stats')],['settle',L('জমা ও পাওনা','Cash & dues')]],st.tab,'rp3Tab')}<div class="spacer"></div>${st.tab==='assign'?`<button class="btn btn-primary btn-sm" onclick="rp3Auto()">⚡ ${L('অটো ভাগ','Auto-assign')}</button>`:''}<button class="btn btn-ghost btn-sm" onclick="rp3Edit()">➕ ${L('নতুন বয়','New rider')}</button></div>`;
+    let h=`<div class="toolbar">${asTabs([['assign',L('অ্যাসাইন','Assign')],['riders',L('ডেলিভারি বয় ও হিসাব','Riders & stats')],['settle',L('জমা ও পাওনা','Cash & dues')]],st.tab,'rdTab3')}<div class="spacer"></div>${st.tab==='assign'?`<button class="btn btn-primary btn-sm" onclick="rp3Auto()">⚡ ${L('অটো ভাগ','Auto-assign')}</button>`:''}<button class="btn btn-ghost btn-sm" onclick="rp3Edit()">➕ ${L('নতুন বয়','New rider')}</button></div>`;
     if(st.tab==='assign'){
       const O=DB.orders.filter(o=>open_(o)&&(!st.q||String(o.id).toLowerCase().includes(st.q)||String(o.custName||'').toLowerCase().includes(st.q)||String(o.custPhone||'').includes(st.q)||String(o.address||'').toLowerCase().includes(st.q))).sort((a,b)=>new Date(b.time)-new Date(a.time));
       const un=DB.orders.filter(o=>open_(o)&&!o.riderId).length;

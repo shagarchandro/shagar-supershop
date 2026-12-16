@@ -1,0 +1,28 @@
+.rdx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:4px 0 14px}
+.rdx-card{background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-top:4px solid var(--rc);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:transform .2s,box-shadow .2s}
+.rdx-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.rdx-card.off{opacity:.62;border-top-color:#9ca3af}
+.rdx-top{display:flex;align-items:center;gap:10px;min-width:0}
+.rdx-av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--rc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.rdx-id{flex:1;min-width:0;display:flex;flex-direction:column}
+.rdx-id b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdx-ph{font-size:12px;color:#6b7280;text-decoration:none}
+a.rdx-ph:hover{color:var(--rc);text-decoration:underline}
+.rdx-st{flex:none;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px}
+.rdx-st.on{background:#dcfce7;color:#166534}.rdx-st.off{background:#f3f4f6;color:#4b5563}
+.rdx-mid{display:flex;align-items:center;gap:12px}
+.rdx-ring{flex:none;width:58px;height:58px;color:#111827}
+.rdx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;min-width:0}
+.rdx-nums span{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:#6b7280;text-align:center;line-height:1.25}
+.rdx-nums b{font-size:17px;color:#111827}
+.rdx-bar{height:6px;border-radius:99px;background:#eef0f3;overflow:hidden}
+.rdx-bar i{display:block;height:100%;background:var(--rc);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rdx-money{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rdx-money span{display:flex;flex-direction:column;font-size:11px;color:#6b7280;background:#f8fafc;border-radius:10px;padding:6px 8px}
+.rdx-money b{font-size:14px;color:#111827}
+.rdx-money .warn{background:#fef3c7}.rdx-money .warn b{color:#b45309}
+.rdx-money .due{background:#fee2e2}.rdx-money .due b{color:#b91c1c}
+.rdx-act{display:flex;gap:6px;flex-wrap:wrap}
+.rdx-act .btn{flex:1;min-width:38px;justify-content:center}
+@media (prefers-reduced-motion:reduce){.rdx-card,.rdx-bar i{transition:none}}
+@media(max-width:480px){.rdx-grid{grid-template-columns:1fr}}
