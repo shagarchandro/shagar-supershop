@@ -1,0 +1,51 @@
+/* ══ v212 ওয়ার্নিং পলিশ: টোস্ট, কনফার্ম ডায়ালগ, ইনলাইন সতর্কতা ব্যানার ══ */
+:root{--wn-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* ── টোস্ট ── */
+.toast{animation:wnIn .5s var(--wn-spring);backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s}
+.toast:hover{transform:translateX(-4px);box-shadow:0 14px 36px rgba(0,0,0,.34)}
+@keyframes wnIn{from{opacity:0;transform:translateX(60px) scale(.92)}to{opacity:1;transform:none}}
+.toast .t-ic{box-shadow:0 0 0 0 color-mix(in srgb,var(--tc) 50%,transparent);animation:wnRing 2s ease-out .4s 2}
+@keyframes wnRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tc) 50%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.toast-danger .t-ic{animation:wnRing 1.6s ease-out .3s 3,wnShake .5s ease .3s}
+.toast-warn .t-ic{animation:wnRing 1.6s ease-out .3s 3,wnWob .7s ease .3s}
+.toast-success .t-ic{animation:wnPop .5s var(--wn-spring) .25s backwards,wnRing 1.6s ease-out .4s 1}
+.toast-danger,.toast-warn{background:color-mix(in srgb,var(--tc) 7%,var(--card))}
+.toast-danger{animation:wnIn .5s var(--wn-spring),wnNudge .4s ease .5s}
+@keyframes wnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@keyframes wnWob{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(14deg)}75%{transform:rotate(-8deg)}}
+@keyframes wnPop{from{transform:scale(0)}}
+@keyframes wnNudge{0%,100%{margin-left:0}30%{margin-left:-6px}60%{margin-left:4px}}
+.toast .t-bar{height:3px;border-radius:0 3px 3px 0}
+
+/* ── কনফার্ম ডায়ালগ ── */
+#modalBox.cf-modal.cf-shake{animation:uiModal .34s var(--wn-spring),wnDlgShake .5s ease .34s}
+@keyframes wnDlgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.cf-sev-d .cf-ic{position:relative;animation:wnDanger 1.8s ease-out infinite}
+.cf-sev-d .cf-ic::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--danger);opacity:0;animation:wnPing 1.8s ease-out infinite}
+.cf-sev-d .cf-ic{display:grid}
+@keyframes wnDanger{0%,100%{transform:rotate(0)}8%{transform:rotate(-12deg)}16%{transform:rotate(10deg)}24%{transform:rotate(-6deg)}32%{transform:rotate(0)}}
+@keyframes wnPing{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.cf-sev-w .cf-ic{animation:wnFloat 2.4s ease-in-out infinite}
+@keyframes wnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.cf-text.cf-bin{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:11px;font-size:12.5px;line-height:1.55;background:color-mix(in srgb,var(--success) 13%,transparent);color:var(--text);animation:uiIn .5s ease .2s backwards}
+.cf-ack{display:flex;align-items:center;gap:8px;justify-content:center;margin:14px 0 2px;font-size:13px;cursor:pointer;user-select:none;animation:uiIn .4s ease .15s backwards}
+.cf-ack input{width:18px;height:18px}
+#cfOk:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.cf-in{width:100%;margin-top:14px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--border2);background:var(--card2);color:var(--text);font-family:inherit;font-size:14px;outline:none;resize:vertical;transition:border-color .2s,box-shadow .25s}
+.cf-in:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.cf-in.shake,.cf-pin.shake{animation:wnShake .4s ease}
+.cf-err{display:none;margin-top:8px;font-size:12.5px;color:var(--danger);animation:uiIn .3s ease}
+
+/* ── ইনলাইন সতর্কতা ব্যানার (একই ভাষা: বাঁয়ে দাগ, ঢোকার অ্যানিমেশন, আইকন নড়ে) ── */
+.cf-note,.pyx4,.ax5-w,.cx-warn,.rx-alert,.om-alert,.fl5-warn,.pf-warn,.stock-alert-bar{border-radius:12px;position:relative;animation:wnBan .5s var(--wn-spring) backwards}
+.cf-note{border-left:4px solid var(--warning)}.cf-note.red{border-left-color:var(--danger)}.cf-note.ok{border-left-color:var(--success)}
+.pyx4,.ax5-w,.cx-warn,.pf-warn,.fl5-warn{border-left:4px solid var(--warning)}
+@keyframes wnBan{from{opacity:0;transform:translateX(-14px)}}
+.cf-note>b:first-child,.pyx4>b:first-child,.ax5-w>b:first-child{display:inline-block;animation:wnWob 1s ease .5s 1}
+.cf-note.red>b:first-child{animation:wnShake .6s ease .5s 1}
+.pyx4>div,.ax5-w>div{transition:transform .2s}.pyx4>div:hover,.ax5-w>div:hover{transform:translateX(3px)}
+
+@media(prefers-reduced-motion:reduce){
+  .toast,.toast .t-ic,.toast-danger,#modalBox.cf-modal.cf-shake,.cf-sev-d .cf-ic,.cf-sev-d .cf-ic::after,.cf-sev-w .cf-ic,.cf-text.cf-bin,.cf-ack,.cf-note,.pyx4,.ax5-w,.cx-warn,.rx-alert,.om-alert,.fl5-warn,.pf-warn,.stock-alert-bar,.cf-note>b:first-child,.pyx4>b:first-child,.ax5-w>b:first-child{animation:none!important}
+}

@@ -1,0 +1,39 @@
+/* ══ "অর্ডার করবেন যেভাবে" (v217) ══ */
+#shopPanel .order-section{padding-top:30px}
+#shopPanel .os-head{text-align:center;margin-bottom:18px}
+#shopPanel .os-head h2{margin-bottom:4px;font-size:21px}
+#shopPanel .os-sub{margin:0;font-size:13px;color:var(--text2)}
+#shopPanel .order-steps{grid-template-columns:repeat(4,1fr);gap:14px;position:relative;counter-reset:step}
+#shopPanel .order-steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:26px 14px 18px;border-radius:18px;transition:translate .25s,box-shadow .25s,border-color .25s;overflow:visible}
+#shopPanel .order-steps li:hover{translate:0 -4px;box-shadow:0 16px 26px -18px rgba(0,0,0,.4);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+/* নম্বর ব্যাজ উপরে */
+#shopPanel .order-steps li::before{position:absolute;top:-13px;left:50%;translate:-50% 0;width:28px;height:28px;font-size:13px;box-shadow:0 0 0 4px var(--bg,var(--card2,#f4f6f4))}
+/* ধাপগুলোর মাঝে সংযোগ-রেখা */
+#shopPanel .order-steps li+li::after{content:'';position:absolute;top:50%;right:100%;width:14px;border-top:2px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+#shopPanel .os-ic{width:58px;height:58px;display:grid;place-items:center;border-radius:20px;font-size:28px;font-style:normal;margin-bottom:6px;background:color-mix(in srgb,var(--accent) 12%,var(--card));transition:transform .3s}
+#shopPanel .order-steps li:hover .os-ic{transform:scale(1.1) rotate(-6deg)}
+#shopPanel .order-steps b{font-size:15px}
+#shopPanel .order-steps span:not(.os-ic){max-width:26ch}
+/* নিচের বাটন-সারি */
+#shopPanel .os-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+#shopPanel .os-cta .os-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+#shopPanel .os-cta .os-b:hover{transform:translateY(-2px);box-shadow:0 12px 20px -14px rgba(0,0,0,.45)}
+#shopPanel .os-cta .os-b.p{background:var(--accent);border-color:var(--accent);color:#fff}
+#shopPanel .os-cta .os-b.w{background:#1faa59;border-color:#1faa59;color:#fff}
+/* স্ক্রলে একে একে আসা */
+@media(prefers-reduced-motion:no-preference){
+  #shopPanel .order-section.os-pre li{opacity:0;transform:translateY(16px)}
+  #shopPanel .order-section.os-go li{opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),translate .25s,box-shadow .25s,border-color .25s;transition-delay:calc(var(--i,0)*110ms),calc(var(--i,0)*110ms),0s,0s,0s}
+  #shopPanel .order-section.os-go li+li::after{animation:osline .5s both calc(var(--i,0)*110ms)}
+}
+@keyframes osline{from{transform:scaleX(0);transform-origin:right}to{transform:scaleX(1)}}
+@media(max-width:900px){#shopPanel .order-steps{grid-template-columns:repeat(2,1fr);row-gap:22px}#shopPanel .order-steps li+li::after{display:none}}
+@media(max-width:480px){
+  #shopPanel .order-steps{grid-template-columns:1fr;row-gap:20px}
+  #shopPanel .order-steps li{flex-direction:row;text-align:left;align-items:center;flex-wrap:wrap;column-gap:14px;padding:16px 14px 16px 16px;display:grid;grid-template-columns:58px 1fr}
+  #shopPanel .order-steps li::before{top:-11px;left:30px;translate:-50% 0}
+  #shopPanel .os-ic{grid-row:span 2;margin:0}
+  #shopPanel .order-steps span:not(.os-ic){max-width:none}
+  #shopPanel .os-cta .os-b{flex:1 1 100%;justify-content:center}
+}
+#shopPanel .os-head h2::before{display:none}

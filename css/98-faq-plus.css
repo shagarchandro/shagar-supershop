@@ -1,0 +1,45 @@
+/* ══ সাধারণ প্রশ্ন (স্টোর) v219 ══ */
+#faqWrap .fq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+#faqWrap .fq-head h2{margin:0 0 2px}
+#faqWrap .fq-head h2::before{display:none}
+#faqWrap .fq-head p{margin:0;font-size:13px;color:var(--text2)}
+#faqWrap .fq-tog{padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .2s}
+#faqWrap .fq-tog:hover{background:var(--card2,#f5f7f5)}
+#faqWrap .fq-s{display:flex;align-items:center;gap:10px;padding:0 14px;margin-bottom:12px;border:1px solid var(--border);border-radius:99px;background:var(--card);transition:border-color .2s,box-shadow .2s}
+#faqWrap .fq-s:focus-within{border-color:var(--leaf,#0a7d43);box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf,#0a7d43) 18%,transparent)}
+#faqWrap .fq-s input{flex:1;min-width:0;height:44px;border:0;background:none;color:var(--text);font:inherit;font-size:14px;outline:none}
+#faqWrap .fq-s small{color:var(--text2);font-size:12px;white-space:nowrap}
+#faqWrap .fq-list{display:grid;gap:10px}
+#faqWrap .fq-i{border:1px solid var(--border);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .25s,box-shadow .25s}
+#faqWrap .fq-i:hover{border-color:color-mix(in srgb,var(--leaf,#0a7d43) 35%,var(--border))}
+#faqWrap .fq-i[open]{border-color:color-mix(in srgb,var(--leaf,#0a7d43) 50%,var(--border));box-shadow:0 12px 24px -20px rgba(0,0,0,.5)}
+#faqWrap .fq-i summary{display:flex;align-items:center;gap:12px;padding:13px 16px;font-weight:600;cursor:pointer;list-style:none}
+#faqWrap .fq-i summary::-webkit-details-marker{display:none}
+#faqWrap .fq-i summary::after{content:'+';margin-left:auto;flex-shrink:0;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--card2,#f1f4f1);color:var(--leaf,#0a7d43);font-size:18px;line-height:1;transition:rotate .25s,background .25s}
+#faqWrap .fq-i[open] summary::after{rotate:45deg;background:color-mix(in srgb,var(--leaf,#0a7d43) 15%,var(--card))}
+#faqWrap .fq-n{width:28px;height:28px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;font-style:normal;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--leaf,#0a7d43) 14%,var(--card));color:var(--leaf,#0a7d43)}
+#faqWrap .fq-i[open] .fq-n{background:var(--leaf,#0a7d43);color:#fff}
+#faqWrap .fq-a{padding:0 16px 14px 56px}
+#faqWrap .fq-a p{margin:0 0 10px;padding:0;font-size:13.5px;line-height:1.75;color:var(--text2);white-space:pre-line;overflow-wrap:anywhere}
+#faqWrap .fq-v{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--border)}
+#faqWrap .fq-v small{color:var(--text2);font-size:12px;margin-right:2px}
+#faqWrap .fq-v button{padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:transform .15s,background .2s}
+#faqWrap .fq-v button:hover{background:var(--card2,#f5f7f5)}
+#faqWrap .fq-v button:active{transform:scale(.93)}
+#faqWrap .fq-v button.on{border-color:var(--leaf,#0a7d43);background:color-mix(in srgb,var(--leaf,#0a7d43) 14%,var(--card));color:var(--leaf,#0a7d43)}
+#faqWrap .fq-h{font-size:12px;color:var(--text2)}
+#faqWrap .fq-no{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px;border:1px dashed var(--border);border-radius:16px;text-align:center}
+#faqWrap .fq-no[hidden]{display:none}
+#faqWrap .fq-no span{font-size:30px}
+#faqWrap .fq-no small{color:var(--text2)}
+#faqWrap .fq-help{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--leaf,#0a7d43) 14%,var(--card)),var(--card))}
+#faqWrap .fq-help b{display:block;font-size:15px}
+#faqWrap .fq-help small{color:var(--text2);font-size:12.5px}
+#faqWrap .fq-hb{display:flex;flex-wrap:wrap;gap:8px}
+#faqWrap .fq-b{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;font-size:13.5px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+#faqWrap .fq-b:hover{transform:translateY(-2px);box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
+#faqWrap .fq-b.w{background:#1faa59;border-color:#1faa59;color:#fff}
+@media(prefers-reduced-motion:no-preference){#faqWrap .fq-i[open] .fq-a{animation:fqin .35s cubic-bezier(.2,.8,.2,1)}}
+@keyframes fqin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:480px){#faqWrap .fq-a{padding-left:16px}#faqWrap .fq-b{flex:1 1 100%;justify-content:center}#faqWrap .fq-tog{margin-left:auto}}
+#faqWrap .fq-head h2{padding-left:0;margin-left:0}

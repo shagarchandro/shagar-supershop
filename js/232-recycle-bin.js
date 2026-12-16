@@ -26,12 +26,15 @@
     coupons:{key:'ss_settings',path:'coupons',ic:'🎟️',bn:'কুপন',en:'Coupon',lab:x=>x.code},
     bundles:{key:'ss_settings',path:'bundles',ic:'🎁',bn:'বান্ডেল',en:'Bundle',lab:x=>x.name},
     cashbook:{key:'ss_cashbook',raw:true,ic:'📒',bn:'ক্যাশবুক এন্ট্রি',en:'Cashbook entry',lab:x=>`${x.note||x.title||x.cat||''} · ${M(x.amount)}`},
+    payroll:{key:'ss_payroll',prop:'payroll',ic:'💼',bn:'বেতন এন্ট্রি',en:'Payroll entry',lab:x=>`${x.staffName||''} · ${x.month||''}`,
+      after:x=>{try{const A=DB.settings.advances||[];(x.advAlloc||[]).forEach(y=>{const a=A.find(z=>z.id===y.id);if(a){a.rec=(+a.rec||0)+(+y.amt||0);if(a.rec>=(+a.amount||0)-0.001){a.deducted=true;a.deductedMonth=x.month;}}});save(KEYS.settings,DB.settings);}catch(e){console.error(e);}}},
+    advances:{key:'ss_settings',path:'advances',ic:'💳',bn:'অগ্রিম বেতন',en:'Salary advance',lab:x=>`${x.staffName||''} · ${M(x.amount)}`},
     appts:{key:'ss_appointments',raw:true,ic:'📅',bn:'অ্যাপয়েন্টমেন্ট',en:'Appointment',lab:x=>`${x.name||x.custName||''} · ${x.date||''}`}
   };
   /* কোন মোছার ফাংশন কোন সংগ্রহে হাত দেয় */
   const FN={deleteProduct:['products'],deleteCat:['cats'],deleteOrder:['orders'],deleteSale:['sales'],deleteExp:['expenses'],deleteStaff:['staff'],
     deleteCustomer:['custUsers','orders','sales'],deleteAttendance:['attendance'],deleteReview:['reviews'],deleteLeaveRequest:['leaves'],
-    deleteSupplier:['suppliers'],deleteCoupon:['coupons'],deleteBundle:['bundles'],deleteCashbookEntry:['cashbook'],deleteAppt:['appts']};
+    deleteSupplier:['suppliers'],deleteCoupon:['coupons'],deleteBundle:['bundles'],deleteCashbookEntry:['cashbook'],deleteAppt:['appts'],deletePayrollEntry:['payroll','expenses'],deleteAdvance:['advances','expenses']};
   const byKey={};Object.keys(C).forEach(n=>(byKey[C[n].key]=byKey[C[n].key]||[]).push(n));
 
   const ld=()=>{try{const v=JSON.parse(localStorage.getItem(BK));return Array.isArray(v)?v:[];}catch(e){return[];}};
@@ -75,12 +78,13 @@
     else{DB[def.prop]=DB[def.prop]||[];arr=DB[def.prop];}
     if(present(arr,item))return false;
     arr.splice(Math.min(idx,arr.length),0,item);
+    if(def.after)def.after(item);
     if(def.raw)raw.call(localStorage,def.key,JSON.stringify(arr));
     else if(def.path)save(KEYS.settings,DB.settings);
     else save(def.key,DB[def.prop]);
     return true;
   }
-  const RENDER=['renderProducts','renderShop','renderCats','renderOrders','renderSales','renderExp','renderStaffTable','renderAttendance','renderCashbook','renderAppointments','renderSuppliersTable','renderCoupons','renderLeaves','renderCustomers','updateDueSidebarBadge'];
+  const RENDER=['renderProducts','renderShop','renderCats','renderOrders','renderSales','renderExp','renderStaffTable','renderAttendance','renderCashbook','renderAppointments','renderSuppliersTable','renderCoupons','renderLeaves','renderPayroll','renderAdvanceTable','renderCustomers','updateDueSidebarBadge'];
   window.rbRestore=function(id,silent){
     if(!own()&&!(typeof canDo==='function'&&canDo('canDelete'))){toast(L('⛔ ফেরানোর অনুমতি নেই','⛔ No permission to restore'),'warn');return;}
     const all=ld(),r=all.find(x=>x.id===id);if(!r)return;let n=0;
@@ -97,6 +101,7 @@
     const n=ld().length;if(!n)return;
     confirm2(L(`বিনের ${n}টি এন্ট্রিই চিরতরে মুছে ফেলবেন? আর ফেরানো যাবে না।`,`Delete all ${n} bin entries forever? This cannot be undone.`),()=>{sv([]);toast(L('বিন খালি হয়েছে','Bin emptied'),'warn');asRender('recyclebin');});
   };
+  window._rbCtx=()=>ctx;
   window._rb={C,ld,sv,days:()=>DAYS,title:r=>recTitle(r),own};
   const S={f:'',q:''};
   window.rbF=function(v){S.f=S.f===v?'':v;asRender('recyclebin');};

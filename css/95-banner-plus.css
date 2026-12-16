@@ -1,0 +1,47 @@
+/* ══ হোম ব্যানার প্লাস (v216) ══ */
+#shopPanel #slider{--bx-r:24px}
+/* স্লাইড কাউন্টার */
+#shopPanel .bx-count{position:absolute;z-index:3;top:14px;right:16px;padding:4px 11px;border-radius:99px;background:rgba(0,0,0,.38);color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+/* চালু অফারের ব্যাজ */
+#shopPanel .bx-live{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);font-size:12px;font-weight:700;color:inherit;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#shopPanel .bx-live i{width:8px;height:8px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 0 rgba(255,210,63,.7)}
+/* সিনেমাটিক ছবি-স্লাইড + নিচে ছায়া */
+#shopPanel .slide-img::after{content:'';position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,rgba(0,0,0,.35));pointer-events:none}
+/* বাটনের ঝলক */
+#shopPanel .slide-btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
+#shopPanel .slide-btn:hover{transform:translateY(-2px);box-shadow:0 16px 24px -12px rgba(0,0,0,.6)}
+#shopPanel .slide-btn:active{transform:translateY(0) scale(.97)}
+#shopPanel .slide-btn::after{content:'';position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);opacity:0}
+/* সাইড টাইল */
+#shopPanel .side-tile{transition:translate .25s,box-shadow .25s}
+#shopPanel .side-tile:active{translate:0 0;scale:.985}
+#shopPanel .side-tile:hover::after{scale:1.12;rotate:-6deg}
+#shopPanel .side-tile::after{transition:scale .35s,rotate .35s}
+#shopPanel .side-tile em{display:inline-block;transition:translate .25s}
+#shopPanel .side-tile:hover em{translate:4px 0}
+/* ডেক্সটপে মাউসের সাথে কার্ড হালকা ঝোঁকে */
+#shopPanel .deal,#shopPanel .shelf-art{transition:transform .25s ease,box-shadow .25s ease}
+#shopPanel .deal:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 22px 30px -16px rgba(0,0,0,.55)}
+@media(prefers-reduced-motion:no-preference){
+  #shopPanel .slide-offer{background-size:220% 220%;animation:bxflow 12s ease-in-out infinite}
+  #shopPanel .slide-picks{background-size:220% 220%;animation:bxflow 14s ease-in-out infinite}
+  #shopPanel .slide.is-active .bx-live i{animation:bxping 1.6s ease-out infinite}
+  #shopPanel .slide.is-active .slide-btn::after{animation:bxshine 3.6s 1.2s ease-in-out infinite}
+  #shopPanel .slide.is-active .deal:nth-child(odd){animation:bxfloat 4.2s ease-in-out infinite}
+  #shopPanel .slide.is-active .deal:nth-child(even){animation:bxfloat 4.8s -1.4s ease-in-out infinite}
+  #shopPanel .slide.is-active .shelf-item:nth-child(odd) .shelf-art{animation:bxfloat 4.4s ease-in-out infinite}
+  #shopPanel .slide.is-active .shelf-item:nth-child(even) .shelf-art{animation:bxfloat 5s -1.6s ease-in-out infinite}
+  #shopPanel .slide-img img{transform:scale(1.06);transition:transform 7s ease-out}
+  #shopPanel .slide-img.is-active img{transform:scale(1)}
+  #shopPanel .slide.is-active .steps li{animation:bxstep .55s both cubic-bezier(.2,.8,.2,1)}
+  #shopPanel .slide.is-active .steps li:nth-child(2){animation-delay:.15s}
+  #shopPanel .slide.is-active .steps li:nth-child(3){animation-delay:.3s}
+  #shopPanel .bx-count.tick{animation:bxtick .35s}
+}
+@keyframes bxflow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes bxping{0%{box-shadow:0 0 0 0 rgba(255,210,63,.7)}100%{box-shadow:0 0 0 10px rgba(255,210,63,0)}}
+@keyframes bxshine{0%,55%{inset-inline-start:-60%;opacity:0}60%{opacity:1}100%{inset-inline-start:130%;opacity:0}}
+@keyframes bxfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bxstep{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes bxtick{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media(max-width:600px){#shopPanel .bx-count{top:10px;right:12px;font-size:11px}}

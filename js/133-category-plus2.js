@@ -58,7 +58,10 @@
   window.cx2PrevP=function(id){const pc=parseFloat(($('cx2p')||{}).value)||0,r=+($('cx2r')||{value:1}).value,l=prods(id).filter(p=>p.active!==false).slice(0,3);const e=$('cx2pv');if(e)e.innerHTML=l.map(p=>`<div data-no-i18n>${_esc(p.name)}: ${_money(p.price)} → <b>${_money(np(p,pc,r))}</b></div>`).join('');};
   window.cx2PriceGo=function(id){
     const pc=parseFloat($('cx2p').value),r=+$('cx2r').value;if(!pc){toast(L('শতাংশ দিন','Enter a percent'),'warn');return;}
-    if(Math.abs(pc)>50){if(!confirm(L('৫০%-এর বেশি পরিবর্তন — নিশ্চিত?','More than 50% change — sure?')))return;}
+    if(Math.abs(pc)>50){confirm2(L(`৫০%-এর বেশি পরিবর্তন (${pc}%)\nএতে ক্যাটাগরির সব পণ্যের দাম একসাথে বদলে যাবে।`,`More than 50% change (${pc}%)\nAll prices in this category will change at once.`),()=>cx2Apply(id,pc,r),L('হ্যাঁ, বদলান','Yes, apply'),'btn-primary',{danger:false,icon:'💲'});return;}
+    cx2Apply(id,pc,r);
+  };
+  window.cx2Apply=function(id,pc,r){
     const l=prods(id).filter(p=>p.active!==false);l.forEach(p=>{p.price=np(p,pc,r);});closeModal();
     try{logActivity('💲','ক্যাটাগরির দাম বদল',`${(cat(id)||{}).name} ${pc>0?'+':''}${pc}% (${l.length}টি)`);}catch(e){}
     done(L(`${l.length}টি পণ্যের দাম বদলেছে`,`${l.length} prices updated`));

@@ -30,7 +30,7 @@
     for(const x of a.filter(x=>x.auto).slice(k))await tx('readwrite',s=>s.delete(x.id));
     return true;
   }
-  window.bkxSnap=async function(){const n=(prompt(L('স্ন্যাপশটের নাম (ঐচ্ছিক)','Snapshot name (optional)'))||'');try{await snap(n,false);toast(L('স্ন্যাপশট সেভ হয়েছে','Snapshot saved'),'success');}catch(e){toast(L('সেভ করা যায়নি','Could not save'),'error');}asRender('backupcenter');};
+  window.bkxSnap=function(){promptBox(L('স্ন্যাপশটের নাম (ঐচ্ছিক)','Snapshot name (optional)'),async n=>{try{await snap(n,false);toast(L('স্ন্যাপশট সেভ হয়েছে','Snapshot saved'),'success');}catch(e){toast(L('সেভ করা যায়নি','Could not save'),'danger');}asRender('backupcenter');},{icon:'💾',okText:L('সেভ করুন','Save')});};
   window.bkxDel=function(id){confirm2(L('স্ন্যাপশট মুছবেন?','Delete this snapshot?'),async()=>{await tx('readwrite',s=>s.delete(id));asRender('backupcenter');},L('হ্যাঁ','Yes'),'btn-danger');};
   window.bkxDl=async function(id){const r=await tx('readonly',s=>s.get(id));if(r)_saveBlob(new Blob([r.json],{type:'application/json'}),`SuperShop-Snapshot-${new Date(r.t).toISOString().slice(0,10)}.json`);};
   window.bkxRestore=async function(id){const r=await tx('readonly',s=>s.get(id));if(!r)return;importAllData({files:[new File([r.json],'snapshot.json',{type:'application/json'})],value:''});};

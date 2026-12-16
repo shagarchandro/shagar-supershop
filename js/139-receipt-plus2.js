@@ -37,7 +37,7 @@
   window.rcPreset=function(k){const p=PRE[k];if(!p)return;const c=_asLS(KEY,{});Object.assign(c,p.v);_asSv(KEY,c);asRender('rcptdesign');toast(L('টেমপ্লেট প্রয়োগ হয়েছে','Template applied'),'success');};
   // ── নিজের টেমপ্লেট ──
   const mine=()=>_asLS(TP,[]);
-  window.rcMineSave=function(){const nm=(prompt(L('টেমপ্লেটের নাম','Template name'))||'').trim();if(!nm)return;const a=mine().filter(x=>x.n!==nm);a.push({n:nm,v:_asLS(KEY,{})});_asSv(TP,a.slice(-12));asRender('rcptdesign');toast(L('সেভ হয়েছে','Saved'),'success');};
+  window.rcMineSave=function(){promptBox(L('টেমপ্লেটের নাম','Template name'),nm=>{const a=mine().filter(x=>x.n!==nm);a.push({n:nm,v:_asLS(KEY,{})});_asSv(TP,a.slice(-12));asRender('rcptdesign');toast(L('সেভ হয়েছে','Saved'),'success');},{required:true,icon:'🧾'});};
   window.rcMineUse=function(i){const t=mine()[i];if(!t)return;_asSv(KEY,Object.assign({},t.v));asRender('rcptdesign');toast(L('প্রয়োগ হয়েছে','Applied'),'success');};
   window.rcMineDel=function(i){const a=mine();a.splice(i,1);_asSv(TP,a);asRender('rcptdesign');};
   window.rcExpJson=function(){_saveBlob(new Blob([JSON.stringify({type:'ss_receipt_design',v:_asLS(KEY,{}),mine:mine()},null,1)],{type:'application/json'}),'receipt-design.json');};

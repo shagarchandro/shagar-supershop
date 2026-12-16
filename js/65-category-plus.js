@@ -37,7 +37,7 @@ function cxAssign(id){
 }
 function _cxAssignRender(){
   const id=window._cxAssignId,c=DB.cats.find(x=>x.id===id);if(!c) return;const en=_cxEn();
-  const q=(($('cxQ')||{}).value||'').toLowerCase(),only=window._cxNoneFirst?true:!!($('cxNone')&&$('cxNone').checked);window._cxNoneFirst=false,keep=new Set([...document.querySelectorAll('.cx-pick input:checked')].map(i=>i.value));
+  const q=(($('cxQ')||{}).value||'').toLowerCase(),only=window._cxNoneFirst?true:!!($('cxNone')&&$('cxNone').checked);window._cxNoneFirst=false;const keep=new Set([...document.querySelectorAll('.cx-pick input:checked')].map(i=>i.value));
   const none=p=>!p.cat||!DB.cats.some(x=>x.id===p.cat);
   const list=DB.products.filter(p=>p.cat!==id&&p.active!==false&&(!q||p.name.toLowerCase().includes(q))&&(!only||none(p))).slice(0,80);
   openModal(`➕ ${en?'Add products to':'পণ্য যোগ করুন:'} ${_esc(c.name)}`,`

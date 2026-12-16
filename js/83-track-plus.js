@@ -84,9 +84,9 @@ function otAdmin(){
 }
 function otDecide(id,act){const o=DB.orders.find(x=>x.id===id);if(!o||!o.cancelRequest)return;
   if(act==='approve'){o.cancelRequest.status='approved';save(KEYS.orders,DB.orders);updateOrderStatus(id,'Cancelled');}
-  else{const r=prompt('গ্রাহককে কারণ জানান (ঐচ্ছিক)')||'';o.cancelRequest.status='rejected';o.cancelRequest.reply=r.slice(0,120);save(KEYS.orders,DB.orders);toast('অনুরোধ নাকচ করা হয়েছে','warn');}
+  else{promptBox('গ্রাহককে কারণ জানান (ঐচ্ছিক)',r=>{o.cancelRequest.status='rejected';o.cancelRequest.reply=(r||'').slice(0,120);save(KEYS.orders,DB.orders);toast('অনুরোধ নাকচ করা হয়েছে','warn');logActivity('🙋','বাতিলের অনুরোধ নাকচ',id);renderOrders();setTimeout(otAdmin,400);},{icon:'🚫',okText:'নাকচ করুন',multiline:true});return;}
   logActivity('🙋','বাতিলের অনুরোধ '+(act==='approve'?'গৃহীত':'নাকচ'),id);renderOrders();setTimeout(otAdmin,400);}
-function otResolve(id,iid){const o=DB.orders.find(x=>x.id===id);const x=o&&(o.issues||[]).find(y=>y.id===iid);if(!x)return;const r=prompt('গ্রাহককে কী জানাবেন? (ঐচ্ছিক)')||'';x.status='resolved';x.reply=r.slice(0,120);save(KEYS.orders,DB.orders);logActivity('✅','সমস্যা সমাধান',id);renderOrders();otAdmin();}
+function otResolve(id,iid){const o=DB.orders.find(x=>x.id===id);const x=o&&(o.issues||[]).find(y=>y.id===iid);if(!x)return;promptBox('গ্রাহককে কী জানাবেন? (ঐচ্ছিক)',r=>{x.status='resolved';x.reply=(r||'').slice(0,120);save(KEYS.orders,DB.orders);logActivity('✅','সমস্যা সমাধান',id);renderOrders();otAdmin();},{icon:'✅',okText:'সমাধান করুন',multiline:true});}
 (function(){const o=window.renderOrders;window.renderOrders=function(){const r=o.apply(this,arguments);try{
   const bar=$('dvBtns')||document.querySelector('#page-orders #ordStatsBar');if(bar&&!$('otAdminBtn')){const h='<button class="btn btn-warn btn-sm" id="otAdminBtn" onclick="otAdmin()">🙋 গ্রাহকের অনুরোধ <span id="otBadge"></span></button>';if($('dvBtns'))$('dvBtns').insertAdjacentHTML('beforeend',h);else bar.insertAdjacentHTML('afterend','<div class="dv-btns">'+h+'</div>');}
   const n=_otPending().length,b=$('otBadge');if(b)b.innerHTML=n?`<span class="badge badge-warn">${n}</span>`:'';}catch(e){console.error(e)}return r;};})();

@@ -41,8 +41,9 @@
   function filt(){const q=(window._dcq||'').trim().toLowerCase();let n=0;document.querySelectorAll('.dc-card').forEach(c=>{const ok=!q||c.textContent.toLowerCase().includes(q)||(c.dataset.k||'').includes(q)||(KW[c.dataset.k]||'').includes(q);c.style.display=ok?'':'none';if(ok)n++;});const e=$('dcNone');if(e)e.style.display=n?'none':'';}
   window.dcPackSave=function(){
     if(!_dc.sel.size){toast(L('আগে কিছু ডেটা বাছুন','Select some datasets first'),'warn');return;}
-    const nm=(prompt(L('প্যাকের নাম (যেমন: মাসিক হিসাব)','Pack name (e.g. Monthly books)'))||'').trim();if(!nm)return;
-    const p=_dcLS(PK,[]).filter(x=>x.n!==nm);p.push({n:nm,k:[..._dc.sel]});_dcSet(PK,p);dcRender(true);toast(L('প্যাক সেভ হয়েছে','Pack saved'),'success');
+    promptBox(L('প্যাকের নাম','Pack name'),nm=>{
+      const p=_dcLS(PK,[]).filter(x=>x.n!==nm);p.push({n:nm,k:[..._dc.sel]});_dcSet(PK,p);dcRender(true);toast(L('প্যাক সেভ হয়েছে','Pack saved'),'success');
+    },{ph:L('যেমন: মাসিক হিসাব','e.g. Monthly books'),required:true,icon:'📦'});
   };
   window.dcPackUse=function(i){const p=_dcLS(PK,[])[i];if(!p)return;_dc.sel=new Set(p.k.filter(k=>_dcSet1(k)));dcRender(true);};
   window.dcPackDel=function(i){const p=_dcLS(PK,[]);p.splice(i,1);_dcSet(PK,p);dcRender(true);};

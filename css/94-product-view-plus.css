@@ -1,0 +1,48 @@
+/* ══ পণ্যের বিস্তারিত পেজ প্লাস (v215) ══ */
+#modalBox.pv-modal :focus:not(:focus-visible){outline:none}
+.pvx-h{font-size:13px;font-weight:700;color:var(--text);margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+.pvx-h::after{content:"";flex:1;height:1px;background:var(--border)}
+.pvx-st{opacity:0;transform:translateY(10px)}
+.pvx-go .pvx-st{opacity:1;transform:none;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*45ms)}
+.pv-stock::after,.pv-stock+*{max-width:100%}
+.pv-pic.zoom{overflow:hidden;cursor:zoom-in}
+.pv-pic.zoom img{transition:transform .25s ease}
+.pv-pic.zoom img.pvx-z{transform:scale(1.9)}
+/* রিভিউ */
+.pvx-rv{margin:8px 0 4px;align-self:stretch;width:100%;box-sizing:border-box}
+.pvx-h,.pv-info .sp-qa{align-self:stretch}
+.pvx-rc,.pvx-sum,.pvx-all,.pvx-empty{box-sizing:border-box;width:100%}
+.pvx-sum{display:flex;gap:16px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card2)}
+.pvx-avg{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px}
+.pvx-avg b{font-size:30px;line-height:1;color:var(--text)}
+.pvx-avg small{color:var(--text2);font-size:11px}
+.pvx-bars{flex:1;display:grid;gap:3px;min-width:0}
+.pvx-bar{display:grid;grid-template-columns:26px 1fr 24px;gap:6px;align-items:center;font-size:11px;color:var(--text2)}
+.pvx-bar i{height:6px;border-radius:9px;background:var(--border);overflow:hidden;display:block}
+.pvx-bar u{display:block;height:100%;width:0;background:#f5a623;border-radius:9px;text-decoration:none;transition:width .8s .25s cubic-bezier(.2,.8,.2,1)}
+.pvx-go .pvx-bar u{width:var(--w)}
+.pvx-bar em{font-style:normal;text-align:right}
+.pvx-rc{margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.pvx-rc header{display:flex;gap:10px;align-items:center}
+.pvx-rc header i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:#dff3e8;color:#0a5c33}
+.pvx-rc header b{font-size:13px;display:block}
+.pvx-rc p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--text2);overflow-wrap:anywhere}
+.pvx-rp{padding:6px 10px;border-left:3px solid var(--primary,#0a7d43);background:var(--card2);border-radius:6px}
+.pvx-all{margin-top:8px;width:100%;padding:9px;border:1px dashed var(--border);border-radius:12px;background:none;color:#0a6b3a;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s;opacity:1}
+.pvx-all:hover{background:var(--card2)}
+.pvx-empty{display:flex;gap:12px;align-items:center;padding:12px;border:1px dashed var(--border);border-radius:14px;background:var(--card2)}
+.pvx-empty>span{font-size:26px}
+.pvx-empty div{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pvx-empty small{color:var(--text2);font-size:12px}
+/* দাম কমলে জানান বাটন */
+.pv-info .sp-nf{display:inline-flex;align-items:center;gap:6px;margin:6px 0;padding:7px 14px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font-size:12.5px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.pv-info .sp-nf:hover{border-color:var(--primary,#0a7d43);background:var(--card2)}
+.pv-info .sp-nf.on{border-color:var(--primary,#0a7d43);color:var(--primary,#0a7d43);background:color-mix(in srgb,var(--primary,#0a7d43) 10%,var(--card))}
+.pv-pricebox{transition:box-shadow .25s}
+.pv-pricebox:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
+@media (max-width:560px){.pvx-sum{gap:10px;padding:10px}.pvx-avg{min-width:72px}.pvx-avg b{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.pvx-st{opacity:1;transform:none}.pvx-go .pvx-st,.pvx-bar u,.pv-pic.zoom img{transition:none}}
+#modalBox.pv-modal:focus{outline:none}
+.pv-info .sp-qa{width:100%;max-width:none;box-sizing:border-box}
+.pv-info .sp-qf{display:flex;gap:8px;width:100%}
+.pv-info .sp-qf input{flex:1;min-width:0}
