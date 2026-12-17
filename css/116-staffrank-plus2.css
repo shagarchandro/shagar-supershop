@@ -1,0 +1,25 @@
+/* v238 স্টাফ র‍্যাংকিং প্লাস ২ */
+.sx5-pg .sr-cards{display:none}
+.sx5-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:16px 18px;margin:10px 0}
+.sx5-l small,.sx5-r small{display:block;color:var(--text2);font-size:12px}
+.sx5-l>b{display:block;font-size:30px;line-height:1.2;margin:2px 0 10px}
+.sx5-seg{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--border)}.sx5-seg i{display:block;height:100%}
+.sx5-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:12.5px;color:var(--text2)}
+.sx5-lg>span{display:inline-flex;align-items:center;gap:5px}.sx5-lg u{width:9px;height:9px;border-radius:50%;display:inline-block;text-decoration:none}.sx5-lg b{color:var(--text)}
+.sx5-r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sx5-r>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;min-width:0}
+.sx5-r b{font-size:17px}
+.sx5-r .lead{grid-column:1/3;border-left:4px solid #e0a800;background:linear-gradient(90deg,rgba(224,168,0,.1),var(--card))}
+.sx5-r .lead em{display:block;font-style:normal;font-size:12px;color:var(--text2);margin-top:2px}
+.sx5-sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 10px;font-size:12.5px;color:var(--text2)}
+.sx5-sort button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.sx5-sort button.on{background:var(--adm,#0a7d43);color:#fff;border-color:transparent}
+.sx5-row{border-left:4px solid var(--sc,#0a7d43)!important}
+.sx5-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-content:center;color:#fff;font-weight:700;font-size:16px}
+.sx5-dr{color:var(--text2)}.sx5-dr.hi{color:#d33;font-weight:600}
+.sx5-gap{margin-left:auto;color:var(--text2);font-size:12px}.sx5-gap.ld{color:#a67c00;font-weight:700}
+@media(max-width:760px){
+ .sx5-hero{grid-template-columns:1fr;padding:14px}.sx5-l>b{font-size:25px}
+ .sx5-av{width:32px;height:32px;font-size:14px}
+ .sx5-gap{margin-left:0;flex-basis:100%}
+}
