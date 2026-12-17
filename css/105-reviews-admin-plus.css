@@ -1,0 +1,33 @@
+/* ডুপ্লিকেট প্যানেল গুছানো: ৩০ দিনের চার্ট/সেরা পণ্য (#rv5) রাখা হলো; পুরনো ট্রেন্ড/সেরা কার্ড ও দ্বিতীয় অ্যালার্ট লুকানো */
+.rvz #rxInsights .rx-grid>.rx-card:nth-child(-n+2){display:none}
+.rvz #rxInsights .rx-grid{grid-template-columns:1fr!important}
+.rvz #rxBar .rx-alert{display:none}
+.rvz #rxInsights .rx-card{padding:10px 14px}
+/* হিরো */
+.rvz #rvxPanel{position:relative}
+.rvz .rvx-dist button{--rc:#f59e0b}
+.rvz .rvx-dist button{grid-template-columns:34px 1fr 28px 38px}
+.rvz .rvx-dist button i em{background:var(--rc)!important}
+.rvz .rvx-dist button .rvz-pc{font-size:11px;color:#6b7280;text-align:right}
+.rvz .rvz-sent{grid-column:1/-1;border-top:1px dashed var(--border,#e5e7eb);padding-top:10px;margin-top:2px}
+.rvz-strip{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#eef0f3;gap:2px}
+.rvz-strip i{display:block;min-width:0;transition:flex .5s}
+.rvz-strip .p{background:#16a34a}.rvz-strip .u{background:#eab308}.rvz-strip .n{background:#dc2626}
+.rvz-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-top:7px;color:#475569;align-items:center}
+.rvz-leg .p{color:#166534}.rvz-leg .n{color:#b91c1c}.rvz-leg .u{color:#a16207}
+.rvz-d{margin-left:auto}
+.rvz-d em{font-style:normal;font-weight:700;border-radius:99px;padding:0 7px}
+.rvz-d em.up{background:#dcfce7;color:#166534}.rvz-d em.down{background:#fee2e2;color:#b91c1c}
+/* কার্ড */
+.rvz #admRvList .adm-rv>header{flex-wrap:nowrap;align-items:flex-start;gap:8px}
+.rvz #admRvList .adm-rv>header .rvx-who{min-width:0;flex:1}
+.rvz #admRvList .adm-rv>header .adm-rv-rate{flex:none;margin-left:auto}
+.rvz #admRvList .adm-rv{border-left:4px solid #16a34a;transition:transform .18s,box-shadow .18s}
+.rvz #admRvList .adm-rv.low{border-left-color:#dc2626}
+.rvz #admRvList .adm-rv.off{border-left-color:#9ca3af}
+.rvz #admRvList .adm-rv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.rvz #admRvList .adm-rv>p{position:relative;padding-left:14px;font-size:14px;line-height:1.55}
+.rvz #admRvList .adm-rv>p:not(:has(i))::before{content:"“";position:absolute;left:0;top:-4px;font-size:26px;color:#cbd5e1;font-family:Georgia,serif}
+.rvz #admRvList .adm-rv>footer{margin-top:auto}
+@media(max-width:600px){.rvz .rvz-d{margin-left:0;flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.rvz #admRvList .adm-rv,.rvz-strip i{transition:none}}

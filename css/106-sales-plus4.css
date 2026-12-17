@@ -1,0 +1,39 @@
+/* ফিল্টার বার */
+#page-sales .slx-tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:10px 12px;margin:12px 0}
+#page-sales .slx-tb>input[type=text]{width:auto;flex:1 1 240px;min-width:180px}
+#page-sales .slx-tb select{width:auto}
+#page-sales .slx-dt{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6b7280}
+#page-sales .slx-dt input{width:auto;max-width:155px}
+#page-sales .slx-tb .spacer{flex:1 1 0}
+/* কার্ড */
+#page-sales .sm-card b{white-space:nowrap;font-size:clamp(15px,1.35vw,20px)}
+#page-sales .sm-card>span:last-child{min-width:0}
+#page-sales .sx3{align-items:start}
+/* টেবিল */
+#page-sales .table-wrap tbody tr{transition:background .15s}
+#page-sales .table-wrap tbody tr:hover{background:rgba(22,163,74,.06)}
+#page-sales .table-wrap tbody tr.slx-due{box-shadow:inset 4px 0 0 #f59e0b}
+#page-sales .table-wrap tbody td:last-child{white-space:nowrap}
+/* মোবাইল: টেবিল → কার্ড (সব তথ্য ও অ্যাকশন দৃশ্যমান) */
+@media(max-width:720px){
+  #page-sales .slx-tb>input[type=text]{flex:1 1 100%}
+  #page-sales .slx-dt{flex:1 1 45%}#page-sales .slx-dt input{max-width:none;flex:1}
+  #page-sales .table-wrap{overflow:visible;background:none;border:0;box-shadow:none}
+  #page-sales .table-wrap table,#page-sales .table-wrap tbody{display:block;min-width:0!important;width:100%}
+  #page-sales .table-wrap thead{display:none}
+  #page-sales .table-wrap tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id tot" "cu cu" "pay pay" "ty dt" "ac ac";gap:6px 10px;background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:12px;margin-bottom:10px;animation:none!important;opacity:1!important}
+  #page-sales .table-wrap tbody td{display:block!important;border:0!important;padding:0!important;min-width:0;white-space:normal}
+  #page-sales .table-wrap tbody td:nth-child(1){grid-area:id}
+  #page-sales .table-wrap tbody td:nth-child(2){grid-area:cu}
+  #page-sales .table-wrap tbody td:nth-child(3){grid-area:pay}
+  #page-sales .table-wrap tbody td:nth-child(4){grid-area:ty}
+  #page-sales .table-wrap tbody td:nth-child(5){grid-area:tot;text-align:right;font-size:17px}
+  #page-sales .table-wrap tbody td:nth-child(6){grid-area:dt;text-align:right;font-size:12px;color:#6b7280}
+  #page-sales .table-wrap tbody td:last-child{grid-area:ac;display:flex!important;flex-wrap:wrap;gap:6px;padding-top:8px!important;border-top:1px dashed var(--border,#e5e7eb)!important}
+  #page-sales .table-wrap tbody td[colspan]{display:block!important;grid-column:1/-1;text-align:center}
+  #page-sales .table-wrap tbody tr.slx-due{box-shadow:inset 4px 0 0 #f59e0b}
+}
+#page-sales .sx-f{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#page-sales .sx-f>span{white-space:nowrap;font-size:12px;color:#6b7280}
+#page-sales .sx-f input{width:120px;max-width:140px}
+@media(max-width:720px){#page-sales .sx-f{flex:1 1 100%}#page-sales .sx-f input{flex:1;max-width:none}}
