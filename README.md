@@ -410,6 +410,9 @@ js/
   283-courier-plus2.js # courier modal summary/SLA/quick picks
   284-courier-dash-plus.js # admin delivery dashboard hero/report bars
   285-courier-hub.js # courier hub: COD settlement + compare
+  286-myprofile-plus5.js # shopper profile ring/chips
+  287-myprofile-tabs.js # shopper profile tabs/status pills
+  288-shop-states.js # না-পাওয়া সার্চ, অফলাইন ব্যানার
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

@@ -1,0 +1,29 @@
+/* স্টোরফ্রন্ট অবস্থা-স্ক্রিন (v265: না-পাওয়া সার্চ, অফলাইন ব্যানার) — প্রিফিক্স ssy- */
+.ssy-empty{max-width:560px;margin:8px auto;text-align:center;padding:18px 12px}
+.ssy-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--card2);border:1px solid var(--border)}
+.ssy-empty h3{margin:0 0 4px;font-size:17px;color:var(--text);overflow-wrap:anywhere}
+.ssy-empty p{margin:0 0 12px;font-size:13px;color:var(--text2)}
+.ssy-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.ssy-wa{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:#e7f7ee;color:#0a7d43;font-weight:700;font-size:13px;text-decoration:none;border:1px solid #bfe6d0}
+.ssy-cats{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.ssy-cats button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer}
+.ssy-cats button:hover{border-color:var(--accent);color:var(--accent)}
+.ssy-empty h4{margin:6px 0 8px;font-size:13px;color:var(--text2);text-align:left}
+.ssy-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:left}
+.ssy-mini{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:12px;background:var(--card);min-width:0}
+.ssy-pic{flex:0 0 44px;width:44px;height:44px;border-radius:10px;border:0;background:var(--card2);display:grid;place-items:center;font-size:22px;overflow:hidden;padding:0;cursor:pointer}
+.ssy-pic img{width:100%;height:100%;object-fit:cover}
+.ssy-mini>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.ssy-mini b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.ssy-mini span{font-size:12px;color:var(--accent);font-weight:700}
+.ssy-mini s{color:var(--text3);font-weight:400;font-size:11px}
+.ssy-add{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ssy-add:active{transform:scale(.92)}
+@media(max-width:480px){.ssy-empty .ssy-list{grid-template-columns:1fr}}
+/* অফলাইন ব্যানার */
+.ssy-net{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:2500;display:flex;align-items:center;gap:8px;max-width:min(560px,calc(100vw - 20px));padding:9px 14px;border-radius:12px;font-size:12.5px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.22);color:#fff}
+.ssy-net[hidden]{display:none}
+.ssy-net.off{background:#b45309}
+.ssy-net.on{background:#0a7d43}
+.ssy-net i{font-style:normal}
+@media(prefers-reduced-motion:no-preference){.ssy-net{animation:ssyIn .25s ease-out}@keyframes ssyIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}}

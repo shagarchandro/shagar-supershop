@@ -1,0 +1,21 @@
+/* v264 shopper profile tabs (prefix mfy-) */
+.mfy-tabs{position:sticky;top:-1px;z-index:6;display:flex;gap:4px;background:var(--card);padding:6px 2px;margin:10px 0 12px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.mfy-tabs::-webkit-scrollbar{display:none}
+.mfy-tabs button{position:relative;flex:1 0 auto;border:0;background:transparent;color:var(--text2);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.mfy-tabs button:hover{background:var(--card2)}
+.mfy-tabs button.on{background:#0b7a4b;color:#fff}
+.mfy-tabs button:focus-visible{outline:2px solid #0b7a4b;outline-offset:2px}
+.mfy-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#e08a00;border:2px solid var(--card);text-decoration:none}
+.mfy-dot[hidden]{display:none}
+#modalBody[data-mt="ov"] [data-mfy]:not([data-mfy="ov"]):not([data-mfy="all"]),
+#modalBody[data-mt="info"] [data-mfy]:not([data-mfy="info"]):not([data-mfy="all"]),
+#modalBody[data-mt="addr"] [data-mfy]:not([data-mfy="addr"]):not([data-mfy="all"]),
+#modalBody[data-mt="sec"] [data-mfy]:not([data-mfy="sec"]):not([data-mfy="all"]){display:none!important}
+.mfy-st{display:inline-block;font-style:normal;font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:6px;border:1px solid var(--border);vertical-align:1px}
+.mfy-st.ok{color:#0a7d43;border-color:#0a7d4355}.mfy-st.w{color:#c77700;border-color:#e08a0066}.mfy-st.i{color:#2a6fdb;border-color:#2a6fdb55}.mfy-st.b{color:#d33;border-color:#d3333366}
+#modalBody input.mfy-ok{border-color:#0a7d43;box-shadow:0 0 0 2px rgba(10,125,67,.12)}
+#modalBody input.mfy-bad{border-color:#d33;box-shadow:0 0 0 2px rgba(211,51,51,.12)}
+#modalBody .form-group>label{font-weight:600;font-size:12.5px}
+@media(max-width:480px){.mfy-tabs button{padding:8px 10px;font-size:12.5px}.mfy-tabs button span{display:inline}}
+@media(prefers-reduced-motion:reduce){.mfy-tabs button{transition:none}}
+@media(max-width:480px){.pfx-stats{grid-template-columns:repeat(4,1fr)!important;gap:4px}.pfx-stats div{padding:8px 2px 6px}.pfx-stats b{font-size:12.5px}.pfx-stats span{font-size:10px}.mpy-i{font-size:13px}}
