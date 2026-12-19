@@ -392,6 +392,19 @@ js/
   265-pricehist-plus2.js # দাম ও মার্জিন হিরো, ট্যাব-ভিত্তিক প্যানেল, পিল
   266-costfix-plus2.js # ক্রয়দাম পূরণ হিরো, সর্ট, সাজেশন চিপ, ভাসমান সেভ বার
   267-notifyme-plus2.js # স্টকে এলে জানান হিরো, ফিল্টার, চাহিদা-কার্ড
+  268-flash-plus2.js # ফ্ল্যাশ সেল প্লাস ২ (v244)
+  269-pricealert-plus2.js # দাম কমলে জানান প্লাস ২ (v245)
+  270-referral-plus2.js # রেফারেল প্লাস ২ (v246)
+  271-qna-plus2.js # ক্রেতার প্রশ্ন প্লাস ২ (v247)
+  272-orderreq-plus2.js # অর্ডার অনুরোধ প্লাস ২ (v248)
+  273-coupons-plus2.js # কুপন কেন্দ্র প্লাস ২ (v249)
+  274-offersubs-plus2.js # অফার সাবস্ক্রাইবার প্লাস ২ (v250)
+  275-combo-plus2.js # কম্বো ম্যানেজার প্লাস ২ (v251)
+  276-catmodal-plus2.js # ক্যাটাগরি সম্পাদনা প্লাস ২ (v252)
+  277-productmodal-plus2.js # product modal preview/margin/hints
+  278-rolematrix-plus4.js # role permissions hero/counts
+  279-audit-plus3.js # audit log hero/ranges/avatars
+  280-shopcats-plus2.js # shop category chips/tiles
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

@@ -1,0 +1,25 @@
+/* v254 role permissions (prefix rmy-) */
+.rmy-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;--c:#0a7d43}
+.rmy-hero.warn{--c:#e08a00}.rmy-hero.bad{--c:#d33}
+.rmy-l{display:flex;gap:14px;align-items:center;min-width:0}
+.rmy-ring{--p:0;width:84px;height:84px;flex:none;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--border) 0);display:flex;align-items:center;justify-content:center;position:relative}
+.rmy-ring::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.rmy-ring b{position:relative;font-size:17px}
+.rmy-pill{display:inline-block;font-size:11px;padding:2px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);font-weight:600}
+.rmy-l p{margin:6px 0 2px;font-weight:700;font-size:14.5px}
+.rmy-l small{color:var(--text2);font-size:11.5px}
+.rmy-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rmy-tiles div{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.rmy-tiles small{display:block;color:var(--text2);font-size:11.5px}
+.rmy-tiles b{font-size:20px}
+.rmy-tiles .w b{color:#d33}.rmy-tiles .c b{color:#e08a00}
+.rmy-cc{display:block;font-weight:500;font-size:11px;color:var(--text2);margin-top:2px}
+.rmy-badge{font-size:10.5px;color:#d33;border:1px solid #d3333366;border-radius:999px;padding:0 7px;font-weight:600}
+.rmy-rk td:first-child{box-shadow:inset 3px 0 0 #d33}
+.rmy-qp{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.rmy-qp button{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.rmy-qp button.on{background:var(--accent2,#0a7d43);border-color:var(--accent2,#0a7d43);color:#fff}
+.rmy-qp button:disabled{opacity:.5;cursor:not-allowed}
+.rmy-w{display:block;color:#e08a00;font-size:11.5px;margin-top:4px}
+@media(max-width:900px){.rmy-hero{grid-template-columns:1fr}.rmy-tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.rmy-ring{width:68px;height:68px}.rmy-ring::before{inset:8px}.rmy-ring b{font-size:14px}}

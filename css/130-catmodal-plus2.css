@@ -1,0 +1,24 @@
+/* v252 ক্যাটাগরি সম্পাদনা প্লাস ২ */
+.cey-pv{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.cey-lb{font-size:11.5px;color:var(--text2);margin-bottom:8px}
+.cey-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cey-chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--border);border-radius:99px;padding:4px 14px 4px 5px;background:var(--card);max-width:100%}
+.cey-chip i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-content:center;font-size:15px}
+.cey-chip b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cey-card{display:flex;align-items:center;gap:10px;flex:1;min-width:180px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:12px;padding:8px 12px}
+.cey-av{width:38px;height:38px;border-radius:11px;display:grid;place-content:center;font-size:19px;flex:none;color:#fff}
+.cey-tx{min-width:0}.cey-tx b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cey-tx small{display:block;color:var(--text2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cey-st{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--text2)}
+.cey-hint{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;min-height:20px;font-size:12px}.cey-hint small{margin-left:auto;color:var(--text2)}
+.cey-warn{color:#c62828;font-weight:600}
+.cey-sg{border:1px dashed var(--adm,#0a7d43);background:transparent;color:var(--text);border-radius:99px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}.cey-sg:hover{background:rgba(10,125,67,.1)}
+.cey-cnt{display:block;text-align:right;color:var(--text2);font-size:11.5px;margin-top:2px}
+.cey-pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cey-pal button{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--border);cursor:pointer;padding:0}
+.cey-pal button.on{box-shadow:0 0 0 2px var(--text)}
+.cey-pal button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.cey-form .cm-icons{gap:6px}
+.cey-form .cm-icons button.on{border-color:var(--adm,#0a7d43);background:rgba(10,125,67,.15);box-shadow:0 0 0 1px var(--adm,#0a7d43)}
+.cey-warn2{background:rgba(224,138,0,.14);border-left:3px solid #e08a00;border-radius:8px;padding:6px 10px;font-size:12.5px;margin:-6px 0 12px}
+.cey-form .cc-check{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+@media(max-width:480px){.cey-card{flex-basis:100%}}

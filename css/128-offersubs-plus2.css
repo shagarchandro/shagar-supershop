@@ -1,0 +1,37 @@
+/* v250 অফার সাবস্ক্রাইবার প্লাস ২ */
+.ofy-hero{--c:#8a94a0;display:grid;grid-template-columns:minmax(340px,1.3fr) 2fr;gap:16px;align-items:center;background:linear-gradient(135deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin:10px 0}
+.ofy-hero.ok{--c:#0a7d43}.ofy-hero.warn{--c:#e08a00}
+.ofy-main{display:flex;gap:16px;align-items:center;min-width:0}
+.ofy-ring{position:relative;width:88px;height:88px;flex:none;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--border) 0);display:grid;place-content:center}
+.ofy-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.ofy-ring span{position:relative;font-size:32px}
+.ofy-tx{min-width:0}
+.ofy-pill{display:inline-block;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700}
+.ofy-big{margin-top:6px;font-size:13.5px;color:var(--text2);line-height:1.5}
+.ofy-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ofy-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ofy-t{background:var(--card);border:1px solid var(--border);border-left:4px solid #0a7d43;border-radius:14px;padding:10px 12px;min-width:0}
+.ofy-t.warn{border-left-color:#e08a00}.ofy-t.na{border-left-color:var(--border)}
+.ofy-t small{display:block;font-size:12px;color:var(--text2)}.ofy-t b{display:block;font-size:20px;margin:3px 0;font-variant-numeric:tabular-nums}.ofy-t span{font-size:11.5px;color:var(--text2)}
+.ofy-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;align-items:start}
+.ofy-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 16px}.ofy-card h4{margin:0 0 10px;font-size:14px}
+.ofy-tr{display:flex;gap:10px;align-items:flex-end;height:130px}
+.ofy-tr>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;font-size:11px}
+.ofy-tr i{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:var(--adm,#0a7d43);display:block}.ofy-tr small{color:var(--text2)}
+.ofy-bub{background:rgba(10,125,67,.1);border:1px solid rgba(10,125,67,.25);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.ofy-hint{display:block;margin-top:8px;color:var(--text2);font-size:12px}
+.ofy-n{font-size:11.5px;opacity:.8}.ofy-pg .sr-tabs button.on .ofy-n{opacity:1}
+.ofy-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.ofy-bar input{flex:1;min-width:180px}
+.ofy-list{display:flex;flex-direction:column;gap:8px}
+.ofy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-left:4px solid #e08a00;border-radius:14px;padding:10px 14px}.ofy-row.c{border-left-color:#0a7d43}
+.ofy-av{width:38px;height:38px;border-radius:50%;background:var(--adm,#0a7d43);color:#fff;display:grid;place-content:center;font-weight:700;flex:none}
+.ofy-w{display:flex;flex-direction:column;line-height:1.35;min-width:130px}.ofy-w a{color:var(--text2);font-size:12.5px;text-decoration:none}
+.ofy-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.ofy-c{font-style:normal;font-size:12px;background:var(--card2);border:1px solid var(--border);border-radius:99px;padding:2px 10px;color:var(--text2);white-space:nowrap}
+.ofy-c.ok{background:rgba(10,125,67,.12);border-color:transparent;color:#0a7d43;font-weight:600}.ofy-c.new{background:rgba(224,138,0,.15);border-color:transparent;color:#a86200;font-weight:600}
+.ofy-btns{display:flex;gap:6px;margin-left:auto}
+@media(max-width:900px){.ofy-hero{grid-template-columns:1fr}.ofy-tiles{grid-template-columns:1fr 1fr}.ofy-two{grid-template-columns:1fr}}
+@media(max-width:600px){.ofy-btns{margin-left:0;width:100%}.ofy-btns .btn:first-child{flex:1}}
+@media(max-width:480px){.ofy-ring{width:68px;height:68px}.ofy-ring::before{inset:7px}.ofy-ring span{font-size:26px}.ofy-main{gap:12px}}
+.ofy-row{min-width:0}.ofy-c{white-space:normal}
+@media(max-width:600px){.ofy-chips{flex-basis:100%;order:3}.ofy-w{flex:1}.ofy-btns{order:4}}
