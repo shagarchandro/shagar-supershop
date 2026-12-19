@@ -6,6 +6,7 @@ const splashScreen={
   _msgs:['পণ্য লোড হচ্ছে...','বিক্রয় ডেটা...','সেটিংস প্রস্তুত...','প্রায় সম্পন্ন...','স্বাগতম! 🎉'],
   set(pct,msgIdx){
     const bar=$('splashBar');if(bar) bar.style.width=pct+'%';
+    const pc=$('splashPct');if(pc) pc.textContent=pct+'%';
     const msg=$('splashMsg');if(msg) msg.textContent=this._msgs[msgIdx]||'';
   },
   hide(){

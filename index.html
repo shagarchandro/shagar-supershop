@@ -150,21 +150,26 @@
 <link rel="stylesheet" href="css/132-rolematrix-plus4.css">
 <link rel="stylesheet" href="css/133-audit-plus3.css">
 <link rel="stylesheet" href="css/134-shopcats-plus2.css">
+<link rel="stylesheet" href="css/135-login-plus2.css">
+<link rel="stylesheet" href="css/136-footer-plus3.css">
+<link rel="stylesheet" href="css/137-courier-plus2.css">
+<link rel="stylesheet" href="css/138-courier-dash-plus.css">
+<link rel="stylesheet" href="css/139-courier-hub.css">
 </head>
 <body>
 
 <!-- ══ SPLASH SCREEN ══ -->
-<div id="splashScreen" style="position:fixed;inset:0;z-index:9999;background:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">
-  <div style="position:relative;width:88px;height:88px;margin-bottom:18px">
-    <div style="position:absolute;inset:0;border-radius:22px;background:linear-gradient(135deg,var(--accent),#c0223d);display:flex;align-items:center;justify-content:center;font-size:46px;box-shadow:0 8px 32px rgba(255,77,109,.4);animation:splashPop .6s cubic-bezier(.34,1.56,.64,1) both">🛒</div>
-    <div style="position:absolute;inset:-6px;border-radius:29px;border:3px solid transparent;border-top-color:var(--accent);animation:splashSpin 1s linear infinite"></div>
+<div id="splashScreen" class="spl" role="status" aria-live="polite" aria-label="Loading">
+  <div class="spl-glow" aria-hidden="true"></div>
+  <div class="spl-stage" aria-hidden="true">
+    <span class="spl-fl spl-f1">🍎</span><span class="spl-fl spl-f2">🥛</span><span class="spl-fl spl-f3">🍞</span><span class="spl-fl spl-f4">🧴</span>
+    <div class="spl-orbit"><i></i><i></i><i></i></div>
+    <div class="spl-logo"><span>🛒</span></div>
   </div>
-  <div style="font-size:22px;font-weight:800;color:var(--text);letter-spacing:1px;animation:splashFade .5s .3s both">SuperShop</div>
-  <div style="font-size:11px;color:var(--text2);margin-top:3px;letter-spacing:3px;animation:splashFade .5s .4s both">MANAGEMENT SYSTEM</div>
-  <div style="margin-top:24px;width:200px;height:3px;background:var(--card2);border-radius:99px;overflow:hidden">
-    <div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .15s ease-out"></div>
-  </div>
-  <div id="splashMsg" style="font-size:11px;color:var(--text2);margin-top:8px;min-height:16px;animation:splashFade .5s .5s both">ডেটা লোড হচ্ছে...</div>
+  <div class="spl-name">SuperShop</div>
+  <div class="spl-sub">MANAGEMENT SYSTEM</div>
+  <div class="spl-track"><div id="splashBar" class="spl-bar"></div></div>
+  <div class="spl-row"><span id="splashMsg" class="spl-msg">ডেটা লোড হচ্ছে...</span><b id="splashPct" class="spl-pct">0%</b></div>
 </div>
 <link rel="stylesheet" href="css/splash.css">
 
@@ -2114,6 +2119,11 @@
 <script src="js/278-rolematrix-plus4.js"></script>
 <script src="js/279-audit-plus3.js"></script>
 <script src="js/280-shopcats-plus2.js"></script>
+<script src="js/281-login-plus2.js"></script>
+<script src="js/282-footer-plus3.js"></script>
+<script src="js/283-courier-plus2.js"></script>
+<script src="js/284-courier-dash-plus.js"></script>
+<script src="js/285-courier-hub.js"></script>
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 

@@ -1,0 +1,12 @@
+/* v259 storefront footer (prefix fty-) */
+.fty-st{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.1)}
+.fty-st.on{color:#7dffa8}.fty-st.off{color:#ffb4a8}
+.fty-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fty-stats span{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.fty-stats i{font-style:normal}.fty-stats b{font-weight:700}
+.fty-cp{margin-left:auto;align-self:center;flex:none;width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;font-size:14px;opacity:.75;transition:.2s}
+.fty-cp:hover{opacity:1;background:rgba(255,255,255,.12)}.fty-cp.ok{background:#1f8f4f;border-color:#1f8f4f;opacity:1}
+#siteFooter .footer-contact li{align-items:center}
+@media(min-width:769px){#siteFooter .footer-quick .footer-links{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+#siteFooter .footer-main{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+@media(max-width:768px){.fty-stats span{font-size:11.5px;padding:4px 9px}}

@@ -1,3 +1,27 @@
 @keyframes splashSpin{to{transform:rotate(360deg)}}
 @keyframes splashPop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 @keyframes splashFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splPulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.25);opacity:.95}}
+@keyframes splFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes splShine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes splBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.spl{position:fixed;inset:0;z-index:9999;background:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+.spl-glow{position:absolute;width:340px;height:340px;max-width:90vw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 65%);animation:splPulse 2.4s ease-in-out infinite;pointer-events:none}
+.spl-stage{position:relative;width:132px;height:132px;margin-bottom:20px;display:grid;place-items:center}
+.spl-logo{position:relative;width:88px;height:88px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:46px;box-shadow:0 8px 32px color-mix(in srgb,var(--accent) 45%,transparent);animation:splashPop .6s cubic-bezier(.34,1.56,.64,1) both}
+.spl-logo span{display:block;animation:splBob 1.6s ease-in-out .6s infinite}
+.spl-orbit{position:absolute;inset:0;animation:splashSpin 2.6s linear infinite}
+.spl-orbit i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);left:50%;top:0;margin-left:-5px;box-shadow:0 0 12px var(--accent)}
+.spl-orbit i:nth-child(2){top:auto;bottom:0;opacity:.6;transform:scale(.8)}
+.spl-orbit i:nth-child(3){top:50%;left:auto;right:0;margin:-5px 0 0;opacity:.35;transform:scale(.6)}
+.spl-fl{position:absolute;font-size:22px;opacity:.85;animation:splFloat 3s ease-in-out infinite}
+.spl-f1{left:-46px;top:6px}.spl-f2{right:-46px;top:14px;animation-delay:-.8s}.spl-f3{left:-38px;bottom:2px;animation-delay:-1.6s}.spl-f4{right:-40px;bottom:6px;animation-delay:-2.2s}
+.spl-name{font-size:24px;font-weight:800;color:var(--text);letter-spacing:1px;animation:splashFade .5s .3s both}
+.spl-sub{font-size:11px;color:var(--text2);margin-top:3px;letter-spacing:3px;text-align:center;animation:splashFade .5s .4s both}
+.spl-track{margin-top:26px;width:220px;max-width:70vw;height:5px;background:var(--card2);border-radius:99px;overflow:hidden;animation:splashFade .5s .45s both}
+.spl-bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2),#fff6,var(--accent));background-size:200% 100%;animation:splShine 1.6s linear infinite;transition:width .35s ease-out}
+.spl-row{width:220px;max-width:70vw;display:flex;justify-content:space-between;align-items:center;margin-top:9px;animation:splashFade .5s .5s both}
+.spl-msg{font-size:11.5px;color:var(--text2);min-height:16px}
+.spl-pct{font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+@media(max-width:380px){.spl-fl{display:none}.spl-name{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.spl *,.spl{animation:none!important}.spl-bar{transition:none}}

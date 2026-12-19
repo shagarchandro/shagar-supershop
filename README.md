@@ -405,6 +405,11 @@ js/
   278-rolematrix-plus4.js # role permissions hero/counts
   279-audit-plus3.js # audit log hero/ranges/avatars
   280-shopcats-plus2.js # shop category chips/tiles
+  281-login-plus2.js # admin login clock/last-login/attempts
+  282-footer-plus3.js # footer open status/stats/copy
+  283-courier-plus2.js # courier modal summary/SLA/quick picks
+  284-courier-dash-plus.js # admin delivery dashboard hero/report bars
+  285-courier-hub.js # courier hub: COD settlement + compare
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

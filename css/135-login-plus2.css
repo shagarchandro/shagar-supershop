@@ -1,0 +1,27 @@
+/* v258 admin login (prefix lgy-) */
+#loginOverlay .login-brand{overflow:hidden}
+#loginOverlay .login-brand>*{position:relative;z-index:1}
+#loginOverlay .login-brand>.lgy-b1,#loginOverlay .login-brand>.lgy-b2,#loginOverlay .login-brand>.lgy-b3{position:absolute;z-index:0;border-radius:50%;background:rgba(255,255,255,.08);animation:lgyDrift 9s ease-in-out infinite;pointer-events:none}
+.lgy-b1{width:220px;height:220px;right:-70px;bottom:-60px}
+.lgy-b2{width:120px;height:120px;left:-40px;top:40%;animation-delay:-3s!important}
+.lgy-b3{width:70px;height:70px;right:30px;top:90px;animation-delay:-6s!important;background:rgba(255,194,31,.16)!important}
+@keyframes lgyDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,-16px)}}
+.lgy-box{margin-top:6px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+.lgy-greet{font-size:13px;opacity:.9}
+.lgy-clock{font-size:34px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.lgy-date{font-size:12.5px;opacity:.85;margin-top:2px}
+.lgy-last{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.3);font-size:12px;opacity:.92}
+.lgy-w{position:relative}
+.lgy-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.7;pointer-events:none;z-index:1}
+#loginOverlay .lgy-w input,#loginOverlay .pass-wrap input{padding-left:42px!important}
+.lgy-try{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--text2)}
+.lgy-try[hidden]{display:none}
+.lgy-try i{width:18px;height:6px;border-radius:99px;background:var(--border)}
+.lgy-try i.on{background:#d33}
+.lgy-try b{margin-left:auto;color:#d33;font-weight:600}
+#loginOverlay .login-box.lgy-shake{animation:shake .4s ease}
+#loginOverlay #loginBtn:disabled:not([data-locked])::before{content:'';display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:splashSpin .7s linear infinite}
+#loginOverlay #loginBtn{transition:transform .12s,box-shadow .2s}
+#loginOverlay #loginBtn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--lg) 40%,transparent)}
+@media(max-width:700px){.lgy-box{display:none}.lgy-b1,.lgy-b2,.lgy-b3{display:none}}
+@media(prefers-reduced-motion:reduce){#loginOverlay .login-brand>i,#loginOverlay .login-box.lgy-shake{animation:none}}
