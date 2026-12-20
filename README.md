@@ -419,6 +419,9 @@ js/
   292-action-buttons.js # অ্যাকশন বাটন: টুলটিপ, মেনু কীবোর্ড, ড্যাশবোর্ড ব্যাজ, মডাল ফুটার
   293-attendance-plus6.js # হাজিরা: ট্যাব, লাইভ সারাংশ, টেবিল সারির পলিশ
   294-payroll-plus5.js # বেতন: সারিতে হিসাব/প্রগ্রেস, মোট সারি
+  295-staff-profile-plus.js # স্টাফ প্রোফাইল ৩৬০° মডাল
+  296-attendance-tools.js # টিম আজ, বেতন হিসাব, রেজিস্টার প্রিন্ট
+  297-customers-list-plus5.js # কাস্টমার তালিকা: পেজিনেশন, সর্টযোগ্য হেডার, খালি অবস্থা
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
