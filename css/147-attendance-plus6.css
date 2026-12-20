@@ -1,0 +1,59 @@
+/* হাজিরা প্লাস ৬ (v270) — প্রিফিক্স aty- */
+/* ট্যাব */
+.aty-tabs{display:flex;gap:6px;margin:0 0 14px;padding:4px;background:var(--card2);border:1px solid var(--border);border-radius:14px;position:sticky;top:0;z-index:5;overflow-x:auto;scrollbar-width:none}
+.aty-tabs::-webkit-scrollbar{display:none}
+.aty-tabs button{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;border-radius:10px;background:transparent;color:var(--text2);font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.aty-tabs button:hover{color:var(--text)}
+.aty-tabs button[aria-selected="true"]{background:var(--card);color:var(--accent);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.aty-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.aty-n{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#d33;color:#fff;font-size:10.5px;line-height:18px;text-align:center}
+#page-attendance[data-at="att"]>[data-aty="leave"],#page-attendance[data-at="att"]>[data-aty="shift"],
+#page-attendance[data-at="leave"]>[data-aty="att"],#page-attendance[data-at="leave"]>[data-aty="shift"],
+#page-attendance[data-at="shift"]>[data-aty="att"],#page-attendance[data-at="shift"]>[data-aty="leave"]{display:none!important}
+/* লাইভ সারাংশ কার্ড */
+.aty-hero{--c:#8a94a0;display:grid;grid-template-columns:minmax(260px,1.1fr) 1fr;grid-template-areas:"l c" "l w";gap:12px 22px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.aty-hero.ok{--c:#0a7d43}.aty-hero.warn{--c:#e08a00}.aty-hero.bad{--c:#d33}
+.aty-l{grid-area:l;display:flex;align-items:center;gap:14px;min-width:0}
+.aty-ring{position:relative;flex:0 0 90px;width:90px;height:90px;border-radius:50%;display:grid;place-content:center;text-align:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--border) 0)}
+.aty-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.aty-ring b,.aty-ring small{position:relative}
+.aty-ring b{font-size:22px;line-height:1.1;color:var(--text)}
+.aty-ring small{font-size:10px;color:var(--text2)}
+.aty-t{min-width:0}
+.aty-t h3{margin:0 0 4px;font-size:14px;color:var(--text)}
+.aty-pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--c)}
+.aty-t p{margin:6px 0 0;font-size:12.5px;color:var(--text2);overflow-wrap:anywhere}
+.aty-live{color:#0a7d43!important;font-weight:700}
+.aty-c{grid-area:c;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.aty-c>div{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:var(--card2);border:1px solid var(--border);border-top:3px solid #8a94a0}
+.aty-c .ok{border-top-color:#0a7d43}.aty-c .done{border-top-color:#2b6cb0}.aty-c .late{border-top-color:#e08a00}.aty-c .abs{border-top-color:#d33}.aty-c .lv{border-top-color:#7c5cbf}
+.aty-c b{font-size:20px;line-height:1.1;color:var(--text)}
+.aty-c span{font-size:11px;color:var(--text2)}
+.aty-w{grid-area:w}
+.aty-wh{display:block;font-size:11.5px;color:var(--text2);margin-bottom:4px}
+.aty-w>div{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:64px;align-items:end}
+.aty-w i{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-style:normal}
+.aty-w u{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:#8a94a0;text-decoration:none;min-height:6px;transition:height .4s ease}
+.aty-w i.ok u{background:#0a7d43}.aty-w i.warn u{background:#e08a00}.aty-w i.bad u{background:#d33}.aty-w i.off u{background:var(--border)}
+.aty-w i.now u{outline:2px solid color-mix(in srgb,var(--text) 35%,transparent);outline-offset:1px}
+.aty-w em{font-style:normal;font-size:9.5px;color:var(--text2);margin-top:3px;white-space:nowrap}
+@media(max-width:900px){.aty-hero{grid-template-columns:1fr;grid-template-areas:"l" "c" "w"}}
+@media(max-width:480px){.aty-c{grid-template-columns:repeat(5,1fr);gap:5px}.aty-c b{font-size:17px}.aty-c span{font-size:10px}.aty-tabs button{padding:9px 10px}}
+/* টেবিল সারি */
+.aty-who{display:inline-flex;align-items:center;gap:8px}
+.aty-av{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,var(--card2));color:var(--accent);font-weight:800;font-size:13px}
+.aty-d{display:flex;flex-direction:column;line-height:1.3}
+.aty-d small{font-size:11px;color:var(--text2)}
+.aty-d em{font-style:normal;color:var(--accent);font-weight:700}
+.aty-tm{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.aty-ch{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid transparent}
+em.aty-ch.ok{display:inline;color:#0a7d43;background:rgba(10,125,67,.1);border-color:rgba(10,125,67,.3)}
+em.aty-ch.w{display:inline;color:#b26a00;background:rgba(224,138,0,.12);border-color:rgba(224,138,0,.35)}
+.aty-dur{display:grid;gap:3px;min-width:110px}
+.aty-dur span{font-weight:700}
+.aty-dur i{display:block;height:5px;border-radius:99px;background:var(--border);overflow:hidden}
+.aty-dur u{display:block;height:100%;border-radius:99px;text-decoration:none;background:#8a94a0}
+.aty-dur.ok u{background:#0a7d43}.aty-dur.warn u{background:#e08a00}.aty-dur.bad u{background:#d33}.aty-dur.run u{background:#2b6cb0}
+.aty-dur small{font-size:10.5px;color:var(--text2)}
+.aty-dur.bad small{color:#d33}.aty-dur.ok small{color:#0a7d43}
+@media(prefers-reduced-motion:reduce){.aty-w u,.aty-tabs button{transition:none}}

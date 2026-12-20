@@ -1,0 +1,27 @@
+/* বেতন প্লাস ৫ (v271) — prefix pyy- */
+table.pyy-t thead th:nth-child(2),table.pyy-t #payrollBody td:nth-child(2){display:none}
+.pyy-amt{display:flex;flex-direction:column;gap:3px;min-width:130px}
+.pyy-amt>b{font-size:14px;font-weight:700}
+.pyy-amt small{font-size:10.5px;color:var(--text2);line-height:1.3}
+.pyy-bar{height:5px;border-radius:99px;background:var(--card2,#e8efe9);overflow:hidden;margin-top:2px;max-width:170px}
+.pyy-bar u{display:block;height:100%;border-radius:99px;background:var(--success,#16a34a);transition:width .4s ease}
+#payrollBody tr[data-pyy="part"] .pyy-bar u{background:var(--warning,#e08a00)}
+.pyy-foot td{padding:10px 14px;background:var(--card2,#f3f7f4);border-top:2px solid var(--border,#dfe7e1);font-size:12px;color:var(--text2)}
+.pyy-foot td>div{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.pyy-foot b{color:var(--text);font-size:13px;margin-left:3px}
+.pyy-foot .ok b{color:var(--success,#16a34a)}
+.pyy-foot .warn b{color:var(--danger,#dc2626)}
+#pwSearch{border:1px solid var(--border,#dfe7e1);background:var(--card,#fff);border-radius:999px;padding:9px 16px;font-size:13px;min-height:40px;outline:none;transition:border-color .15s,box-shadow .15s}
+#pwSearch:focus{border-color:var(--primary,#0f7a43);box-shadow:0 0 0 3px rgba(15,122,67,.15)}
+#pyBar .hr-prog{height:12px}
+@media(max-width:700px){
+  #pyBar .hr-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #pyBar .hr-card{padding:10px;gap:8px;min-width:0}
+  #pyBar .hr-card .hr-ic{width:34px;height:34px;font-size:16px;flex:none}
+  #pyBar .hr-card b{font-size:14px;word-break:break-word}
+  #pyBar .hr-card small{font-size:10.5px;line-height:1.25}
+  #pwSearch{max-width:none;flex:1 1 100%}
+  .pyy-bar{max-width:none}
+  .pyy-foot,.pyy-foot tr,.pyy-foot td{display:block;width:100%;box-sizing:border-box}
+  .pyy-foot td>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+}

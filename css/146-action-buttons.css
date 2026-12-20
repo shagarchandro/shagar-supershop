@@ -1,0 +1,61 @@
+/* অ্যাকশন বাটন (v269) — প্রিফিক্স cay- */
+/* ── সারির আইকন বাটন: রঙ-কোড, হোভারে ভরাট ── */
+td .btn.ui-ic,td .btn.ui-ic.btn-sm{--cy:#64748b;width:36px;min-width:36px;height:36px;min-height:36px;border-radius:11px;
+  background:color-mix(in srgb,var(--cy) 13%,transparent);color:color-mix(in srgb,var(--cy) 72%,var(--text));
+  border:1px solid color-mix(in srgb,var(--cy) 26%,transparent);box-shadow:none;
+  transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .15s}
+td .btn.ui-ic.btn-info{--cy:#2b6cb0}
+td .btn.ui-ic.btn-whatsapp{--cy:#128c7e;background:color-mix(in srgb,#25d366 15%,transparent)}
+td .btn.ui-ic.btn-warn{--cy:#c27803}
+td .btn.ui-ic.btn-danger{--cy:#d33}
+td .btn.ui-ic.btn-primary{--cy:var(--accent)}
+@media(hover:hover){
+td .btn.ui-ic:hover{background:var(--cy);color:#fff;border-color:var(--cy);transform:translateY(-2px);
+  box-shadow:0 6px 14px color-mix(in srgb,var(--cy) 38%,transparent)}
+td .btn.ui-ic.btn-whatsapp:hover{background:linear-gradient(135deg,#25d366,#128c7e)}
+}
+td .btn.ui-ic:focus-visible{background:var(--cy);color:#fff}
+td .btn.ui-ic:active{transform:translateY(0) scale(.93);box-shadow:none}
+td .btn.ui-ic:focus-visible,td .pm-more:focus-visible{outline:2px solid var(--cy,var(--accent));outline-offset:2px}
+td .btn.ui-ic:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+td:has(>.btn.ui-ic),td:has(.pm-more-wrap){white-space:nowrap}
+td .pm-more{min-width:36px;height:36px;border-radius:11px;font-weight:800;letter-spacing:1px;transition:background .18s,border-color .18s,transform .15s}
+td .pm-more:hover{background:var(--card2);border-color:var(--accent);color:var(--accent)}
+td .pm-more[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+td .pm-more:active{transform:scale(.93)}
+
+/* ── ⋯ মেনু ── */
+.pm-menu{box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.pm-menu.show{animation:cayPop .14s ease-out;transform-origin:top right}
+.pm-menu .btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;background:var(--card2)}
+.pm-menu .btn-warn{color:#b26a00}
+.pm-menu .btn-whatsapp{color:#128c7e}
+.pm-menu .btn-danger{color:#d33;margin-top:4px;padding-top:11px;border-top:1px solid var(--border);border-radius:0 0 8px 8px}
+.pm-menu .btn-danger:hover,.pm-menu .btn-danger:focus-visible{background:rgba(221,51,51,.1)}
+@keyframes cayPop{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ── তাৎক্ষণিক টুলটিপ ── */
+#cayTip{position:fixed;z-index:3000;max-width:240px;padding:5px 10px;border-radius:8px;background:rgba(17,24,39,.95);color:#fff;font-size:12px;font-weight:600;line-height:1.35;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#cayTip.on{opacity:1;transform:none}
+#cayTip.below{transform:translateY(-4px)}#cayTip.below.on{transform:none}
+
+/* ── ড্যাশবোর্ডের দ্রুত বাটন ── */
+.adm-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,background .2s,box-shadow .2s,filter .2s}
+@media(hover:hover){.adm-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.28)}}
+.adm-actions button:active{transform:scale(.97);box-shadow:none}
+.adm-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cay-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#fff;color:#0a5a30;font-size:11px;font-weight:800;line-height:1}
+.cay-n.warn{background:#ffd166;color:#5a3a00}
+.adm-actions .cay-spin svg,.adm-actions .cay-spin .adm-ic{animation:cayRot .8s ease-in-out}
+@keyframes cayRot{to{transform:rotate(360deg)}}
+
+/* ── মডালের নিচের বাটন ── */
+.modal-footer .btn{border-radius:10px;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
+@media(hover:hover){.modal-footer .btn:hover{transform:translateY(-1px)}}
+.modal-footer .btn:active{transform:scale(.97)}
+.modal-footer .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modal-footer.cay-f .btn.cay-close{margin-right:auto;background:transparent;border-color:transparent;color:var(--text2);box-shadow:none}
+.modal-footer.cay-f .btn.cay-close:hover{background:var(--card2);color:var(--text);transform:none}
+@media(max-width:480px){.modal-footer.cay-f .btn.cay-close{order:99;flex:1 1 100%;margin-right:0;border-color:var(--border)}}
+@media(prefers-reduced-motion:reduce){td .btn.ui-ic,.adm-actions button,.modal-footer .btn,.pm-menu.show,#cayTip{transition:none;animation:none}
+  td .btn.ui-ic:hover,.adm-actions button:hover,.modal-footer .btn:hover{transform:none}}
