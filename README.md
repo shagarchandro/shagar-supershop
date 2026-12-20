@@ -413,6 +413,9 @@ js/
   286-myprofile-plus5.js # shopper profile ring/chips
   287-myprofile-tabs.js # shopper profile tabs/status pills
   288-shop-states.js # না-পাওয়া সার্চ, অফলাইন ব্যানার
+  289-dash-health.js # ড্যাশবোর্ড স্বাস্থ্য স্কোর, তারিখ চিপ
+  290-cust360-plus.js # অ্যাডমিন কাস্টমার প্রোফাইল: স্কোর, সুপারিশ, চার্ট
+  291-czprofile-plus.js # নাম চাপলে খোলা কাস্টমার প্রোফাইল: যোগাযোগ, আচরণ, চার্ট
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

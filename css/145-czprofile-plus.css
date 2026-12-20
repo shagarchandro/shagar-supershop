@@ -1,0 +1,16 @@
+/* অ্যাডমিন কাস্টমার প্রোফাইল (নাম চাপলে খোলা মডাল) — v268, প্রিফিক্স czy- (hero ও recent-এর স্টাইল cvy- থেকে) */
+.czy-act{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.czy-b{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
+.czy-b:hover{border-color:var(--accent);color:var(--accent)}
+.czy-b.wa{background:#e7f7ee;color:#0a7d43;border-color:#bfe6d0}
+.czy-none{font-size:12px;color:var(--text2);padding:7px 0}
+.czy-info{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.czy-info span{font-size:11.5px;padding:3px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--border);color:var(--text);max-width:100%;overflow-wrap:anywhere}
+.czy-info:empty{display:none}
+.czy-habit{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card2);border:1px dashed var(--border);font-size:12.5px;color:var(--text)}
+/* চার্ট */
+.cz-trend{height:84px}
+.czy-v{font-style:normal;font-size:9px;line-height:1.2;color:var(--text2);min-height:11px;white-space:nowrap}
+.czy-v.mx{color:var(--text);font-weight:700}
+.cz-trend small{font-size:9.5px;white-space:nowrap}
+@media(max-width:480px){.czy-b{flex:1 1 auto;justify-content:center}}

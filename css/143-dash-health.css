@@ -1,0 +1,34 @@
+/* ড্যাশবোর্ড (v266) — প্রিফিক্স dhy- */
+.dhy{--c:#8a94a0;display:grid;grid-template-columns:minmax(230px,300px) 1fr;grid-template-areas:"l r" "m r";gap:14px 20px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--c);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.dhy.ok{--c:#0a7d43}.dhy.warn{--c:#e08a00}.dhy.bad{--c:#d33}
+.dhy-l{grid-area:l;display:flex;align-items:center;gap:14px;min-width:0}
+.dhy-ring{position:relative;flex:0 0 86px;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--border) 0)}
+.dhy-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}
+.dhy-ring b,.dhy-ring small{position:relative}
+.dhy-ring b{font-size:26px;line-height:1;color:var(--text)}
+.dhy-ring small{font-size:10px;color:var(--text2)}
+.dhy-t{min-width:0}
+.dhy-t h3{margin:0 0 4px;font-size:14px;color:var(--text)}
+.dhy-pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--c)}
+.dhy-t p{margin:6px 0 0;font-size:12px;color:var(--text2)}
+.dhy-m{grid-area:m;display:grid;gap:5px;align-content:start}
+.dhy-m>div{display:grid;grid-template-columns:54px 1fr 26px;align-items:center;gap:8px;font-size:11.5px;color:var(--text2)}
+.dhy-m i{display:block;height:6px;border-radius:99px;background:var(--border);overflow:hidden}
+.dhy-m u{display:block;height:100%;border-radius:99px;text-decoration:none;background:#8a94a0}
+.dhy-m u.ok{background:#0a7d43}.dhy-m u.warn{background:#e08a00}.dhy-m u.bad{background:#d33}
+.dhy-m em{font-style:normal;text-align:right;color:var(--text)}
+.dhy-r{grid-area:r;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;align-self:center}
+.dhy-r li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--border);border-left:3px solid #0a7d43}
+.dhy-r li.s1{border-left-color:#e08a00}.dhy-r li.s2{border-left-color:#d33}
+.dhy-r li>span{font-size:18px;flex:0 0 auto}
+.dhy-r li p{flex:1;margin:0;font-size:13px;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.dhy-r button{flex:0 0 auto;border:1px solid var(--border);background:var(--card);color:var(--accent);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.dhy-r button:hover{border-color:var(--accent)}
+@media(max-width:900px){.dhy{grid-template-columns:1fr;grid-template-areas:"l" "r" "m"}}
+@media(max-width:480px){.dhy-r li{flex-wrap:wrap}.dhy-r button{margin-left:28px}}
+/* তারিখ চিপ */
+.dash-range .dhy-chips{flex:1 0 100%;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.dhy-chips button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.dhy-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.dhy-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-reduced-motion:no-preference){.dhy-m u{transition:width .5s ease}}
