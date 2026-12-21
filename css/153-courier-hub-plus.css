@@ -1,0 +1,31 @@
+/* কুরিয়ার কেন্দ্র প্লাস (v276) — prefix khz- */
+.khz-h{display:none!important}
+.khz{display:flex;flex-direction:column;gap:12px;margin:12px 0 4px}
+.khz-ages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.khz-ag{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border,#dfe7e1);background:var(--card,#fff);color:var(--text);font:inherit;cursor:pointer;border-left-width:4px;transition:border-color .15s,background .15s}
+.khz-ag.a{border-left-color:#16a34a}.khz-ag.b{border-left-color:#d97706}.khz-ag.c{border-left-color:#dc2626}
+.khz-ag small{font-size:11px;color:var(--text2)}.khz-ag b{font-size:16px}.khz-ag em{font-style:normal;font-size:10.5px;color:var(--text2)}
+.khz-ag.on{background:color-mix(in srgb,var(--accent,#0f7a43) 10%,var(--card,#fff));border-color:var(--accent,#0f7a43)}
+.khz-ag:focus-visible,.khz-cb:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}
+@media(hover:hover){.khz-ag:hover,.khz-cb:hover{border-color:var(--accent,#0f7a43)}}
+.khz-by{display:flex;flex-direction:column;gap:6px}
+.khz-by h4{margin:0 0 2px;font-size:12.5px}
+.khz-cb{display:grid;grid-template-columns:minmax(90px,140px) 1fr 90px minmax(150px,auto);grid-template-areas:"n b v s";gap:2px 12px;align-items:center;text-align:left;padding:8px 12px;border-radius:12px;border:1px solid var(--border,#dfe7e1);background:var(--card,#fff);color:var(--text);font:inherit;cursor:pointer}
+.khz-cb.on{border-color:var(--accent,#0f7a43);background:color-mix(in srgb,var(--accent,#0f7a43) 8%,var(--card,#fff))}
+.khz-n{grid-area:n;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.khz-n i{width:10px;height:10px;border-radius:50%;flex:none}
+.khz-bar{grid-area:b;height:8px;border-radius:99px;background:var(--card2,#eef3ef);overflow:hidden}
+.khz-bar u{display:block;height:100%;border-radius:99px}
+.khz-v{grid-area:v;font-weight:700;font-size:13px;text-align:right}
+.khz-cb small{grid-area:s;white-space:nowrap;font-size:10.5px;color:var(--text2)}.khz-cb small.wn{color:#b45309}.khz-cb small.bd{color:#b91c1c}
+.khz-s input{width:100%;box-sizing:border-box;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#dfe7e1);background:var(--card,#fff);color:var(--text);font:inherit;font-size:13px;outline:none}
+.khz-s input:focus{border-color:var(--accent,#0f7a43);box-shadow:0 0 0 3px rgba(15,122,67,.15)}
+.khz-more{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 2px;font-size:12px;color:var(--text2)}
+.khz-sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:12px;color:var(--text2)}
+.khz-sort button{border:1px solid var(--border,#dfe7e1);background:var(--card2,#f3f7f4);color:var(--text);border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.khz-sort button.on{background:var(--accent,#0f7a43);color:#fff;border-color:transparent}
+.chy-g b.khz-g{color:#15803d}.chy-g b.khz-y{color:#b45309}.chy-g b.khz-r{color:#b91c1c}
+@media(max-width:600px){
+  .khz-ages{gap:6px}.khz-ag{padding:8px 9px}.khz-ag b{font-size:13.5px}
+  .khz-cb{grid-template-columns:1fr auto;grid-template-areas:"n v" "b b" "s s"}.khz-v{text-align:right}
+}

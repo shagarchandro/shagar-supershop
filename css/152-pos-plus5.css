@@ -1,0 +1,23 @@
+/* POS প্লাস ৫ (v275) — prefix psy- */
+@media(min-width:769px){
+  /* আইটেম তালিকা আর ৭৮px-এ চাপা পড়বে না; নিচের অংশ স্ক্রল হবে */
+  #page-pos .pos-wrap{height:calc(100vh - var(--psy-top,196px) - 12px);min-height:520px}
+  #page-pos .pos-right #posBillItems{flex:1 0 150px;min-height:150px}
+  #page-pos .pos-right .pos-footer{flex:0 1 auto;min-height:0}
+  /* মূল বাটন সবসময় দেখা যাবে — কম্প্যাক্ট: বড় বাটন + নিচে ছোট বাটনের সারি */
+  #page-pos .pos-action-btns .btn-generate{min-height:50px;height:50px}
+  #page-pos .pos-action-btns .pos-side-btns{flex-direction:row;gap:5px}
+  #page-pos .pos-action-btns .pos-side-btns button{flex:1;min-width:0;padding:6px 2px}
+  #page-pos .pos-footer .pos-action-btns{grid-template-columns:1fr!important;gap:6px;position:sticky;bottom:0;z-index:3;background:var(--card);padding-top:8px;box-shadow:0 -10px 14px -12px rgba(0,0,0,.35)}
+}
+.psy-new{animation:psyNew 1s ease-out 1}
+@keyframes psyNew{from{background:rgba(22,163,74,.22)}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.psy-new{animation:none}}
+/* মোবাইল হেডার: কিবোর্ড শর্টকাট চিপ লুকাই, লাইভ চিপ এক লাইনে */
+@media(max-width:700px){
+  #posKbdHints kbd{display:none}
+  #posKbdHints{flex-wrap:wrap;gap:4px 8px}
+  #posKbdHints .rt-live{white-space:nowrap}
+  #posTodayTotal{white-space:normal;line-height:1.3}
+}
+@media(pointer:coarse){#posKbdHints kbd{display:none}}

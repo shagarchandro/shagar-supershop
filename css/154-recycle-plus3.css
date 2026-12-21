@@ -1,0 +1,11 @@
+/* ══ ♻️ রিসাইকেল বিন প্লাস৩ (v277) ══ */
+.rby-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 2px}
+.rby-chip{min-height:34px;padding:0 14px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rby-chip b{font-weight:700}
+.rby-chip.on{border-color:var(--danger,#dc2626);background:color-mix(in srgb,var(--danger,#dc2626) 12%,var(--card));color:var(--danger,#b91c1c);font-weight:600}
+.rby-chip:disabled{opacity:.45;cursor:default}
+.rby-bar select{min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font:inherit;font-size:12px;max-width:180px}
+.rby-ex{margin-inline-start:auto}
+.rby-more,.rby-none{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px 8px;font-size:12.5px;color:var(--text2)}
+.rby-chip:focus-visible,.rby-bar select:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}
+@media(max-width:520px){.rby-ex{margin-inline-start:0}}
