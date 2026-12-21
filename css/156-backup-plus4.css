@@ -1,0 +1,25 @@
+/* ══ ব্যাকআপ কেন্দ্র প্লাস ৪ (v279) ══ */
+.bkz-card{margin:12px 0;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.bkz-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bkz-h h4{margin:0;font-size:14px}
+.bkz-nx{font-size:12px;font-weight:600;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--success,#16a34a) 14%,var(--card));color:var(--success,#15803d)}
+.bkz-nx.bad{background:color-mix(in srgb,var(--danger,#dc2626) 14%,var(--card));color:var(--danger,#b91c1c)}
+.bkz-row{display:grid;grid-template-columns:repeat(30,1fr);gap:4px}
+.bkz-d{position:relative;aspect-ratio:1/1.5;border-radius:5px;background:var(--card2);border:1px solid var(--border)}
+.bkz-d.f{background:var(--success,#16a34a);border-color:transparent}
+.bkz-d.s{background:color-mix(in srgb,#2563eb 55%,var(--card));border-color:transparent}
+.bkz-d i{position:absolute;inset:auto 0 3px;margin:auto;width:5px;height:5px;border-radius:50%;background:#bfdbfe}
+.bkz-d.now{outline:2px solid var(--text);outline-offset:1px}
+.bkz-lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:11.5px;color:var(--text2)}
+.bkz-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px;background:var(--card2);border:1px solid var(--border)}
+.bkz-lg i.f{background:var(--success,#16a34a);border-color:transparent}.bkz-lg i.s{background:color-mix(in srgb,#2563eb 55%,var(--card));border-color:transparent}
+.bkz-st{margin-inline-start:auto;font-weight:700;color:var(--text)}
+.bkz-df{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.bkz-df span{font-size:10.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--card2);color:var(--text2)}
+.bkz-df .up{background:color-mix(in srgb,var(--success,#16a34a) 15%,var(--card));color:var(--success,#15803d)}
+.bkz-df .dn{background:color-mix(in srgb,var(--danger,#dc2626) 14%,var(--card));color:var(--danger,#b91c1c)}
+@media(max-width:520px){.bkz-row{grid-template-columns:repeat(15,1fr)}.bkz-d{aspect-ratio:1}.bkz-st{margin-inline-start:0}}
+@media(prefers-reduced-motion:no-preference){.bkz-d.now{animation:bkzp 2.4s ease-in-out infinite}@keyframes bkzp{50%{outline-offset:3px}}}
+
+.bkz-df small{font-size:10.5px;color:var(--text2);align-self:center}
+@media(max-width:520px){.bkz-card ~ .tbl-wrap td{white-space:normal;font-size:12px;padding:8px 6px}.bkz-card ~ .tbl-wrap td:last-child{text-align:end}}

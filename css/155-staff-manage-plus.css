@@ -1,0 +1,53 @@
+/* ══ স্টাফ ব্যবস্থাপনা প্লাস (v278) ══ */
+.stz-bar{margin:0 0 10px}
+.stz-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:8px}
+.stz-st>div{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card2);min-width:0}
+.stz-st small{display:block;font-size:11px;color:var(--text2)}
+.stz-st b{display:block;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stz-st b.ok{color:var(--success,#16a34a)}.stz-st b i{font-style:normal;font-size:12px;font-weight:600;color:var(--text2)}
+.stz-st em{font-style:normal;font-size:11px;color:var(--text2)}
+.stz-fl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stz-fl button{min-height:34px;padding:0 14px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.stz-fl button.on{border-color:var(--accent,#0f7a43);background:color-mix(in srgb,var(--accent,#0f7a43) 16%,var(--card));font-weight:600}
+.stz-fl select,.stz-hint+select{min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:99px;background:var(--card);color:var(--text);font:inherit;font-size:12px}
+.stz-fl select:last-child{margin-inline-start:auto}
+.stz-fl button:focus-visible,.stz-fl select:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}
+.stz-tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.stz-tg{font-size:10px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--card2);color:var(--text2);border:1px solid var(--border)}
+.stz-tg.ok{background:color-mix(in srgb,var(--success,#16a34a) 14%,var(--card));color:var(--success,#15803d);border-color:transparent}
+.stz-tg.warn{background:color-mix(in srgb,var(--warning,#d97706) 16%,var(--card));color:var(--warning,#b45309);border-color:transparent}
+tr.stz-off td{opacity:.6}
+.stz-role{display:none}
+.stz-none td{text-align:center;color:var(--text2);padding:18px}
+/* ফর্ম */
+.stz-pw{display:flex;gap:8px;align-items:center;margin-top:6px}
+.stz-meter{display:flex;gap:3px;align-items:center;flex:1;min-width:0}
+.stz-meter i{height:5px;flex:1;border-radius:3px;background:var(--border)}
+.stz-meter span{font-size:11px;color:var(--text2);margin-inline-start:6px;white-space:nowrap}
+.stz-meter.l1 i:nth-child(-n+1){background:var(--danger,#dc2626)}
+.stz-meter.l2 i:nth-child(-n+2){background:var(--warning,#d97706)}
+.stz-meter.l3 i:nth-child(-n+3){background:#65a30d}
+.stz-meter.l4 i{background:var(--success,#16a34a)}
+.stz-hint{display:block;margin-top:4px;font-size:11px;color:var(--text2);line-height:1.4}
+.stz-hint.warn{color:var(--warning,#b45309)}
+/* প্রোফাইল */
+.stz-strip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.stz-d{aspect-ratio:1;max-width:34px;display:grid;place-items:center;border-radius:8px;font-size:10.5px;font-weight:700;background:var(--card2);color:var(--text2)}
+.stz-d.p{background:color-mix(in srgb,var(--success,#16a34a) 22%,var(--card));color:var(--success,#15803d)}
+.stz-d.late{background:color-mix(in srgb,var(--warning,#d97706) 26%,var(--card));color:var(--warning,#b45309)}
+.stz-d.ab{background:color-mix(in srgb,var(--danger,#dc2626) 18%,var(--card));color:var(--danger,#b91c1c)}
+.stz-d.off,.stz-d.na{opacity:.55}.stz-d.wait{outline:1.5px dashed var(--border)}
+.stz-lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;color:var(--text2)}
+.stz-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:4px;background:var(--card2)}
+.stz-lg i.p{background:var(--success,#16a34a)}.stz-lg i.late{background:var(--warning,#d97706)}.stz-lg i.ab{background:var(--danger,#dc2626)}
+.stz-avg{margin:8px 0 0;font-size:12px;color:var(--text2)}
+@media(max-width:520px){.stz-strip{grid-template-columns:repeat(7,1fr)}.stz-d{max-width:none}.stz-fl select:last-child{margin-inline-start:0}}
+@media(max-width:520px){
+  .table-wrap:has(#staffTableBody) table{table-layout:auto}
+  .table-wrap:has(#staffTableBody) th:nth-child(2),.table-wrap:has(#staffTableBody) td:nth-child(2),.table-wrap:has(#staffTableBody) th:nth-child(4),.table-wrap:has(#staffTableBody) td:nth-child(4){display:none}
+  .stz-role{display:inline-block}
+  .table-wrap:has(#staffTableBody) td{padding:8px 6px}
+  .table-wrap:has(#staffTableBody) .badge{white-space:nowrap;font-size:10.5px;padding:3px 8px}
+  #staffTableBody td:last-child{display:grid!important;grid-template-columns:repeat(2,34px);gap:4px;width:80px}
+  #staffTableBody td:last-child .btn{width:34px;height:34px;min-width:0;padding:0;display:grid;place-items:center}
+}
