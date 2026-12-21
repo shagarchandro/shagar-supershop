@@ -1,0 +1,22 @@
+/* ══ পণ্য ব্যবস্থাপনা ও ক্যাটাগরি প্লাস (v284) ══ */
+.pcz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.pcz-tg{flex:1 1 260px;display:flex;align-items:center;gap:8px;min-width:0;min-height:38px;padding:0 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:inherit;cursor:pointer;text-align:start;transition:border-color .15s}
+.pcz-tg:hover{border-color:var(--accent,#0f7a43)}.pcz-tg b{font-size:13px;white-space:nowrap}
+.pcz-tg em{font-style:normal;font-size:11.5px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.pcz-tg i{margin-inline-start:auto;font-style:normal;color:var(--text2);transition:transform .2s}
+.pcz-tg[aria-expanded="true"] i{transform:rotate(180deg)}
+.pcz-tg.on{border-color:var(--accent,#0f7a43);background:color-mix(in srgb,var(--accent,#0f7a43) 9%,var(--card))}
+.pcz-tg:focus-visible,.pcz-sw:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}
+.pcz-sw{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.pcz-sw u{position:relative;width:30px;height:17px;border-radius:99px;background:var(--border);transition:background .2s}
+.pcz-sw u::after{content:'';position:absolute;inset:2px auto 2px 2px;width:13px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.pcz-sw[aria-checked="true"] u{background:var(--accent,#0f7a43)}.pcz-sw[aria-checked="true"] u::after{transform:translateX(13px)}
+#page-products.pcz-fold #ppFlags,#page-products.pcz-fold #pp3s,#page-products.pcz-fold #pm5>:nth-child(2){display:none}
+#page-categories.pcz-ctfold #ct5{display:none}
+.pcz-ctb .pcz-tg{flex-basis:100%}
+/* কম্প্যাক্ট সারি */
+#page-products.pcz-cmp .table-wrap td{padding-block:6px!important}
+#page-products.pcz-cmp .table-wrap tbody tr{height:auto!important}
+#page-products.pcz-cmp .table-wrap td small,#page-products.pcz-cmp .table-wrap td .sub{display:none}
+#page-products.pcz-cmp .table-wrap td img{max-height:30px}
+@media(max-width:520px){.pcz-tg em{display:none}.pcz-sw{flex:none}}
