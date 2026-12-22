@@ -441,6 +441,11 @@ js/
   314-courier-list-plus.js # কুরিয়ার তালিকা: কার্ড, যাচাই, পরিসংখ্যান
   315-cod-compare-plus.js # COD সেটেলমেন্ট ও কুরিয়ার তুলনা
   316-courier-report-requests-plus.js # courier report + customer requests
+  317-delsched-plus4.js # delivery schedule resolver + holiday ranges
+  318-sales-history-plus5.js # sales history: discount/return cards, day view
+  319-warranty-plus4.js # warranty: tab fix, claims upgrades, terms, customer strip
+  320-suppcal-plus3.js # supplier calendar: filter, bulk pay, .ics, reminder
+  321-staff-targets-plus.js # per-staff targets + top staff history
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
