@@ -436,6 +436,11 @@ js/
   309-login-plus3.js # লগইন: ভুল-চেষ্টা সতর্কতা, গাইড, লাইভ হিন্ট
   310-stock-reorder-plus.js # স্টক গণনা বার, রিঅর্ডার সব-বাছাই
   311-expiry-plus3.js # ব্যাচ ও মেয়াদ: সব বাদ, তারিখ-চিপ, CSV
+  312-orders-delivery-plus.js # অর্ডার/বয়/কুরিয়ার পলিশ
+  313-delivery-dash-plus.js # ডেলিভারি ড্যাশবোর্ড: সার্চ, বাল্ক
+  314-courier-list-plus.js # কুরিয়ার তালিকা: কার্ড, যাচাই, পরিসংখ্যান
+  315-cod-compare-plus.js # COD সেটেলমেন্ট ও কুরিয়ার তুলনা
+  316-courier-report-requests-plus.js # courier report + customer requests
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

@@ -1,0 +1,37 @@
+/* v292: COD হিসাব + কুরিয়ার তুলনা (prefix cpz-) */
+.cpz-m{display:flex;flex-direction:column;gap:12px}
+.cpz-lead{margin:0;font-size:14px}.cpz-lead b{font-size:17px}
+.cpz-by{display:flex;flex-wrap:wrap;gap:8px}
+.cpz-by span{border:1.5px solid var(--border);border-radius:99px;padding:4px 12px;font-size:12.5px;background:var(--card2,var(--card))}
+.cpz-l{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--text2)}
+.cpz-l input{padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--card2,var(--card));color:var(--text);font-family:inherit;font-size:14px}
+.cpz-l input:focus{outline:2px solid var(--accent,#0f7a43);outline-offset:1px}
+.cpz-diff{padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600}
+.cpz-diff.ok{background:rgba(15,122,67,.12);color:var(--success,#0f7a43)}
+.cpz-diff.bad{background:rgba(211,51,51,.12);color:var(--danger,#d33)}
+.cpz-diff.pos{background:rgba(42,111,219,.12);color:#2a6fdb}
+.cpz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.cpz-ctl select,.cpz-ctl button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:6px 14px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.cpz-ctl button.on{border-color:var(--danger,#d33);color:var(--danger,#d33);font-weight:600}
+.cpz-none{text-align:center;color:var(--text2);padding:14px;font-size:13px}.cpz-none[hidden]{display:none}
+.cpz-hist{margin-top:16px;border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;background:var(--card)}
+.cpz-hh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:13.5px}
+.cpz-hh .bad,.cpz-ha .bad{color:var(--danger,#d33);font-weight:600}
+.cpz-hi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+.cpz-hi small{display:block;color:var(--text2);font-size:12px;margin-top:2px}
+.cpz-ha{text-align:right;white-space:nowrap}.cpz-ha em{display:block;font-style:normal;font-size:12px}
+.cpz-ha .ok{color:var(--success,#0f7a43)}.cpz-ha .pos{color:#2a6fdb}
+.cpz-more{margin-top:6px;border:0;background:none;color:var(--accent,#0f7a43);cursor:pointer;font-family:inherit;font-size:12.5px;padding:4px 0}
+.cpz-perf{margin:10px 0 14px}
+.cpz-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cpz-chips span{border-radius:99px;padding:5px 13px;font-size:12.5px;border:1.5px solid var(--border);background:var(--card2,var(--card))}
+.cpz-chips .g{border-color:rgba(15,122,67,.45)}.cpz-chips .b{border-color:rgba(211,51,51,.5);color:var(--danger,#d33)}
+.cpz-vt{display:inline-flex;border:1.5px solid var(--border);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.cpz-vt button{border:0;background:transparent;color:var(--text2);padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.cpz-vt button.on{background:var(--accent,#0f7a43);color:#fff}
+.cpz-tw{overflow-x:auto;border:1.5px solid var(--border);border-radius:14px;background:var(--card)}
+.cpz-t{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+.cpz-t th{text-align:left;font-weight:600;color:var(--text2);font-size:12px;padding:10px 12px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+.cpz-t td{padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+.cpz-t tr:last-child td{border-bottom:0}
+.cpz-t td.best{color:var(--success,#0f7a43);font-weight:700}.cpz-t td.due{color:var(--danger,#d33);font-weight:600}

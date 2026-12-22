@@ -1,0 +1,25 @@
+/* v291: কুরিয়ার তালিকা (prefix crz-) */
+.crz-sum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--card2,var(--card));border:1.5px solid var(--border);font-size:13px;color:var(--text2)}
+.crz-sum b{color:var(--text)}.crz-sum .bad,.crz-st .bad{color:var(--danger,#d33);font-weight:600}
+.crz-modal .dv-mg{display:flex;flex-direction:column;gap:10px}
+.crz-modal .dv-mr{display:grid;grid-template-columns:40px minmax(120px,1fr) minmax(180px,2.2fr) minmax(110px,1fr) auto;grid-template-areas:"av n u p act" ". st st st st";align-items:end;gap:6px 10px;margin:0;padding:12px;border:1.5px solid var(--border);border-radius:14px;background:var(--card)}
+.crz-modal .dv-mr.crz-dup{border-color:var(--danger,#d33)}
+.crz-modal .dv-mr>.dby-av{grid-area:av;align-self:end;margin-bottom:4px}
+.crz-f{display:flex;flex-direction:column;gap:4px;position:relative;min-width:0}
+.crz-f-n{grid-area:n}.crz-f-u{grid-area:u}.crz-f-p{grid-area:p}
+.crz-f small{font-size:11.5px;color:var(--text2)}
+.crz-modal .dv-mr input{width:100%;box-sizing:border-box;padding:9px 11px;border:1.5px solid var(--border);border-radius:10px;background:var(--card2,var(--card));color:var(--text);font-family:inherit;font-size:13.5px}
+.crz-modal .dv-mr input:focus{outline:2px solid var(--accent,#0f7a43);outline-offset:1px}
+.crz-f-u input{padding-right:34px}
+.crz-badge{position:absolute;right:9px;bottom:9px;font-size:13px;font-weight:700;line-height:1}
+.crz-badge.ok{color:var(--success,#0f7a43)}.crz-badge.bad{color:var(--danger,#d33)}.crz-badge.none{color:var(--text2)}
+.crz-act{grid-area:act;display:flex;gap:6px;align-items:center}
+.crz-act button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);cursor:pointer;font-size:14px;padding:0}
+.crz-act button:hover:not(:disabled){border-color:var(--accent,#0f7a43)}
+.crz-act button:disabled{opacity:.35;cursor:not-allowed}
+.crz-act .crz-del:hover{border-color:var(--danger,#d33)}
+.crz-st{grid-area:st;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text2)}
+.crz-st .mut{opacity:.7}
+@media(max-width:700px){
+  .crz-modal .dv-mr{grid-template-columns:40px 1fr auto;grid-template-areas:"av n act" "u u u" "p p p" "st st st";align-items:end}
+}

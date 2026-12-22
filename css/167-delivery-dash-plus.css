@@ -1,0 +1,22 @@
+/* v290: ডেলিভারি ড্যাশবোর্ড (prefix ddz-) */
+.ddz-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 12px}
+.ddz-tools input[type=search]{flex:1 1 220px;min-width:0;padding:9px 12px;border:1.5px solid var(--border);border-radius:12px;background:var(--card2,var(--card));color:var(--text);font-family:inherit;font-size:13px}
+.ddz-tools input[type=search]:focus{outline:2px solid var(--accent,#0f7a43);outline-offset:1px}
+.ddz-tools select{padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;background:var(--card2,var(--card));color:var(--text);font-family:inherit;font-size:13px}
+.ddz-all{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text2);cursor:pointer}
+.ddz-cnt{font-size:12px;color:var(--text2)}
+.ddz-cb{flex:none;width:18px;height:18px;align-self:center;margin-right:8px;accent-color:var(--accent,#0f7a43);cursor:pointer}
+.ddz-id{display:block;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddz-nm{display:block;font-size:14.5px;font-weight:700}
+.ddz-none,.ddz-lim{text-align:center;color:var(--text2);font-size:13px;padding:14px 8px}
+.ddz-none[hidden],.ddz-bulk[hidden]{display:none}
+.ddz-bulk{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--accent,#0f7a43);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px}
+.ddz-bulk b{margin-right:auto}
+.ddz-bulk button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.ddz-bulk button[data-a="deliver"]{border-color:var(--success,#0f7a43);color:var(--success,#0f7a43)}
+.ddz-bulk button:hover{border-color:var(--accent,#0f7a43)}
+@media(max-width:560px){
+  .modal .dv-row{flex-wrap:wrap;row-gap:8px}
+  .modal .dv-row .dv-m{flex:1 1 0;min-width:0}
+  .modal .dv-row .dv-a{flex:1 1 100%;justify-content:flex-end;position:static}
+}

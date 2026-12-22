@@ -1,0 +1,19 @@
+/* v289: অনলাইন অর্ডার / বয় / কুরিয়ার (prefix odz-) */
+#page-orders .om-card b{white-space:nowrap;font-size:clamp(15px,1.6vw,20px)}
+#page-orders #ordersBody td:nth-child(5),#page-orders #ordersBody td:nth-child(7){white-space:nowrap}
+.odz-dl{color:var(--text2);font-size:12px;align-self:center;margin:0 -2px 0 2px}
+.odz-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:4px 2px 10px;font-size:13px;color:var(--text2)}
+.odz-sum b{color:var(--text)}
+.odz-sum button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit;margin-left:auto}
+.odz-pill{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;font-size:11.5px;font-style:normal;font-weight:600}
+.odz-pill.wait{background:rgba(224,138,0,.15);color:var(--warning,#b86e00)}
+.odz-pill.ok{background:rgba(15,122,67,.14);color:var(--success,#0f7a43)}
+.odz-dn{display:block;margin-top:6px;border:1.5px solid var(--success,#0f7a43);color:var(--success,#0f7a43);background:transparent;border-radius:99px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.odz-dn:hover{background:var(--success,#0f7a43);color:#fff}
+.odz-empty{text-align:center;padding:6px 12px 24px;color:var(--text2);font-size:13px}
+.odz-empty p{margin:0 0 12px}
+.odz-empty div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.odz-empty button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+.odz-empty button:hover{border-color:var(--accent,#0f7a43)}
+#as-courierhub select{border:1.5px solid var(--border);border-radius:10px;background:var(--card2,var(--card));color:var(--text);padding:7px 10px;font-family:inherit;font-size:13px}
+@media(max-width:560px){.odz-sum button{margin-left:0}}
