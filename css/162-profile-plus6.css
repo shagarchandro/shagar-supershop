@@ -1,0 +1,23 @@
+/* v285: আমার প্রোফাইল (prefix pfz-) */
+@media(min-width:700px){body:not(.admin-mode) .modal.pfz-modal,#modalBox.pfz-modal{max-width:620px}}
+.pfz-av{position:relative;cursor:pointer;overflow:visible}
+.pfz-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pfz-cam{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--card,#fff);border:1.5px solid var(--border,#ddd);display:grid;place-items:center;font-size:11px;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pfz-av:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pfz-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.pfz-b{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.pfz-b:hover{border-color:var(--accent,#0f7a43)}
+.pfz-out{margin-left:auto;color:var(--danger,#d33);border-color:var(--danger,#d33)}
+.pfz-b[hidden]{display:none}
+.pfz-pref{border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--card2,var(--card))}
+.pfz-pref>b{display:block;margin-bottom:6px;font-size:14px}
+.pfz-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--border);cursor:pointer;font-size:13.5px}
+.pfz-row:first-of-type{border-top:0}
+.pfz-row input{position:absolute;opacity:0;pointer-events:none}
+.pfz-row u{flex:none;width:38px;height:22px;border-radius:99px;background:var(--border);position:relative;transition:background .2s;text-decoration:none}
+.pfz-row u::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.pfz-row input:checked+u{background:var(--accent,#0f7a43)}
+.pfz-row input:checked+u::after{transform:translateX(16px)}
+.pfz-row input:focus-visible+u{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.pfz-row u,.pfz-row u::after{transition:none}}
+@media(max-width:420px){.pfz-out{margin-left:0}}

@@ -1,0 +1,22 @@
+/* v287: স্টক গণনা + রিঅর্ডার (prefix srz-) */
+.srz-bar{position:sticky;bottom:10px;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.srz-bar[hidden],.srz-sel[hidden]{display:none}
+.srz-prog{flex:1 1 190px;min-width:150px}
+.srz-prog b{display:block;font-size:13px;margin-bottom:5px}
+.srz-prog i{display:block;height:7px;border-radius:99px;background:var(--border);overflow:hidden}
+.srz-prog u{display:block;height:100%;width:0;background:var(--accent,#0f7a43);border-radius:99px;transition:width .3s;text-decoration:none}
+.srz-net{font-size:12.5px;color:var(--text2);font-weight:600}
+.srz-net.neg{color:var(--danger,#d33)}.srz-net.pos{color:var(--success,#0f7a43)}
+.srz-bar button,.srz-sel button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.srz-bar .srz-ap{background:var(--accent,#0f7a43);border-color:var(--accent,#0f7a43);color:#fff}
+.srz-bar button:disabled{opacity:.45;cursor:not-allowed}
+.srz-ok{margin-left:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--success,#0f7a43);cursor:pointer;font-size:14px;vertical-align:middle}
+.srz-ok:hover{background:var(--success,#0f7a43);color:#fff}
+.srz-sel{position:sticky;bottom:10px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--accent,#0f7a43);box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:13px}
+.srz-dl{display:block;height:5px;width:90px;max-width:100%;border-radius:99px;background:var(--border);overflow:hidden;margin-top:5px}
+.srz-dl u{display:block;height:100%;border-radius:99px;text-decoration:none}
+.srz-dl.bad u{background:var(--danger,#d33)}.srz-dl.warn u{background:var(--warning,#e08a00)}.srz-dl.ok u{background:var(--success,#0f7a43)}
+@media(max-width:768px){.srz-bar,.srz-sel{bottom:74px;padding:9px 12px;gap:8px}.srz-net{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.srz-prog u{transition:none}}
+.srz-bar,.srz-sel{padding-right:78px}
+@media(max-width:768px){.srz-bar,.srz-sel{padding-right:72px}}

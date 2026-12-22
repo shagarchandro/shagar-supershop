@@ -1,0 +1,21 @@
+/* v286: লগইন (prefix lgz-) */
+.lgz-alert{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 20px));padding:11px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--warning,#e08a00);box-shadow:0 12px 34px rgba(0,0,0,.35);color:var(--text);animation:lgzIn .3s ease}
+.lgz-alert i{font-style:normal;font-size:22px}
+.lgz-alert div{flex:1;min-width:0}
+.lgz-alert b{display:block;font-size:13.5px}
+.lgz-alert small{color:var(--text2);font-size:12px}
+.lgz-alert button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;flex:none}
+.lgz-alert button[data-a="x"]{border:0;background:none;padding:4px 6px}
+@keyframes lgzIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+.lgz-help{margin:10px 0 2px;border:1.5px dashed var(--border);border-radius:12px;padding:8px 12px;font-size:12.5px;background:transparent}
+.lgz-help summary{cursor:pointer;color:var(--text2);list-style:none}
+.lgz-help summary::-webkit-details-marker{display:none}
+.lgz-help summary:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:3px;border-radius:6px}
+.lgz-help[open] summary{margin-bottom:6px;color:var(--text)}
+.lgz-help p{margin:6px 0;line-height:1.55;color:var(--text2)}
+.lgz-hint{display:block;min-height:0;margin-top:5px;font-size:12px;color:var(--text2)}
+.lgz-hint:empty{display:none}
+.lgz-hint.ok{color:var(--success,#0f7a43)}
+.lgz-hint.bad{color:var(--danger,#d33)}
+@media(max-width:480px){.lgz-alert{flex-wrap:wrap}.lgz-alert div{flex-basis:60%}}
+@media(prefers-reduced-motion:reduce){.lgz-alert{animation:none}}

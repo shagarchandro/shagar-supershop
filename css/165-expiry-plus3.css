@@ -1,0 +1,16 @@
+/* v288: ব্যাচ ও মেয়াদ (prefix bxz-) */
+.bxz-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 8px}
+.bxz-tools button,.bxz-chips button{border:1.5px solid var(--border);background:var(--card2,var(--card));color:var(--text);border-radius:99px;padding:7px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.bxz-tools .bxz-bad{border-color:var(--danger,#d33);color:var(--danger,#d33);font-weight:600}
+.bxz-tools .bxz-bad:hover{background:var(--danger,#d33);color:#fff}
+.bxz-ok{font-size:13px;color:var(--success,#0f7a43);font-weight:600;margin-right:auto}
+.bxz-tools button[data-a="csv"]{margin-left:auto}
+.bxz-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 14px;font-size:12.5px;color:var(--text2)}
+.bxz-chips button{padding:5px 12px}
+.bxz-chips button:hover,.bxz-chips button.on{border-color:var(--accent,#0f7a43);color:var(--accent,#0f7a43)}
+.bxz-s{min-width:140px;flex:1 1 150px}
+.bxz-h{cursor:pointer;user-select:none}
+.bxz-h:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:3px;border-radius:6px}
+.bxz-n{font-weight:500;color:var(--text2);font-size:12.5px}
+.bx6-mm.bxz-folded>:not(b:first-child){display:none!important}
+@media(max-width:560px){.bxz-tools button[data-a="csv"]{margin-left:0}.bxz-tools .bxz-bad{flex:1 1 100%;text-align:center}}

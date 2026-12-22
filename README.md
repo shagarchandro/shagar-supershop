@@ -432,6 +432,10 @@ js/
   305-bill-details-plus.js # POS বিল: হেডারে মোট, খালি বিলে দ্রুত-শুরু, লাভ-কার্ড ভাঁজ
   306-receipt-preview-plus.js # রিসিপ্ট প্রিভিউ শিট: কাগজের মাপ, জুম, প্রিন্ট/PDF/A4/WhatsApp/কপি
   307-product-cat-plus.js # পণ্য/ক্যাটাগরি: স্মার্ট-ফিল্টার ভাঁজ, কম্প্যাক্ট সারি, চার্ট ভাঁজ
+  308-profile-plus6.js # স্টোরফ্রন্ট প্রোফাইল: ছবি, লগআউট, পছন্দ
+  309-login-plus3.js # লগইন: ভুল-চেষ্টা সতর্কতা, গাইড, লাইভ হিন্ট
+  310-stock-reorder-plus.js # স্টক গণনা বার, রিঅর্ডার সব-বাছাই
+  311-expiry-plus3.js # ব্যাচ ও মেয়াদ: সব বাদ, তারিখ-চিপ, CSV
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
