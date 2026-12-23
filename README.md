@@ -453,6 +453,8 @@ js/
   326-referral-plus3.js # referral: rules, full log, reverse points
   327-qna-orderreq-plus3.js # customer questions + order requests: edit, templates, bulk, reject reason, auto-approve
   328-offers-plus3.js # coupons min-order+bulk, subscribers add/opt-out/coupon msg, combos copy/end-date/trend
+  329-ops-plus6.js # dead stock keep/write-off, words→number, PO cost update, supplier quotes, warranty serials
+  330-due-plus5.js # due: installment plans, contact log
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
