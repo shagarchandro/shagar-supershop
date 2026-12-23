@@ -21,7 +21,7 @@
       if(k<t){a.forEach(function(o){out.push({o:o,why:'late'});});return;}
       var d=new Date(k+'T00:00:00');
       if(x.indexOf(k)>=0||!c.days[d.getDay()]){a.forEach(function(o){out.push({o:o,why:'closed'});});return;}
-      if(c.max>0&&a.length>c.max){a.slice(c.max).forEach(function(o){out.push({o:o,why:'over'});});}
+      var cp=(window.dswCap?window.dswCap(k):c.max);if(cp>0&&a.length>cp){a.slice(cp).forEach(function(o){out.push({o:o,why:'over'});});}
     });
     return out;
   }

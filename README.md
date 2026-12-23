@@ -446,6 +446,9 @@ js/
   319-warranty-plus4.js # warranty: tab fix, claims upgrades, terms, customer strip
   320-suppcal-plus3.js # supplier calendar: filter, bulk pay, .ics, reminder
   321-staff-targets-plus.js # per-staff targets + top staff history
+  322-category-plus4.js # categories: compare, bulk import, export options
+  323-stock-loss-plus3.js # stock loss: multi write-off, history, undo, report delta
+  324-delsched-plus5.js # delivery schedule: per-day capacity, load calendar
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

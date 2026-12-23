@@ -1,0 +1,21 @@
+.slz-wr{display:grid;grid-template-columns:1fr 90px 80px 28px;gap:8px;align-items:center;margin-bottom:8px}
+.slz-wr select,.slz-wr input{padding:7px 9px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-family:inherit;width:100%}
+.slz-wr input.bad{border-color:var(--danger)}.slz-v{font-size:13px;color:var(--text2);text-align:right}
+.slz-x{border:0;background:none;color:var(--danger);cursor:pointer;font-size:16px}
+.slz-warn{display:block;color:var(--danger);margin:-4px 0 6px;font-size:12px}
+.slz-tot{margin:6px 0 10px;font-size:14px}.slz-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.slz-h{margin:14px 0 6px;font-size:14px}
+.slz-rc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:13px}
+.slz-rc small{display:block;color:var(--text2)}
+.slz-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.slz-k{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:8px 10px}.slz-k small{display:block;font-size:12px;color:var(--text2)}.slz-k b{font-size:15px}
+.slz-tabs{display:flex;gap:6px;margin-bottom:10px}
+.slz-tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.slz-tab.on{background:var(--accent,#0f7a43);border-color:var(--accent,#0f7a43);color:#fff}
+.slz-a{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card)}.slz-a.undone{opacity:.65}
+.slz-ah{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.slz-ah small{display:block;color:var(--text2);font-size:12px}
+.slz-ab{display:flex;gap:6px;flex-wrap:wrap}.slz-a .tbl-wrap{margin-top:8px}
+.slz-bd{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--card2);color:var(--text2)}
+.slz-empty{text-align:center;color:var(--text2);padding:24px 8px}
+.slz-dl{display:block;font-size:12px;margin-top:2px}.slz-dl.up{color:var(--danger)}.slz-dl.dn{color:var(--success)}
+@media(max-width:560px){.slz-kpi{grid-template-columns:repeat(2,1fr)}.slz-two{grid-template-columns:1fr}.slz-wr{grid-template-columns:1fr 78px 28px}.slz-wr .slz-v{display:none}}
