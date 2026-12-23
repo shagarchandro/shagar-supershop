@@ -1,0 +1,16 @@
+/* v305: coupons / subscribers / combos extras (prefix ofq- / cbq-) */
+.ofq-ck{width:18px;height:18px;accent-color:var(--accent,#0f7a43);vertical-align:middle;margin-right:6px;flex:none}
+.ofq-min{margin-top:3px;font-size:11px;color:var(--text2)}
+.ofq-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:calc(100vw - 20px);padding:10px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+@media(max-width:900px){.ofq-bar{bottom:72px}}
+.ofq-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ofq-pv{margin-top:8px;font-size:13px}
+.ofq-pre{white-space:pre-wrap;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:13px;margin:0}
+.ofq-ol{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border)}
+.ofq-ol small{color:var(--text2)}
+.ofy-row .ofq-ck{align-self:center}
+.cbq-tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:12px;color:var(--text2)}
+.cbq-sp{display:flex;align-items:flex-end;gap:1px;height:26px;flex:0 0 120px}
+.cbq-sp i{flex:1;background:var(--accent,#0f7a43);border-radius:1px 1px 0 0}.cbq-sp i.z{background:var(--border)}
+.cbq-u{padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--border)}
+.cbq-u.w{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5);color:var(--text)}

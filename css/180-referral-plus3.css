@@ -1,0 +1,19 @@
+/* v303: referral rules + full log (prefix rfq-) */
+.rfq-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:14px 0}
+.rfq-card .st-h{margin:0 0 10px}
+.rfq-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.rfq-g label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text2)}
+.rfq-g input,.rfq-ft input{padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card2);color:var(--text);font:inherit;min-width:0}
+.rfq-nt{font-size:12px;color:var(--text2);margin-bottom:10px}
+.rfq-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.rfq-hd small{color:var(--text2);font-weight:400}
+.rfq-ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.rfq-ft input{flex:1 1 180px}
+.rfq-chip{padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card2);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.rfq-chip.on{background:var(--accent,#0f7a43);border-color:var(--accent,#0f7a43);color:#fff}
+.rfq-old{display:none}
+.rfq-rev td{opacity:.6}
+.rfq-bn{font-size:11px;color:var(--warning,#d97706);white-space:nowrap}
+.rfq-mr{text-align:center;margin-top:8px}
+.rfq-em{text-align:center;color:var(--text2);padding:18px 8px}
+@media(max-width:700px){.rfq-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
