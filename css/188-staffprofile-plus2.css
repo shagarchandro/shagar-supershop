@@ -1,0 +1,12 @@
+.spq-x{margin-top:6px}.spq-s{border-top:1px solid var(--border);padding:10px 0}.spq-s h4{margin:0 0 8px;font-size:14px}.spq-s h4 small{font-weight:400;color:var(--text2);margin-left:6px}
+.spq-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.spq-k{background:var(--card2);border-radius:10px;padding:7px 10px}.spq-k small{display:block;color:var(--text2);font-size:11.5px}.spq-k b{font-size:15px}.spq-k.ok b{color:var(--success)}.spq-k.warn b{color:var(--warning)}.spq-k.bad b{color:var(--danger)}
+.spq-k i,.spq-r i{font-style:normal;font-size:11.5px}.spq-k i.ok{color:var(--success)}.spq-k i.bad{color:var(--danger)}
+.spq-bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.spq-bar i{display:block;height:100%;background:var(--accent,#0f7a43)}.spq-bar.warn i{background:var(--warning)}.spq-bar.ok i{background:var(--success)}
+.spq-r{display:flex;justify-content:space-between;margin:5px 0 8px;font-size:13px;color:var(--text2)}.spq-r b{color:var(--text)}
+.spq-pt{margin:8px 0 0;font-size:12.5px;color:var(--text2)}.spq-nt{margin:8px 0 0;font-size:12.5px;background:var(--card2);border-radius:9px;padding:6px 10px}
+.spq-ls>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--border);font-size:13px}.spq-ls em{font-style:normal;font-size:12px}.spq-ls .ok{color:var(--success)}.spq-ls .warn{color:var(--warning)}.spq-ls .bad{color:var(--danger)}
+.spq-st{display:flex;gap:4px;margin-bottom:8px}.spq-st button{border:none;background:none;font-size:26px;line-height:1;color:var(--border);cursor:pointer;padding:2px}.spq-st button.on{color:#f5a623}
+.spq-ed{display:flex;gap:6px}.spq-ed input{flex:1;min-width:0;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:6px 9px;font:inherit;font-size:13px}
+.spq-lg{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}.spq-lg li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--border)}.spq-lg li span{min-width:0;overflow-wrap:anywhere}.spq-lg small{color:var(--text2);white-space:nowrap}.spq-lg b{color:#f5a623;white-space:nowrap}
+.spq-in{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.spq-in span{background:var(--card2);border-radius:99px;padding:3px 11px;font-size:12.5px;overflow-wrap:anywhere}.spq-in small{color:var(--text2)}

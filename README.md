@@ -455,6 +455,11 @@ js/
   328-offers-plus3.js # coupons min-order+bulk, subscribers add/opt-out/coupon msg, combos copy/end-date/trend
   329-ops-plus6.js # dead stock keep/write-off, words→number, PO cost update, supplier quotes, warranty serials
   330-due-plus5.js # due: installment plans, contact log
+  331-duerem-plus4.js # due reminder: queue, snooze, call sheet, results
+  332-shift-daily-plus3.js # shift: due/refund in expected cash, handover; daily summary extras, weekly/monthly
+  333-custprofile-plus3.js # customer profile: credit meter, points adjust, timeline, repeat items, extra info
+  334-staffprofile-plus2.js # staff profile: target pace, work quality, shifts, leave, review, personal details
+  335-attendance-tools-plus2.js # attendance: take-home pay, register select/blank/xlsx, team calendar
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

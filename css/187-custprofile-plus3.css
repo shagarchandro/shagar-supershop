@@ -1,0 +1,11 @@
+.cpq-x{margin-top:4px}
+.cpq-bar{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.cpq-bar i{display:block;height:100%;background:var(--success)}.cpq-bar.warn i{background:var(--warning)}.cpq-bar.bad i{background:var(--danger)}
+.cpq-cl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-top:5px;color:var(--text2)}.cpq-cl .bad{color:var(--danger);font-weight:700}.cpq-cl .warn{color:var(--warning);font-weight:700}
+.cpq-ed{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.cpq-ed input{flex:1;min-width:90px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:6px 9px;font:inherit;font-size:13px}
+.cpq-pv{display:flex;align-items:baseline;gap:8px}.cpq-pv b{font-size:26px;color:var(--accent,#0f7a43)}.cpq-pv small{color:var(--text2)}
+.cpq-lg{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}.cpq-lg li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px dashed var(--border)}.cpq-lg .ok,.cpq-tl em.ok{color:var(--success)}.cpq-lg .bad,.cpq-tl em.bad{color:var(--danger)}
+.cpq-tl{list-style:none;margin:0;padding:0 0 0 6px;border-left:2px solid var(--border)}.cpq-tl li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:6px 0 6px 12px;position:relative}
+.cpq-tl li i{position:absolute;left:-17px;top:6px;background:var(--card);font-style:normal;font-size:14px}.cpq-tl li span{flex:1;min-width:0}.cpq-tl li b{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere}.cpq-tl small{color:var(--text2);font-size:11.5px}.cpq-tl em{font-style:normal;font-size:13px;white-space:nowrap}
+.cpq-rp>div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--border);font-size:13px}.cpq-rp small{display:block;color:var(--text2);font-size:11.5px}.cpq-rp em{font-style:normal;color:var(--text2);white-space:nowrap}.cpq-rp .late em{color:var(--warning);font-weight:700}
+.cpq-wb{margin-top:8px}
+.cpq-in{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cpq-in span{background:var(--card2);border-radius:99px;padding:3px 11px;font-size:12.5px}.cpq-in small{color:var(--text2)}
