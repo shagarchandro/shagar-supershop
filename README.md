@@ -460,6 +460,9 @@ js/
   333-custprofile-plus3.js # customer profile: credit meter, points adjust, timeline, repeat items, extra info
   334-staffprofile-plus2.js # staff profile: target pace, work quality, shifts, leave, review, personal details
   335-attendance-tools-plus2.js # attendance: take-home pay, register select/blank/xlsx, team calendar
+  336-attendance-plus7.js # attendance: monthly report, bulk range+undo, rules grace/preview
+  337-bin-log-plus4.js # recycle bin keep-forever/value card; activity log capacity/archive/digest/print
+  338-myprofile-plus7.js # storefront profile rewards tab, due card, delivery prefs
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
