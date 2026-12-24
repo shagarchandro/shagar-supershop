@@ -463,9 +463,15 @@ js/
   336-attendance-plus7.js # attendance: monthly report, bulk range+undo, rules grace/preview
   337-bin-log-plus4.js # recycle bin keep-forever/value card; activity log capacity/archive/digest/print
   338-myprofile-plus7.js # storefront profile rewards tab, due card, delivery prefs
+  339-sidebar-plus5.js # admin sidebar rail tooltips, Esc close, scroll lock
+  340-myprofile-plus8.js # storefront profile member card QR, insights, tier ladder
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
 ## ডেভেলপার টুল (dev-tools/)
 - `python3 dev-tools/audit.py` — সব inline হ্যান্ডলারের ফাংশন আছে কি না ও ৫৬টি পেজ খুলে JS error আছে কি না যাচাই (আগে `python3 -m http.server 8799` চালান)।
 - `bash dev-tools/lint-undef.sh` — কোথাও অজানা ফাংশন/ভেরিয়েবল ডাকা হচ্ছে কি না ধরে (ESLint no-undef)।
+
+## দ্রুত লোডের জন্য প্রোডাকশন বিল্ড
+`NODE_PATH=<node_modules> python3 dev-tools/build.py dist` (দরকার: `npm i terser clean-css`)
+৩৩৭ JS + ১৯৪ CSS ফাইল মিনিফাই করে ২টা ফাইলে (`app.<hash>.js/css`) বান্ডেল করে এবং `dist/` এ ডেপ্লয়যোগ্য সাইট (index.html, sw.js সহ) বানায়। সোর্স ফাইল অপরিবর্তিত থাকে; ডেপ্লয় করুন `dist/` এর ভেতরের ফাইল।
