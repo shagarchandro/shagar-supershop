@@ -465,6 +465,9 @@ js/
   338-myprofile-plus7.js # storefront profile rewards tab, due card, delivery prefs
   339-sidebar-plus5.js # admin sidebar rail tooltips, Esc close, scroll lock
   340-myprofile-plus8.js # storefront profile member card QR, insights, tier ladder
+  341-myprofile-plus9.js # storefront profile activity card
+  342-pos-member-qr.js # POS member QR scan
+  343-pass-hash.js # owner/staff password hashing (+ migration)
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

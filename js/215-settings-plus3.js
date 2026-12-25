@@ -47,8 +47,8 @@
   function checks(){
     const s=DB.settings||{},last=localStorage.getItem('ss_last_backup'),days=last?Math.floor((Date.now()-new Date(last).getTime())/864e5):null;
     return [
-      {id:'dp',w:3,ok:DB.adminPass!=='admin123',t:L('ডিফল্ট পাসওয়ার্ড বদলানো হয়েছে','Default password changed'),go:'setPass',b:L('বদলান','Change')},
-      {id:'pw',w:2,ok:strength(DB.adminPass)>=3,t:L('পাসওয়ার্ড যথেষ্ট শক্ত','Password is strong enough'),go:'setPass',b:L('শক্ত করুন','Strengthen')},
+      {id:'dp',w:3,ok:!_phIsDefault(),t:L('ডিফল্ট পাসওয়ার্ড বদলানো হয়েছে','Default password changed'),go:'setPass',b:L('বদলান','Change')},
+      {id:'pw',w:2,ok:strength(_phStrengthStr())>=3,t:L('পাসওয়ার্ড যথেষ্ট শক্ত','Password is strong enough'),go:'setPass',b:L('শক্ত করুন','Strengthen')},
       {id:'pin',w:2,ok:!!DB.voidPin,t:L('ডিলিট/রিফান্ডে PIN চালু','PIN set for delete/refund'),go:'setVoidPin',b:L('PIN দিন','Set PIN')},
       {id:'em',w:1,ok:!!DB.adminEmail,t:L('পুনরুদ্ধারের ইমেইল সেট','Recovery email set'),go:'setAdminEmail',b:L('ইমেইল দিন','Add email')},
       {id:'al',w:1,ok:(+s.autoLogoutMinutes||0)>0,t:L('অটো-লগআউট চালু','Auto-logout on'),go:'setAutoLogout',b:L('চালু করুন','Turn on')},

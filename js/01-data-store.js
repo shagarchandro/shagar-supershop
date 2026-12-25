@@ -21,7 +21,7 @@ function _storageFullWarn(){
   document.body.appendChild(el);
 }
 const load = k => JSON.parse(localStorage.getItem(k)||'null');
-const save = (k,v) => {
+var save = (k,v) => {
   try{ localStorage.setItem(k,JSON.stringify(v)); }
   catch(e){
     // স্টোরেজ ভরে গেলে চুপচাপ ব্যর্থ না হয়ে ব্যবহারকারীকে জানানো

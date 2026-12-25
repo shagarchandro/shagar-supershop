@@ -1,0 +1,11 @@
+/* v320 storefront profile activity card (mpq-) */
+.mpq-act{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 0 12px;display:flex;flex-direction:column;gap:8px}
+.mpq-t{font-size:14px}.mpq-chips{display:flex;gap:6px;flex-wrap:wrap}
+.mpq-chips span{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--border)}
+.mpq-r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;border-top:1px dashed var(--border);padding-top:7px}
+.mpq-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpq-r em{font-style:normal;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--border);white-space:nowrap}
+.mpq-r em.ok{color:#0a7d43;border-color:#0a7d4355}.mpq-r em.w{color:#c77700;border-color:#e08a0066}.mpq-r em.bad{color:#d33;border-color:#d3333366}
+.mpq-p{margin:0;font-size:12.5px;color:var(--text2)}
+.mpq-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:9px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mpq-btn:hover{border-color:var(--accent,#0f7a43)}.mpq-btn:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}

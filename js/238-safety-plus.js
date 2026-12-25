@@ -23,7 +23,7 @@
 
   /* ২) ডিফল্ট পাসওয়ার্ড বদলের তাগিদ (মালিক লগইনের পর) */
   function pwModal(){
-    if(typeof DB==='undefined'||DB.adminPass!=='admin123'||typeof currentStaff!=='undefined'&&currentStaff)return;
+    if(typeof DB==='undefined'||!_phIsDefault()||typeof currentStaff!=='undefined'&&currentStaff)return;
     try{if(sessionStorage.getItem('ss_pw_later'))return;}catch(e){}
     openModal(L('🔐 পাসওয়ার্ড বদলে নিন','🔐 Change your password'),
       `<p style="margin:0 0 10px;font-size:.92rem">${L('এখনো ডিফল্ট পাসওয়ার্ড (admin123) চালু — যে কেউ অনুমান করে ঢুকতে পারে। এখনই নতুন পাসওয়ার্ড দিন।','The default password is still active — anyone can guess it. Set a new one now.')}</p>

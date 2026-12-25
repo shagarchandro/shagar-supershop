@@ -54,7 +54,7 @@ function showAdminLogin(){
   const eye=lp.nextElementSibling;eye.textContent='👁️';eye.title='দেখান';
   $('capsWarn').hidden=true;
   // ডিফল্ট পাসওয়ার্ড চালু থাকলেই কেবল সেটি দেখানো হয়
-  $('loginHint').hidden=DB.adminPass!=='admin123';
+  $('loginHint').hidden=!_phIsDefault();
   // Reset tab
   switchLoginTab('owner');
   lo.classList.add('show');
@@ -123,7 +123,7 @@ function doLogin(){
     const validOwner=u==='admin'||u===DB.adminUser||(DB.adminEmail&&u===DB.adminEmail);
 
     // Owner login
-    if(validOwner&&p===DB.adminPass){
+    if(validOwner&&_phAdmin(p)){
       currentStaff=null;
       if(remember) localStorage.setItem('ss_remember_user',u);
       else localStorage.removeItem('ss_remember_user');
@@ -132,13 +132,13 @@ function doLogin(){
       sessionStorage.setItem('ss_admin_page',sessionStorage.getItem('ss_admin_page')||'dashboard');
       logActivity('🔐','Owner লগইন',`ব্যবহারকারী: ${u}`);
       _postLoginSuccess(DB.adminUser||'Admin','owner');
-      if(DB.adminPass==='admin123') setTimeout(()=>toast('⚠️ ডিফল্ট পাসওয়ার্ড চালু আছে — Settings থেকে বদলে নিন','warn'),1500);
+      if(_phIsDefault()) setTimeout(()=>toast('⚠️ ডিফল্ট পাসওয়ার্ড চালু আছে — Settings থেকে বদলে নিন','warn'),1500);
       return;
     }
 
     // Staff login
     const staffMatch=(DB.staff||[]).find(s=>
-      (s.username===u||s.phone===u)&&s.password===p&&s.active!==false
+      (s.username===u||s.phone===u)&&_phStaff(s,p)&&s.active!==false
     );
     if(staffMatch){
       currentStaff=staffMatch;
