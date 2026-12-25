@@ -468,6 +468,8 @@ js/
   341-myprofile-plus9.js # storefront profile activity card
   342-pos-member-qr.js # POS member QR scan
   343-pass-hash.js # owner/staff password hashing (+ migration)
+  344-data-integrity.js # data integrity check + daily alert
+  345-cloud-sync.js # optional Supabase cloud sync
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

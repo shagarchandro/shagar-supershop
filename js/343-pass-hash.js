@@ -51,6 +51,12 @@
     try{var m=JSON.parse(localStorage.getItem('ss_admin_meta')||'null');if(m&&m.h===s)return m.m;}catch(e){}
     return 'Aa1!Aa1!Aa1!'; // unknown (restored from backup) – do not nag
   };
+  window._phPin=function(e){
+    var s=DB.voidPin;if(!s)return false;
+    if(isHash(s))return verify(s,e);
+    if(e===s){try{save(KEYS.voidPin,e);}catch(x){}return true;}
+    return false;
+  };
   /* ---- staff ---- */
   window._phStaff=function(u,p){
     if(u.pwHash)return verify(u.pwHash,p);
@@ -66,6 +72,8 @@
     try{
       if(key===KEYS.adminPass&&typeof val==='string'&&val&&!isHash(val)){
         var h=make(val);setMeta(val,h);DB.adminPass=h;val=h;
+      }else if(key===KEYS.voidPin&&typeof val==='string'&&val&&!isHash(val)){
+        var hp=make(val);DB.voidPin=hp;val=hp;
       }else if(key===KEYS.staff&&Array.isArray(val)){
         val.forEach(function(s){if(s&&s.password){s.pwHash=make(String(s.password));delete s.password;}});
       }else if(key===KEYS.custUsers&&Array.isArray(val)&&typeof _auSetPass==='function'){
@@ -79,6 +87,7 @@
   function migrate(){
     try{
       if(!isHash(DB.adminPass))save(KEYS.adminPass,DB.adminPass);
+      if(DB.voidPin&&!isHash(DB.voidPin))save(KEYS.voidPin,DB.voidPin);
       if((DB.staff||[]).some(function(s){return s&&s.password;}))save(KEYS.staff,DB.staff);
       if((DB.custUsers||[]).some(function(u){return u&&u.password;}))save(KEYS.custUsers,DB.custUsers);
     }catch(e){console.error(e);}

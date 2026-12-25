@@ -20,6 +20,17 @@
       closeSidebar();
     }
   });
+  // pinned/recent chips are rebuilt from the item's text, which is empty once the emoji became an SVG -> copy the SVG icon
+  var fixT=null;
+  function fixChips(){
+    document.querySelectorAll('#sidebar .sbp-c .icon:empty').forEach(function(ic){
+      var id=ic.parentElement&&ic.parentElement.dataset.pid;if(!id)return;
+      var src=Array.prototype.find.call(document.querySelectorAll('#sidebar .sidebar-item:not(.sbp-c)'),function(x){return (x.getAttribute('onclick')||'').indexOf("'"+id+"'")>-1;});
+      var si=src&&src.querySelector('.icon');if(si&&si.innerHTML)ic.innerHTML=si.innerHTML;
+    });
+  }
+  try{var sb=document.getElementById('sidebar');if(sb)new MutationObserver(function(){clearTimeout(fixT);fixT=setTimeout(fixChips,60);}).observe(sb,{childList:true,subtree:true});}catch(e){}
+  fixChips();
   tips();
   var o=window.showPage;
   if(typeof o==='function')window.showPage=function(){var r=o.apply(this,arguments);try{setTimeout(tips,0);}catch(e){}return r;};

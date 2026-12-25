@@ -125,7 +125,7 @@ function confirmWithPin(msg,cb){
 }
 function runPinConfirm(){
   const entered=($('pinConfirmInput')||{value:''}).value.trim();
-  if(entered!==DB.voidPin){
+  if(!_phPin(entered)){
     const err=$('pinConfirmErr');if(err) err.style.display='block';
     const pi=$('pinConfirmInput');
     if(pi){pi.value='';pi.classList.remove('shake');void pi.offsetWidth;pi.classList.add('shake');pi.focus();}

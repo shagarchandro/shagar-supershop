@@ -1,0 +1,11 @@
+/* v322 data integrity card (dic-) */
+.dic-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.dic-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dic-s{font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;border:1px solid var(--border)}
+.dic-s.ok{color:var(--success,#0a7d43);border-color:#0a7d4355}.dic-s.bad{color:var(--danger,#d33);border-color:#d3333355}
+.dic-r{border-top:1px dashed var(--border);padding-top:9px;display:flex;flex-direction:column;gap:4px}
+.dic-rt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;flex-wrap:wrap}
+.dic-rt em{font-style:normal;font-weight:800;color:var(--danger,#d33);margin-left:4px}
+.dic-r small,.dic-card>small{color:var(--text2);font-size:12px;line-height:1.5;word-break:break-word}
+.dic-b{align-self:flex-start;border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:10px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.dic-b:hover{border-color:var(--accent,#0f7a43)}.dic-b:focus-visible{outline:2px solid var(--accent,#0f7a43);outline-offset:2px}

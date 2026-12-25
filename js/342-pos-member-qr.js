@@ -36,3 +36,14 @@
     return o.apply(this,arguments);
   };
 })();
+// POS: dedicated "member card" scan button next to the product scanner
+(function(){
+  function add(){
+    var b=document.getElementById('scannerBtn');if(!b||document.getElementById('memberScanBtn'))return;
+    var m=document.createElement('button');m.className='pos-scanner-btn';m.id='memberScanBtn';m.type='button';
+    m.title=window.LANG==='en'?'Scan member card':'মেম্বার কার্ড স্ক্যান';m.setAttribute('aria-label',m.title);m.textContent='💳';
+    m.onclick=function(){toast(window.LANG==='en'?'Point the camera at the customer\'s member QR':'কাস্টমারের মেম্বার QR ক্যামেরার সামনে ধরুন','info');if(typeof openScanner==='function')openScanner();};
+    b.after(m);
+  }
+  add();
+})();

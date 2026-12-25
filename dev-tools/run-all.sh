@@ -10,4 +10,11 @@ for t in dev-tools/tests/t3*.py; do
     echo "FAIL $t"; echo "$out" | grep -E "Traceback|Error|errs|ovf" | head -3; fail=1
   else echo "PASS $t"; fi
 done
+# smoke: every page loads without JS errors (desktop/mobile/EN) + no horizontal overflow at 320/390
+out=$(timeout 200 python3 dev-tools/tests/smoke-pages.py 2>&1)
+if echo "$out" | grep -E "issues \[.+\]|errors \[.+\]" >/dev/null; then echo "FAIL smoke-pages"; fail=1; else echo "PASS smoke-pages"; fi
+for v in 320x640 390x800; do
+  out=$(timeout 200 python3 dev-tools/tests/smoke-responsive.py $v 2>&1)
+  if echo "$out" | grep -q "bad=0"; then echo "PASS smoke-responsive $v"; else echo "FAIL smoke-responsive $v"; echo "$out" | grep "bad=" ; fail=1; fi
+done
 exit $fail

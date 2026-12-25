@@ -183,7 +183,7 @@ window.runPinConfirm=function(){
     return;
   }
   const entered=($('pinConfirmInput')||{value:''}).value.trim();
-  if(entered!==DB.voidPin){
+  if(!_phPin(entered)){
     const locked=recordPinFailure();
     const err=$('pinConfirmErr');
     if(err){

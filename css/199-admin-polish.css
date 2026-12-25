@@ -1,0 +1,11 @@
+/* v323 admin polish: product table price wrap, profit waterfall, segmented tabs */
+#productsBody td.pp-edit{white-space:nowrap}
+#productsBody td.pp-edit br+span{display:inline-block}
+.pf5-wf{grid-template-columns:minmax(70px,130px) minmax(0,1fr) auto}
+.pf5-wf>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.pf5-wf{grid-template-columns:minmax(60px,96px) minmax(0,1fr) auto;gap:8px}}
+@media(max-width:560px){
+  .sr-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .sr-tabs::-webkit-scrollbar{display:none}
+  .sr-tabs button{flex:1 0 auto;padding:9px 16px;font-size:13.5px;white-space:nowrap}
+}
