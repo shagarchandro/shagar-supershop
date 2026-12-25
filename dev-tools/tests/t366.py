@@ -1,0 +1,48 @@
+exec(open('dev-tools/tests/aud3.py').read().split('with sync_playwright')[0])
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    ctx=b.new_context(viewport={'width':1366,'height':800},service_workers='block',accept_downloads=True);pg=ctx.new_page()
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto('http://localhost:8799/index.html');pg.wait_for_timeout(2500);login(pg)
+    # settings page
+    pg.evaluate("showPage('paycenter',document.querySelector('[data-page=paycenter]'))") if False else pg.evaluate("asOpen?asOpen('paycenter'):0") if False else None
+    pg.evaluate("(()=>{const el=document.querySelector('[data-as=paycenter],[data-page=paycenter]');showPage('paycenter',el)})()");pg.wait_for_timeout(800)
+    print('R: page',pg.evaluate("!!document.getElementById('pcxbKash')"))
+    pg.fill('#pcxbKash','123');pg.evaluate("pcxSave()");print('R: bad-num-kept-form',pg.evaluate("!!document.getElementById('pcxbKash')"),pg.evaluate("JSON.parse(localStorage.getItem('ss_pay_cfg')||'{}').bKash||''")=='')
+    pg.fill('#pcxbKash','01811223344');pg.fill('#pcxWait','45');pg.evaluate("pcxSave()");pg.wait_for_timeout(500)
+    print('R: saved',pg.evaluate("localStorage.getItem('ss_pay_cfg')"))
+    pg.screenshot(path='/tmp/pc1.png')
+    # POS manual flow
+    pg.evaluate("showPage('pos',document.querySelector('[data-page=pos]'))");pg.wait_for_timeout(600)
+    pg.evaluate("localStorage.removeItem('ss_pay_flow');addToPOS(DB.products.find(p=>p.stock>3).id)");pg.wait_for_timeout(200)
+    pg.click(".pay-method-btn[onclick*=\"'bKash'\"]");n=pg.evaluate("DB.sales.length")
+    pg.evaluate("generateBillNoPrint()");pg.wait_for_timeout(500)
+    pg.click('#pyqT2');pg.wait_for_timeout(400)
+    print('R: qr',pg.evaluate("!!document.querySelector('.pyq-mno img')"),pg.inner_text('.pyq-mno b'))
+    pg.screenshot(path='/tmp/pc2.png')
+    pg.fill('#pyqTrx','abc');pg.click('#pyqNext');print('R: trx-short',pg.inner_text('#pyqErr')[:25])
+    pg.fill('#pyqTrx','9a8b7c6d5e');pg.click('#pyqNext');pg.wait_for_timeout(2600)
+    print('R: success',pg.evaluate("!!document.querySelector('.pyq-tick')"),pg.evaluate("document.querySelectorAll('.pyq-acts button').length"))
+    pg.screenshot(path='/tmp/pc3.png')
+    pg.click('#pyqA1');pg.wait_for_timeout(300);print('R: still-open-after-copy',pg.evaluate("!!document.getElementById('pyqOv')"))
+    pg.click('#pyqGo');pg.wait_for_timeout(600)
+    s=pg.evaluate("DB.sales[0]");print('R: sale',pg.evaluate("DB.sales.length")==n+1,s.get('payTrx'),s.get('payManual'),s.get('payRef'),s.get('payBrand'))
+    # duplicate TrxID rejected
+    pg.evaluate("addToPOS(DB.products.find(p=>p.stock>3).id)");pg.wait_for_timeout(200)
+    pg.click(".pay-method-btn[onclick*=\"'bKash'\"]");pg.evaluate("generateBillNoPrint()");pg.wait_for_timeout(500)
+    pg.click('#pyqT2');pg.fill('#pyqTrx','9A8B7C6D5E');pg.click('#pyqNext');print('R: dup',pg.inner_text('#pyqErr')[:30])
+    pg.keyboard.press('Escape')
+    # wait countdown uses cfg
+    pg.evaluate("generateBillNoPrint()");pg.wait_for_timeout(400);pg.fill('#pyqPh','01712345678');pg.click('#pyqNext');pg.wait_for_timeout(300)
+    print('R: wait45',pg.inner_text('#pyqCd'));pg.keyboard.press('Escape')
+    # log page
+    pg.evaluate("(()=>{const el=document.querySelector('[data-as=paycenter],[data-page=paycenter]');showPage('paycenter',el)})()");pg.wait_for_timeout(800)
+    print('R: log-rows',pg.evaluate("document.querySelectorAll('.pcx-t tbody tr').length"),pg.evaluate("document.querySelector('.pcx-stats b').textContent"))
+    pg.fill('#pcxQ','zzzz');pg.wait_for_timeout(400);print('R: search-empty',pg.evaluate("!!document.querySelector('.pcx-empty')"))
+    pg.fill('#pcxQ','');pg.wait_for_timeout(400)
+    with pg.expect_download(timeout=5000) as d: pg.evaluate("pcxExport()")
+    print('R: csv',d.value.suggested_filename)
+    pg.screenshot(path='/tmp/pc4.png')
+    print('R: errs',errs)
+    b.close()

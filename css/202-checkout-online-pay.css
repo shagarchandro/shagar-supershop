@@ -1,0 +1,57 @@
+/* v325 — storefront checkout payment choice + order success (ckq-) */
+.ckq-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ckq-seg label{position:relative;cursor:pointer;display:block}
+.ckq-seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ckq-seg span{display:flex;flex-direction:column;gap:2px;height:100%;padding:10px;border:1.5px solid var(--border);border-radius:12px;background:var(--card2);transition:.18s}
+.ckq-seg b{font-size:12.5px;color:var(--text)}.ckq-seg small{font-size:10.5px;color:var(--text2)}
+.ckq-seg input:checked+span{border-color:var(--leaf,#0a7d43);background:color-mix(in srgb,var(--leaf,#0a7d43) 11%,var(--card2));box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf,#0a7d43) 14%,transparent)}
+.ckq-seg input:focus-visible+span{outline:3px solid var(--leaf,#0a7d43);outline-offset:1px}
+.ckq-on[hidden]{display:none}
+.ckq-on{animation:ckqIn .3s ease}
+@keyframes ckqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ckq-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ckq-t{position:relative;cursor:pointer;display:block}
+.ckq-t input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ckq-t span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1.5px solid var(--border);border-radius:12px;background:var(--card2);font-size:11px;transition:.18s}
+.ckq-t i{font-style:normal;font-size:18px}.ckq-t b{font-size:11px;color:var(--text)}
+.ckq-t input:checked+span{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,var(--card2));transform:translateY(-2px);box-shadow:0 4px 12px color-mix(in srgb,var(--pc) 28%,transparent)}
+.ckq-t input:focus-visible+span{outline:3px solid var(--pc);outline-offset:1px}
+.ckq-anim{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);background:color-mix(in srgb,var(--pc) 8%,var(--card2))}
+.ckq-anim b{display:block;font-size:12px;color:var(--text)}.ckq-anim small{font-size:10.5px;color:var(--text2);line-height:1.4;display:block}
+.ckq-ico{position:relative;width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--pc);color:#fff;font-size:18px}
+.ckq-ico i{position:absolute;inset:0;border-radius:10px;border:2px solid var(--pc);opacity:0;animation:pyqRing 1.8s infinite}.ckq-ico i+i{animation-delay:.9s}
+.ckq-ico.card span{animation:pyqSwipe 1.8s ease-in-out infinite}.ckq-ico.wal span{animation:pyqBuzz 1.8s ease-in-out infinite}
+@media(max-width:340px){.ckq-tiles{grid-template-columns:repeat(2,1fr)}}
+/* success */
+#orderSuccess .success-box.ckq-box{max-width:440px;max-height:94dvh;overflow:auto;padding:26px 20px 18px;text-align:center;scrollbar-width:thin;overscroll-behavior:contain;animation:pyqUp .4s cubic-bezier(.2,1.2,.4,1)}
+.ckq-box h2{font-size:21px;margin:4px 0 2px;color:var(--text)}
+.ckq-sub{font-size:12.5px;color:var(--text2);margin:0 0 14px}
+.ckq-ok{position:relative;width:76px;height:76px;margin:0 auto 6px;font-size:0}
+.ckq-ok svg{width:76px;height:76px}
+.ckq-ok circle{fill:color-mix(in srgb,var(--success,#1a9d5a) 12%,transparent);stroke:var(--success,#1a9d5a);stroke-width:3;stroke-dasharray:152;stroke-dashoffset:152;animation:pyqDraw .6s ease forwards}
+.ckq-ok path{fill:none;stroke:var(--success,#1a9d5a);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:pyqDraw .4s .5s ease forwards}
+.ckq-conf i{position:absolute;left:50%;top:50%;width:7px;height:11px;border-radius:2px;opacity:0;animation:pyqConf 1.2s .5s ease-out forwards}
+.ckq-conf i:nth-child(1){background:#f6c343;--x:-90px;--y:-50px}.ckq-conf i:nth-child(2){background:#e2136e;--x:90px;--y:-55px}
+.ckq-conf i:nth-child(3){background:#2563eb;--x:-60px;--y:-70px}.ckq-conf i:nth-child(4){background:#1a9d5a;--x:55px;--y:-70px}
+.ckq-conf i:nth-child(5){background:#f6921e;--x:-110px;--y:-10px}.ckq-conf i:nth-child(6){background:#8c3494;--x:110px;--y:-15px}
+#orderSuccessInfo{text-align:left}
+.ckq-pay{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-bottom:10px}
+.ckq-pay i{font-style:normal;font-size:22px}.ckq-pay b{display:block;font-size:13.5px}.ckq-pay small{font-size:12px;color:var(--text2)}
+.ckq-pay.paid{background:color-mix(in srgb,var(--success,#1a9d5a) 12%,var(--card2));border:1px solid color-mix(in srgb,var(--success,#1a9d5a) 40%,transparent)}
+.ckq-pay.paid b{color:var(--success,#1a9d5a)}
+.ckq-pay.cod{background:color-mix(in srgb,var(--warning,#e0a100) 13%,var(--card2));border:1px solid color-mix(in srgb,var(--warning,#e0a100) 45%,transparent)}
+.ckq-id{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dashed var(--border)}
+.ckq-id span{font-size:12px;color:var(--text2)}.ckq-id b{margin-left:auto;font-size:14px;letter-spacing:.3px}
+.ckq-id button{border:1px solid var(--border);background:var(--card2);border-radius:8px;padding:4px 7px;cursor:pointer;font-size:13px}
+.ckq-items{list-style:none;margin:6px 0;padding:0;max-height:132px;overflow:auto}
+.ckq-items li{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;font-size:12.5px;border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.ckq-items small{color:var(--text2)}
+.ckq-tot{padding:4px 0 6px}
+.ckq-r{display:flex;justify-content:space-between;padding:3px 2px;font-size:12.5px;color:var(--text2)}.ckq-r b{color:var(--text);font-weight:600}
+.ckq-r.big{margin-top:4px;padding-top:8px;border-top:1px solid var(--border);font-size:15px;color:var(--text)}.ckq-r.big b{font-size:17px;color:var(--accent,#0f7a43);font-weight:800}
+.ckq-del{display:grid;gap:5px;padding:8px 10px;border-radius:10px;background:var(--card2);font-size:12px}
+.ckq-del div{display:flex;gap:8px;align-items:flex-start}.ckq-del i{font-style:normal}
+.ckq-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ckq-btns .btn{flex:1 1 auto;justify-content:center}.ckq-btns .btn-full{flex-basis:100%}
+@media (prefers-reduced-motion:reduce){.ckq-on,.ckq-box,.ckq-ico *,.ckq-ok *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.chk-pay[hidden]{display:none}

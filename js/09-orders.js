@@ -173,7 +173,7 @@ function viewOrder(id){
     ${o.address?`<div class="order-detail-row"><span>ঠিকানা</span><span data-no-i18n>${_esc(o.address)}</span></div>`:''}
     ${o.area?`<div class="order-detail-row"><span>এলাকা</span><span data-no-i18n>${_esc(o.area)}</span></div>`:''}
     ${o.slot?`<div class="order-detail-row"><span>ডেলিভারির সময়</span><span>${_esc(o.slot)}</span></div>`:''}
-    ${o.payMethod?`<div class="order-detail-row"><span>পেমেন্ট পদ্ধতি</span><span>${_esc(payLabel(o.payMethod))}</span></div>`:''}
+    ${o.payMethod?`<div class="order-detail-row"><span>পেমেন্ট পদ্ধতি</span><span>${_esc(payLabel(o.payMethod))}</span></div>`:''}${o.cashFor?`<div class="order-detail-row"><span>গ্রাহক দেবেন (খুচরা)</span><span data-no-i18n>${fmt(o.cashFor)} → ফেরত ${fmt(o.cashFor-o.total)}</span></div>`:''}${o.eta?`<div class="order-detail-row"><span>আনুমানিক পৌঁছানো</span><span data-no-i18n>${_esc(o.eta)}</span></div>`:''}${o.payTrx?`<div class="order-detail-row"><span>পেমেন্ট রেফারেন্স</span><span data-no-i18n>${_esc(o.payTrx)} · ${_esc(o.payRef||'')}</span></div>`:''}
     ${o.note?`<div class="order-detail-row"><span>নোট</span><span data-no-i18n>${_esc(o.note)}</span></div>`:''}
     ${o.type==='online'?`<div class="track-box" style="border-top:0">${trackerHtml(o)}</div>`:''}
     <div style="margin:14px 0 8px;font-size:13px;color:var(--text2);font-weight:600;border-top:1px solid var(--border);padding-top:12px">🛍️ পণ্য তালিকা</div>

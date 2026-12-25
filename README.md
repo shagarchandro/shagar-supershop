@@ -471,6 +471,9 @@ js/
   344-data-integrity.js # data integrity check + daily alert
   345-cloud-sync.js # optional Supabase cloud sync
   346-pos-online-pay.js # POS online payment: animation, card/wallet, PIN pad, success alert
+  347-checkout-online-pay.js # storefront: COD vs online pay at checkout, new order-success screen
+  348-pay-center.js # admin: online payment log, shop wallet numbers, CSV
+  349-checkout-plus.js # storefront: ETA, change-due, remembered choice, share/help on success
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

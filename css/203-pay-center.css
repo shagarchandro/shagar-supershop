@@ -1,0 +1,51 @@
+/* v327 — admin online payments page (pcx-) + POS flow extras */
+.pcx-wrap{display:grid;gap:12px;max-width:920px}
+.pcx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pcx-stats div{padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.pcx-stats small,.pcx-stats em{color:var(--text2);font-size:11.5px;font-style:normal}.pcx-stats b{font-size:20px;color:var(--accent,#0f7a43)}
+.pcx-card{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.pcx-card>b{font-size:14px}.pcx-p{color:var(--text2);font-size:12px;margin:6px 0}
+.pcx-bar{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;margin-top:8px;font-size:12.5px}
+.pcx-bar i{height:9px;border-radius:5px;background:var(--card2);overflow:hidden}.pcx-bar b{display:block;height:100%;background:var(--accent,#0f7a43);border-radius:5px}
+.pcx-bar em{font-style:normal;font-weight:700;min-width:64px;text-align:right}
+.pcx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.pcx-grid label,.pcx-f input,.pcx-f select{font-size:12px}.pcx-grid label{display:flex;flex-direction:column;gap:3px;color:var(--text2);font-weight:600}
+.pcx-card input,.pcx-card select{padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card2);color:var(--text);font-size:13px;min-width:0}
+.pcx-chk{display:flex;align-items:center;gap:7px;font-size:12.5px;margin:4px 0 10px}
+.pcx-b{padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer}
+.pcx-b.pri{background:var(--accent,#0f7a43);border-color:var(--accent,#0f7a43);color:#fff}
+.pcx-bar2{display:flex;justify-content:space-between;align-items:center}
+.pcx-f{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pcx-f input{flex:1 1 160px}
+.pcx-tw{overflow:auto;border:1px solid var(--border);border-radius:10px}
+.pcx-t{width:100%;border-collapse:collapse;font-size:12.5px}.pcx-t th{background:var(--card2);padding:8px;text-align:left;font-size:11.5px;color:var(--text2)}
+.pcx-t td{padding:8px;border-top:1px solid var(--border);vertical-align:top}.pcx-t small{display:block;color:var(--text2);font-size:10.5px}
+.pcx-t .r{text-align:right;white-space:nowrap;font-weight:700}
+.pcx-tag{font-style:normal;font-size:9.5px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--warning,#e0a100) 20%,transparent)}
+.pcx-empty{text-align:center;padding:26px;color:var(--text2)}
+@media(max-width:560px){.pcx-stats{grid-template-columns:1fr}.pcx-stats b{font-size:18px}}
+/* POS flow: manual (shop number) mode + success actions */
+.pyq-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.pyq-tabs button{padding:8px 6px;border-radius:10px;border:1.5px solid var(--border);background:var(--card2,#f4f4f4);color:var(--text2);font-size:11.5px;font-weight:600;cursor:pointer}
+.pyq-tabs button.on{border-color:var(--pc);color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,var(--card2,#f4f4f4))}
+.pyq-mno{display:flex;align-items:center;gap:12px;margin:6px 0;padding:10px;border:1px dashed var(--pc);border-radius:12px;background:color-mix(in srgb,var(--pc) 6%,transparent)}
+.pyq-mno img{border-radius:8px;background:#fff;padding:4px;flex:none}
+.pyq-mno div{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left}.pyq-mno small{color:var(--text2);font-size:11px}
+.pyq-mno b{font-size:17px;letter-spacing:.5px;color:var(--text)}
+.pyq-mno button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:3px 9px;font-size:11px;cursor:pointer}
+.pyq-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.pyq-acts button{padding:8px 2px;border-radius:10px;border:1px solid var(--border);background:var(--card2,#f4f4f4);color:var(--text);font-size:11.5px;font-weight:600;cursor:pointer}
+.pyq-auto i{animation-duration:6s!important}
+.pcx-wrap>*{min-width:0}.pcx-wrap{width:100%;box-sizing:border-box}
+
+.pcx-warn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;font-size:12.5px;background:color-mix(in srgb,var(--warning,#e0a100) 14%,var(--card));border:1px solid color-mix(in srgb,var(--warning,#e0a100) 45%,transparent)}
+.pcx-t .c{width:34px;text-align:center}.pcx-rf td{opacity:.6}.pcx-rf td:nth-child(5){text-decoration:line-through}
+.pcx-rfl{color:var(--danger,#d33);font-weight:600;text-decoration:none;display:block}
+/* POS flow polish: tinted header + bottom sheet on phones */
+.pyq-hd{margin:-18px -18px 8px;padding:16px 18px 6px;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,transparent),transparent);border-radius:13px 13px 0 0}
+.pyq-amt{font-variant-numeric:tabular-nums}
+@media (max-width:520px){
+  .pyq-ov{align-items:flex-end;padding:0}
+  .pyq-box{width:100%;max-height:94dvh;border-radius:22px 22px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom));animation:pyqSheet .32s cubic-bezier(.2,.9,.3,1)}
+  .pyq-hd{border-radius:17px 17px 0 0}
+}
+@keyframes pyqSheet{from{transform:translateY(100%)}to{transform:none}}

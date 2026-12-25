@@ -48,6 +48,7 @@ function buildReceipt(sale){
   ${(DB.settings.currency||'৳')==='৳'?`<div class="rc-words">${takaInWords(sale.total)}</div>`:''}
   <div class="rc-dash"></div>
   ${row('পেমেন্ট',_esc(payName))}
+  ${sale.payTrx?row('TrxID',_esc(sale.payTrx)):''}
   ${split?`${sale.splitCash>0?row('নগদ',fmt(sale.splitCash)):''}${sale.splitMobile>0?row('মোবাইল ব্যাংকিং',fmt(sale.splitMobile)):''}`:''}
   ${due>0?`${row('জমা দিয়েছেন',fmt(sale.paidAmount||0))}<div class="rc-due"><span>বাকি আছে</span><b>${fmt(due)}</b></div>`:''}
   <div class="rc-state ${st.tone}">${_esc(st.text)}</div>
@@ -277,7 +278,7 @@ footer .ft-contact{display:block;margin-top:6px;font-size:11.5px;color:#3c5246}
     ${cur==='৳'?`<div class="words"><span>কথায়</span>${takaInWords(total)}</div>`:''}
     <div class="extra"><p><span>পণ্যের ধরন</span> ${items.length.toLocaleString('bn-BD')}</p><p><span>মোট পরিমাণ</span> ${items.reduce((n,i)=>n+(+i.qty||0),0).toLocaleString('bn-BD')}</p>
       ${split?`${sale.splitCash>0?line('নগদ',cur+(+sale.splitCash).toFixed(2)):''}${sale.splitMobile>0?line('মোবাইল ব্যাংকিং',cur+(+sale.splitMobile).toFixed(2)):''}`:''}
-      ${line('কুপন',sale.couponCode)}${sale.slot?`<p><span>ডেলিভারির সময়</span> <span>${_esc(sale.slot)}</span></p>`:''}${sale.payMethod?`<p><span>পেমেন্ট</span> <span>${_esc(payLabel(sale.payMethod))}</span></p>`:''}${line('নোট',sale.note)}</div>
+      ${line('কুপন',sale.couponCode)}${line('পেমেন্ট রেফারেন্স',sale.payTrx)}${sale.slot?`<p><span>ডেলিভারির সময়</span> <span>${_esc(sale.slot)}</span></p>`:''}${sale.payMethod?`<p><span>পেমেন্ট</span> <span>${_esc(payLabel(sale.payMethod))}</span></p>`:''}${line('নোট',sale.note)}</div>
     ${due>0&&history.length?`<div class="extra"><h3>জমার হিসাব</h3>${history.slice(-5).map(h=>`<p><span>${new Date(h.time).toLocaleDateString('bn-BD')}</span> ${money(h.amount)}</p>`).join('')}</div>`:''}
   </div>
   <div class="totals">
