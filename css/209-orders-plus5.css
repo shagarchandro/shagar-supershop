@@ -1,0 +1,16 @@
+/* v336 — admin orders (oq-) */
+.oq-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.oq-pay{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;font-weight:700;font-size:13px}
+.oq-pay.ok{background:color-mix(in srgb,var(--success) 12%,transparent);color:var(--success)}
+.oq-pay.due{background:color-mix(in srgb,var(--warning) 14%,transparent);color:var(--warning)}
+.oq-h{margin:14px 0 6px;font-size:12.5px;font-weight:700;color:var(--text2)}
+.oq-chips{display:flex;flex-wrap:wrap;gap:6px}
+.oq-chips button{padding:5px 11px;border-radius:99px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:12px;font-family:inherit;cursor:pointer}
+.oq-chips button:hover,.oq-chips button:focus-visible{border-color:var(--accent);outline:none}
+.oq-chips button.on{background:var(--danger);border-color:var(--danger);color:#fff}
+.oq-nin{display:flex;gap:6px}.oq-nin input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-family:inherit}
+.oq-n{position:relative;margin-top:6px;padding:8px 28px 8px 10px;border-radius:10px;background:var(--card2);font-size:13px;display:flex;flex-direction:column;gap:2px;word-break:break-word}
+.oq-n small{color:var(--text2);font-size:11px}
+.oq-n i{position:absolute;top:6px;right:9px;cursor:pointer;font-style:normal;color:var(--text2);font-size:16px;line-height:1}.oq-n i:hover{color:var(--danger)}
+.oq-late{display:block;width:100%;text-align:left;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--warning) 45%,transparent);background:color-mix(in srgb,var(--warning) 12%,transparent);color:var(--text);font:600 13px inherit;font-family:inherit;cursor:pointer}
+.oq-late:hover{background:color-mix(in srgb,var(--warning) 20%,transparent)}

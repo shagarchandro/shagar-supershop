@@ -1,0 +1,35 @@
+exec(open('dev-tools/tests/aud3.py').read().split('with sync_playwright')[0])
+from playwright.sync_api import sync_playwright
+import sys
+ok=True
+def chk(n,c):
+    global ok;print(('PASS ' if c else 'FAIL ')+n);ok=ok and bool(c)
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    for w,h in((1366,900),(390,850)):
+        pg=b.new_context(viewport={'width':w,'height':h},service_workers='block').new_page()
+        errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:d.accept())
+        pg.goto('http://localhost:8799/index.html');pg.wait_for_timeout(2500);login(pg)
+        pg.evaluate("showPage('products',document.querySelector('[data-page=products]'))");pg.wait_for_timeout(1500)
+        chk(f'{w} bar',pg.locator('#pqBar .pq-chip').count()>=2)
+        n0=pg.evaluate("DB.products.length")
+        pg.evaluate("pqQuick()");pg.wait_for_timeout(300)
+        pg.fill('#pqN','টেস্ট দ্রুত পণ্য');pg.keyboard.press('Enter');pg.fill('#pqP','55');pg.keyboard.press('Enter');pg.fill('#pqC','40');pg.keyboard.press('Enter');pg.fill('#pqS','12');pg.keyboard.press('Enter');pg.wait_for_timeout(400)
+        chk(f'{w} quick add',pg.evaluate("DB.products.length")==n0+1 and pg.evaluate("DB.products.at(-1).price")==55 and pg.evaluate("document.activeElement.id")=='pqN')
+        pg.evaluate("closeModal()");pg.wait_for_timeout(300)
+        pid=pg.evaluate("DB.products.at(-1).id")
+        vis0=pg.evaluate("shopProducts().some(p=>p.id=='%s')"%pid)
+        pg.evaluate("pqToggleOnline('%s')"%pid);pg.wait_for_timeout(300)
+        chk(f'{w} hidden from shop',vis0 and not pg.evaluate("shopProducts().some(p=>p.id=='%s')"%pid) and pg.evaluate("DB.products.at(-1).hideOnline")==True)
+        chk(f'{w} still in POS list',pg.evaluate("DB.products.some(p=>p.id=='%s'&&p.active!==false)"%pid))
+        pg.evaluate("document.querySelectorAll('.toast').forEach(e=>e.remove())")
+        chk(f'{w} row toggles',pg.locator('.pq-ob').count()>=3)
+        pg.evaluate("_prodSelected.add('%s');updateProductBulkBar()"%pid);pg.wait_for_timeout(100)
+        pg.click('#pqBulk button >> nth=0');pg.wait_for_timeout(300)
+        chk(f'{w} bulk show',pg.evaluate("shopProducts().some(p=>p.id=='%s')"%pid))
+        pg.evaluate("pqCenter()");pg.wait_for_timeout(300)
+        chk(f'{w} center',pg.locator('.pq-ring').count()==1 and pg.locator('.pq-it').count()==10)
+        chk(f'{w} no overflow',pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1"))
+        chk(f'{w} errs {errs}',not errs)
+        if w==1366:pg.screenshot(path='/tmp/shot338.png')
+sys.exit(0 if ok else 1)

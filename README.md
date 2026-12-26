@@ -477,6 +477,11 @@ js/
   350-checkout-plus2.js # storefront: delivery instructions, savings, live status, calendar reminder
   351-navbar-plus4.js # storefront navbar: phone name, cart total/bump, search clear, compact-on-scroll
   352-product-view-plus2.js # storefront product view: quantity bar, delivery/payment card
+  353-pos-plus6.js # POS: round-off, line notes, repeat last bill
+  354-orders-plus5.js # admin online orders: collect payment, internal notes, cancel reason, message templates, late alert
+  355-dash-plus5.js # dashboard: count-up numbers, staggered reveal, live sales feed
+  356-product-plus5.js # products: quick add, online visibility toggle, completeness center
+  357-category-plus5.js # categories: bulk price adjust + undo, bulk reorder level, custom colour
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 

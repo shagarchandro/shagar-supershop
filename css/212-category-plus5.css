@@ -1,0 +1,12 @@
+/* v339 — categories tools (cq-) */
+.cq-sec{padding:12px 0;border-top:1px solid var(--border)}.cq-sec:first-child{border-top:0;padding-top:0}
+.cq-sec h4{margin:0 0 8px;font-size:13.5px}.cq-sec h4 small{color:var(--text2);font-weight:500}
+.cq-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cq-row input,.cq-row select{padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font:inherit;font-size:14px;min-width:0}
+.cq-row input[type=number]{flex:1;min-width:110px}.cq-ck{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--text2)}.cq-ck input{min-width:0}
+.cq-prev{margin-top:8px;display:grid;gap:4px;font-size:12.5px}
+.cq-prev div{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-radius:8px;background:var(--card2)}.cq-prev div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cq-prev b{white-space:nowrap}
+.cq-prev small{color:var(--text2)}.cq-w{margin:4px 0 0;color:var(--warning,#b26a00);font-weight:600}
+.cq-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cq-sw{display:flex;gap:8px;flex-wrap:wrap}.cq-sw button{width:32px;height:32px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--border);cursor:pointer}
+.cq-sw button.on{box-shadow:0 0 0 2px var(--text)}.cq-sw .rs{width:auto;border-radius:99px;padding:0 12px;background:var(--card2);color:var(--text);font-size:12px;border:1px solid var(--border);box-shadow:none}

@@ -1,0 +1,11 @@
+/* v335 — POS: round-off, line notes, repeat last bill (pvq- additions) */
+.pvq-round{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.pvq-round span{font-size:11.5px;color:var(--text2);margin-right:2px}
+.pvq-round button{padding:4px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:600 12px inherit;font-family:inherit;cursor:pointer}
+.pvq-round button:hover,.pvq-round button:focus-visible{border-color:var(--accent);outline:none}
+.pvq-nb{cursor:pointer;margin-left:4px;opacity:.45;font-size:12px}.pvq-nb.on,.pvq-nb:hover,.pvq-nb:focus-visible{opacity:1;outline:none}
+.pvq-note{font-size:11px;color:var(--warning,#b26a00);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvq-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pvq-chips button{padding:5px 11px;border-radius:99px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:12px;font-family:inherit;cursor:pointer}
+.pvq-rep{display:block;width:100%;margin:4px 0 6px;padding:8px 10px;border-radius:10px;border:1.5px dashed var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);font:700 12.5px inherit;font-family:inherit;cursor:pointer;text-align:left}
+.pvq-rep:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
