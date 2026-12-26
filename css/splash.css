@@ -25,3 +25,27 @@
 .spl-pct{font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums}
 @media(max-width:380px){.spl-fl{display:none}.spl-name{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.spl *,.spl{animation:none!important}.spl-bar{transition:none}}
+
+/* v332 — ring progress, items dropping into the cart, tips, slow-load hint, exit */
+.spl-glow2{width:260px;height:260px;left:auto;right:-60px;top:-60px;opacity:.5;animation-delay:-1.4s}
+.spl-stage{width:148px;height:148px}
+.spl-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.spl-rt{fill:none;stroke:var(--card2);stroke-width:5}
+.spl-ra{fill:none;stroke:url(#splG);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
+.spl-orbit,.spl-fl{display:none}
+.spl-logo{width:92px;height:92px;overflow:hidden;animation:splashPop .55s cubic-bezier(.2,1.5,.4,1) both}
+.spl-logo span.img{display:block;width:100%;height:100%;animation:none}.spl-logo span.img img{width:100%;height:100%;object-fit:cover;display:block}
+.spl-dr{position:absolute;left:50%;top:-6px;font-size:20px;margin-left:-10px;opacity:0;animation:splDrop 2.4s cubic-bezier(.5,0,.8,.6) infinite}
+.spl-d2{animation-delay:.6s;margin-left:-30px}.spl-d3{animation-delay:1.2s;margin-left:6px}.spl-d4{animation-delay:1.8s;margin-left:-14px}
+@keyframes splDrop{0%{opacity:0;transform:translateY(-14px) scale(.6) rotate(-20deg)}12%{opacity:1}55%{opacity:1;transform:translateY(58px) scale(1) rotate(10deg)}70%{opacity:0;transform:translateY(74px) scale(.4)}100%{opacity:0}}
+.spl-name{background:linear-gradient(100deg,var(--text) 35%,var(--accent) 50%,var(--text) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:splashFade .5s .3s both,splShine 3s 1s linear infinite}
+.spl-track{height:4px}
+.spl-tip{margin-top:16px;min-height:18px;max-width:80vw;text-align:center;font-size:11.5px;color:var(--text2);opacity:0;transform:translateY(4px);transition:.3s}
+.spl-tip.on{opacity:.9;transform:none}
+.spl-slow{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-size:12px;color:var(--text2);animation:splashFade .4s both}
+.spl-slow[hidden]{display:none}
+.spl-slow button{margin-left:8px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:99px;padding:5px 13px;font-size:12px;cursor:pointer}
+.spl-out .spl-stage{transform:scale(1.18);opacity:0;transition:transform .5s ease,opacity .4s ease}
+.spl-out .spl-name,.spl-out .spl-sub,.spl-out .spl-track,.spl-out .spl-row,.spl-out .spl-tip{opacity:0;transition:opacity .3s}
+.spl-out{backdrop-filter:blur(2px)}
+@media(prefers-reduced-motion:reduce){.spl-dr{animation:none;opacity:0}.spl-name{animation:none;color:var(--text);background:none}.spl-tip{transition:none}}

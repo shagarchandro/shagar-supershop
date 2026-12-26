@@ -106,7 +106,7 @@
   var os=window.showOrderSuccess;
   function row(l,v,cls){return v==null||v===''?'':'<div class="ckq-r '+(cls||'')+'"><span>'+l+'</span><b>'+v+'</b></div>';}
   window.ckqCopy=function(t){var ok=function(){toast('📋 '+L('অর্ডার নম্বর কপি হয়েছে','Order number copied'),'success');};try{navigator.clipboard.writeText(t).then(ok,function(){toast(t,'info');});}catch(e){toast(t,'info');}};
-  window.ckqTrack=function(){var o=window.lastOrder;closeOrderSuccess();setTimeout(function(){try{openTrackOrder(o&&o.id,o&&o.custPhone);}catch(e){try{openTrackOrder();}catch(e2){}}},150);};
+  window.ckqTrack=function(){var o=(typeof lastOrder!=='undefined')?lastOrder:null;closeOrderSuccess();setTimeout(function(){try{openTrackOrder(o&&o.id,o&&o.custPhone);}catch(e){try{openTrackOrder();}catch(e2){}}},150);};
   window.showOrderSuccess=function(o){
     var r=os.apply(this,arguments);
     try{

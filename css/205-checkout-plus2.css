@@ -1,0 +1,20 @@
+/* v331 — delivery instructions, savings, live status (ckx-) */
+.ckx-opts{margin:8px 0}
+.ckx-h{font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px}.ckx-h small{font-weight:400;color:var(--text2)}
+.ckx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ckx-c{position:relative;cursor:pointer}
+.ckx-c input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ckx-c span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1.5px solid var(--border);border-radius:99px;background:var(--card2);font-size:11.5px;color:var(--text);transition:.15s}
+.ckx-c i{font-style:normal}
+.ckx-c input:checked+span{border-color:var(--leaf,#0a7d43);background:color-mix(in srgb,var(--leaf,#0a7d43) 13%,var(--card2));font-weight:700}
+.ckx-c input:focus-visible+span{outline:3px solid var(--leaf,#0a7d43);outline-offset:1px}
+.ckx-save{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:12.5px;background:color-mix(in srgb,var(--success,#1a9d5a) 12%,var(--card2));border:1px solid color-mix(in srgb,var(--success,#1a9d5a) 35%,transparent);color:var(--text)}
+.ckx-save[hidden]{display:none}.ckx-save b{color:var(--success,#1a9d5a)}
+.ckx-sv{margin:2px 0 8px;padding:7px 12px;border-radius:10px;text-align:center;font-size:12.5px;background:color-mix(in srgb,var(--success,#1a9d5a) 12%,var(--card2));color:var(--text)}.ckx-sv b{color:var(--success,#1a9d5a)}
+.ckx-live{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11.5px;color:var(--text2)}
+.ckx-dot{width:9px;height:9px;border-radius:50%;background:var(--success,#1a9d5a);flex:none;animation:ckxPulse 1.6s infinite}
+@keyframes ckxPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--success,#1a9d5a) 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+.ckx-flash{animation:ckxFlash 1.4s ease}
+@keyframes ckxFlash{0%,40%{background:color-mix(in srgb,var(--success,#1a9d5a) 18%,transparent);border-radius:12px}100%{background:transparent}}
+.ckq-btns .ckx-cal{flex:1 1 40%;justify-content:center}
+@media (prefers-reduced-motion:reduce){.ckx-dot,.ckx-flash{animation:none}}

@@ -1,0 +1,29 @@
+/* v333 — storefront navbar polish (nvq-) */
+#topbar{transition:box-shadow .25s ease,max-height .28s ease,background .25s}
+#topbar.nvq-solid{box-shadow:0 8px 24px rgba(0,0,0,.22)}
+/* shop name on phones */
+@media(max-width:768px){
+  body:not(.admin-mode) #topbar .logo>span{display:inline-block!important;max-width:calc(100vw - 262px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800;vertical-align:middle}
+  body:not(.admin-mode) #topbar .logo{gap:5px;align-items:center;min-width:0}
+  #topbar{max-height:120px}
+  #topbar.nvq-compact{max-height:58px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  body:not(.admin-mode) #topbar .topnav button{min-width:40px;min-height:40px}
+}
+@media(max-width:360px){body:not(.admin-mode) #topbar .logo>span{max-width:calc(100vw - 266px);font-size:13px}body:not(.admin-mode) #topbar .topnav button{min-width:36px;padding:0 6px}body:not(.admin-mode) #topbar .topnav{gap:1px}}
+/* cart button: total chip, badge, bump */
+#topbar #cartBtn{position:relative;gap:7px}
+#topbar #cartBtn.nvq-bump{animation:nvqBump .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes nvqBump{0%{transform:scale(1)}35%{transform:scale(1.14) rotate(-4deg)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+/* icon buttons: hover + focus */
+#topbar .topnav button{transition:background .18s,transform .12s}
+#topbar .topnav button:hover{background:color-mix(in srgb,#fff 16%,transparent)}
+#topbar .topnav button:active{transform:scale(.93)}
+#topbar :is(button,a,input):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 60%,transparent)}
+/* search: clear button */
+#topbar .store-search .nvq-clr{position:absolute;right:62px;top:50%;transform:translateY(-50%);width:26px;height:26px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--text,#222) 12%,transparent);color:var(--text2,#555);font-size:12px;cursor:pointer;display:grid;place-items:center;z-index:2}
+#topbar .store-search .nvq-clr[hidden]{display:none}
+#topbar .store-search .nvq-clr:hover{background:color-mix(in srgb,var(--text,#222) 22%,transparent)}
+#topbar .store-search:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,#fff 45%,transparent)}
+#topbar .store-search input{padding-right:38px}
+@media(max-width:768px){#topbar .store-search .nvq-clr{right:58px}}
+@media(prefers-reduced-motion:reduce){#topbar,#topbar .topnav button,#topbar #cartBtn.nvq-bump{transition:none;animation:none}}

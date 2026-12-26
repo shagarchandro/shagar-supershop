@@ -11,6 +11,7 @@ const splashScreen={
   },
   hide(){
     const el=$('splashScreen');if(!el)return;
+    el.classList.add('spl-out');try{window.__splDone&&window.__splDone();}catch(e){}
     el.style.transition='opacity .6s ease, transform .6s ease';
     el.style.opacity='0';el.style.transform='scale(1.03)';
     setTimeout(()=>{el.style.display='none';},650);

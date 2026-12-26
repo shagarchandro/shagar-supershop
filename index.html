@@ -220,22 +220,53 @@
 <link rel="stylesheet" href="css/202-checkout-online-pay.css">
 <link rel="stylesheet" href="css/203-pay-center.css">
 <link rel="stylesheet" href="css/204-checkout-plus.css">
+<link rel="stylesheet" href="css/205-checkout-plus2.css">
+<link rel="stylesheet" href="css/206-navbar-plus4.css">
+<link rel="stylesheet" href="css/207-product-view-plus2.css">
 </head>
 <body>
 
 <!-- ══ SPLASH SCREEN ══ -->
 <div id="splashScreen" class="spl" role="status" aria-live="polite" aria-label="Loading">
-  <div class="spl-glow" aria-hidden="true"></div>
+  <div class="spl-glow" aria-hidden="true"></div><div class="spl-glow spl-glow2" aria-hidden="true"></div>
   <div class="spl-stage" aria-hidden="true">
-    <span class="spl-fl spl-f1">🍎</span><span class="spl-fl spl-f2">🥛</span><span class="spl-fl spl-f3">🍞</span><span class="spl-fl spl-f4">🧴</span>
-    <div class="spl-orbit"><i></i><i></i><i></i></div>
-    <div class="spl-logo"><span>🛒</span></div>
+    <svg class="spl-ring" viewBox="0 0 140 140"><defs><linearGradient id="splG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent2)"/></linearGradient></defs><circle class="spl-rt" cx="70" cy="70" r="62"/><circle id="splArc" class="spl-ra" cx="70" cy="70" r="62"/></svg>
+    <div class="spl-logo"><span id="splLogo">🛒</span></div>
+    <span class="spl-dr spl-d1">🍎</span><span class="spl-dr spl-d2">🥛</span><span class="spl-dr spl-d3">🍞</span><span class="spl-dr spl-d4">🧴</span>
   </div>
-  <div class="spl-name">SuperShop</div>
-  <div class="spl-sub">MANAGEMENT SYSTEM</div>
+  <div id="splName" class="spl-name">SuperShop</div>
+  <div class="spl-sub">POS • ONLINE SHOP</div>
   <div class="spl-track"><div id="splashBar" class="spl-bar"></div></div>
   <div class="spl-row"><span id="splashMsg" class="spl-msg">ডেটা লোড হচ্ছে...</span><b id="splashPct" class="spl-pct">0%</b></div>
+  <div id="splTip" class="spl-tip" aria-hidden="true"></div>
+  <div id="splSlow" class="spl-slow" hidden><span>একটু বেশি সময় লাগছে…</span> <button type="button" onclick="location.reload()">↻ রিলোড</button></div>
 </div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},t0=Date.now(),cur=0,tgt=.82,done=false;
+  try{var st=JSON.parse(localStorage.getItem('ss_settings')||'null');
+    if(st&&st.name){$('splName').textContent=st.name;document.title=document.title;}
+    if(st&&st.logo&&/^(data:image\/|https?:\/\/|\/|[\w.-]+\.(png|jpe?g|webp|svg))/i.test(st.logo)){var im=new Image();im.alt='';im.onload=function(){var l=$('splLogo');if(l){l.textContent='';l.appendChild(im);l.classList.add('img');}};im.src=st.logo;}
+  }catch(e){}
+  var tips=['বারকোড স্ক্যান করে দ্রুত বিল করুন','অনলাইন অর্ডারে পেমেন্ট ও ক্যাশ অন ডেলিভারি দুটোই চলে','আপনার ডেটা এই ডিভাইসেই সংরক্ষিত থাকে','নিয়মিত ব্যাকআপ নিতে ভুলবেন না','অর্ডারের অবস্থা লাইভ ট্র্যাক করা যায়'],ti=0,tip=$('splTip');
+  function showTip(){if(!tip)return;tip.classList.remove('on');setTimeout(function(){tip.textContent='💡 '+tips[ti++%tips.length];tip.classList.add('on');},250);}
+  showTip();var tt=setInterval(function(){if(done)return clearInterval(tt);showTip();},2400);
+  var arc=$('splArc'),C=2*Math.PI*62;if(arc){arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;}
+  var pct=$('splashPct');
+  function read(){var v=parseInt(pct&&pct.textContent,10)||0;if(v>0)tgt=Math.max(tgt,v/100);}
+  try{new MutationObserver(read).observe(pct,{childList:true,characterData:true,subtree:true});}catch(e){}
+  (function f(){
+    if(done||!$('splashScreen'))return;
+    cur+=(tgt-cur)*.06;if(tgt>=1&&cur>.995)cur=1;
+    if(arc)arc.style.strokeDashoffset=C*(1-cur);
+    var el=$('splashScreen');if(el&&getComputedStyle(el).display==='none'){done=true;return;}
+    var s=Date.now()-t0;if(s>7000){var sl=$('splSlow');if(sl&&sl.hidden)sl.hidden=false;}
+    if(tgt<.97)tgt=Math.min(.94,tgt+.0006);
+    requestAnimationFrame(f);
+  })();
+  window.__splDone=function(){done=true;if(arc){arc.style.transition='stroke-dashoffset .35s ease';arc.style.strokeDashoffset=0;}};
+})();
+</script>
 <link rel="stylesheet" href="css/splash.css">
 
 <!-- PRINT AREA -->
@@ -2253,6 +2284,9 @@
 <script src="js/347-checkout-online-pay.js"></script>
 <script src="js/348-pay-center.js"></script>
 <script src="js/349-checkout-plus.js"></script>
+<script src="js/350-checkout-plus2.js"></script>
+<script src="js/351-navbar-plus4.js"></script>
+<script src="js/352-product-view-plus2.js"></script>
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
 

@@ -474,6 +474,9 @@ js/
   347-checkout-online-pay.js # storefront: COD vs online pay at checkout, new order-success screen
   348-pay-center.js # admin: online payment log, shop wallet numbers, CSV
   349-checkout-plus.js # storefront: ETA, change-due, remembered choice, share/help on success
+  350-checkout-plus2.js # storefront: delivery instructions, savings, live status, calendar reminder
+  351-navbar-plus4.js # storefront navbar: phone name, cart total/bump, search clear, compact-on-scroll
+  352-product-view-plus2.js # storefront product view: quantity bar, delivery/payment card
 vendor/                     # PDF ও QR লাইব্রেরি: jsPDF, html2canvas, qrcode-generator (সবগুলো MIT)
 ```
 
